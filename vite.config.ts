@@ -1,4 +1,6 @@
 import { defineConfig } from 'vitest/config';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 import { offlinePlugin } from './tools/vite-plugin-offline.ts';
 
@@ -9,7 +11,11 @@ const BASE = process.env.VITE_BASE_PATH ?? '/crypto-lab-token-tell/';
 // asset, or a data: URI.
 export default defineConfig({
   base: BASE,
-  plugins: [offlinePlugin(BASE)],
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ fileName: 'token-tell-python-kit.zip', prefix: 'token-tell-python-kit' }),
+    offlinePlugin(BASE),
+  ],
   test: {
     // Playwright specs live in e2e/ — keep them out of the Vitest run.
     include: ['src/**/*.test.ts'],

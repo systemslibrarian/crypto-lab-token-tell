@@ -940,14 +940,15 @@ for (const viewport of [VIEWPORTS[0], VIEWPORTS[2]]) {
             visible: active.matches(':focus-visible'),
           };
         });
-        expect(focus.id, 'Tab from the reset control must reach "Run the proof"')
-          .toBe('run-the-proof');
+        expect(focus.id, 'Tab from the reset control must reach the below-hero Challenge entry')
+          .toBe('challenge-entry');
         expect(focus.visible, 'a keyboard focus must match :focus-visible').toBe(true);
         expect(focus.style, 'the focused control must paint a ring, not merely hold focus')
           .not.toBe('none');
         expect(focus.width, 'the focus ring must have a measurable width')
           .toBeGreaterThanOrEqual(2);
-        await capture(testInfo, page.locator('.cta-row'), `focus-cta-${viewport.width}.png`);
+        await capture(testInfo, page.locator('.challenge-callout'),
+          `focus-challenge-entry-${viewport.width}.png`);
       });
   });
 }
@@ -1211,12 +1212,16 @@ test('the chapter control lists every chapter from its first paint', async ({ pa
   await page.goto('./?mode=demo');
   const links = page.locator('.chapters-inner .chapters-link');
   // Asserted before the render pass has finished, which is the window the defect lived in.
-  await expect(links).toHaveCount(5);
+  await expect(links).toHaveCount(6);
   await expect(page.locator('#hero-experiment .result-card .verdict')).toHaveCount(3);
-  await expect(links).toHaveCount(5);
+  await expect(links).toHaveCount(6);
 
-  // And the last one takes the reader somewhere, rather than being a label over nothing.
-  await links.last().click();
+  // The asynchronously built destination still works, and the required final Challenge
+  // chapter is present from first paint and resolves to the shared panel.
+  await links.filter({ hasText: 'Go deeper' }).click();
   await expect(page.locator('#branch-depth')).toBeVisible();
   await expect(page).toHaveURL(/#branch-depth$/);
+  await links.last().click();
+  await expect(page.locator('#challenge')).toBeVisible();
+  await expect(page).toHaveURL(/#challenge$/);
 });

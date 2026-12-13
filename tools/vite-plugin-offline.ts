@@ -90,8 +90,17 @@ export function offlinePlugin(base: string): Plugin {
         // The shell is cached under the base path, which is the URL a navigation to the
         // lab actually asks for; `index.html` is the same bytes under a name nothing
         // requests, and caching both would store the document twice.
+        // The Python Challenge is deliberately lazy. Pre-caching its Worker chunk,
+        // Pyodide distribution or downloadable kit during service-worker installation
+        // would fetch them on first page load even when the reader never presses Run.
+        // They are still cache-on-first-use through the fetch handler below.
+        const deferred = (name: string): boolean =>
+          name.startsWith('pyodide/') ||
+          /^assets\/runtime-[A-Za-z0-9_-]+\.js$/.test(name) ||
+          name.endsWith('-python-kit.zip');
         const core = [...new Set(
-          emitted.map((name) => (name === 'index.html' ? base : `${base}${name}`)))].sort();
+          emitted.filter((name) => !deferred(name))
+            .map((name) => (name === 'index.html' ? base : `${base}${name}`)))].sort();
 
         // Names AND bytes. Vite's own output carries a content hash in its filename, so a
         // changed script renames itself and a list of names notices — but everything that

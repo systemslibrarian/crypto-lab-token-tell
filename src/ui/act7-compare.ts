@@ -153,7 +153,7 @@ const ROWS: ComparisonRow[] = [
     question: 'Can metadata or manifest removal eliminate the verification material?',
     watermark: { text: 'no — there is no manifest to strip', tone: 'yes' },
     signature: { text: 'yes — drop the signature and nothing verifies', tone: 'no' },
-    c2pa: { text: 'yes — a stripped manifest leaves no provenance', tone: 'no' },
+    c2pa: { text: 'yes — the attached local provenance record is gone', tone: 'no' },
     detail:
       'The strongest thing the watermark has over the signature, and the reason the two ' +
       'are complementary rather than competing.',
@@ -265,9 +265,9 @@ export function renderAct7(root: HTMLElement): void {
     ]),
     el('p', { class: 'note' }, [
       'Separately, and not to be conflated with the above: SynthID also covers image, ' +
-      'audio and video, and the routes Google publishes for checking those are ' +
-      'issuer-operated too — verification inside the Gemini app for signed-in users, and a ' +
-      'waitlisted detector portal — with no published detector anyone can run. This lab ' +
+      'audio and video. Google opened its issuer-operated SynthID Detector globally in ' +
+      'English in October 2026 for those media, alongside verification in the Gemini app; ' +
+      'neither route publishes a detector others can run independently. This lab ' +
       'implements none of it and makes no claim about how those media watermarks work ' +
       'internally; the mechanism is carried as an open question rather than asserted.',
     ]),

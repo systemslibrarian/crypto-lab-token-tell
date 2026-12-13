@@ -20,10 +20,10 @@ import { expect, test } from '@playwright/test';
  */
 
 const SECTIONS = ['hero-experiment', 'act-1', 'act-2', 'act-3', 'act-4', 'act-5', 'act-6',
-  'act-7', 'act-8', 'reference'];
+  'act-7', 'act-8', 'reference', 'challenge-panel'];
 
 /** What the short route shows. Everything else is on the page, tagged for Full lab. */
-const DEMO_SECTIONS = ['hero-experiment', 'act-5', 'act-6', 'act-7'];
+const DEMO_SECTIONS = ['hero-experiment', 'act-5', 'act-6', 'act-7', 'challenge-panel'];
 
 test('every act mounts and computes', async ({ page }) => {
   const errors: string[] = [];
@@ -48,7 +48,7 @@ test('every act mounts and computes', async ({ page }) => {
     await expect(section.locator('h2')).toHaveCount(1);
   }
 
-  // Shown: four in Demo, and all ten in Full lab. The union is every section, which is
+  // Shown: five in Demo, and all eleven in Full lab. The union is every section, which is
   // what makes "hidden" the whole of the difference between the two depths.
   for (const id of SECTIONS) {
     const section = page.locator(`#${id}`);
@@ -141,6 +141,10 @@ test('the thesis is stated above the fold, and carried once per act in the full 
     // of it, inside the opening twenty seconds. Zero is therefore the number that means
     // the claim is stated once rather than the number that means it went missing, which
     // is why the assertion below checks the full claim is still there to be read.
+    // Challenge is the last renderer in the cooperative pass. Its heading proves the
+    // mode decision has run after every act, rather than sampling the few frames where
+    // all ten strips exist but have not been hidden yet.
+    await expect(page.locator('#challenge h2')).toHaveText('Challenge');
     expect(await page.locator('.thesis-strip:visible').count()).toBe(0);
     await expect(page.locator('.thesis-headline')).toBeVisible();
     await expect(page.locator('.thesis-precise')).toBeVisible();
@@ -150,5 +154,6 @@ test('the thesis is stated above the fold, and carried once per act in the full 
     // instant the navigation resolves is counting a page that is still being built. The
     // number below is unchanged; only the assumption that the page was finished is.
     await expect(strips).toHaveCount(10);
+    await expect(page.locator('#challenge h2')).toHaveText('Challenge');
     expect(await page.locator('.thesis-strip:visible').count()).toBe(10);
   });

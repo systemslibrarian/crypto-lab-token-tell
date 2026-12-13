@@ -332,7 +332,7 @@ export function renderAct5(root: HTMLElement): void {
     manifestView.append(view);
   };
 
-  const showValidation = async (change: string): Promise<void> => {
+  const showValidation = async (change: string, verifiedText = assetInput.value): Promise<void> => {
     const result = await validateManifest(state.manifest, state.asset);
     const tone = !result.manifestPresent ? 'none' : result.valid ? 'evidence' : 'alarm';
     const label = !result.manifestPresent
@@ -341,7 +341,7 @@ export function renderAct5(root: HTMLElement): void {
     // What the numbers below are about. Recorded here rather than by each caller, because
     // every route to a result comes through this function and none of them may leave the
     // panel claiming a verdict about bytes that are no longer in the box.
-    state.verifiedText = assetInput.value;
+    state.verifiedText = verifiedText;
     clear(hashView);
     await stage.present(status, [
       verdict(tone, label, result.summary),
@@ -351,7 +351,8 @@ export function renderAct5(root: HTMLElement): void {
         ['Signature present', result.signaturePresent ? 'yes' : 'no'],
         ['Signature verifies', result.signatureValid ? 'yes' : 'no'],
         ['Hard binding matches the asset', result.bindingValid ? 'yes' : 'no'],
-        ['Assertion hashes match', result.assertionChecks.every((c) => c.matches) ? 'yes' : 'no'],
+        ['Assertion hashes match', !result.manifestPresent || result.assertionChecks.length === 0
+          ? 'n/a' : result.assertionChecks.every((c) => c.matches) ? 'yes' : 'no'],
         ['Asset bytes now', integer(result.actualAssetLength)],
         ['Asset bytes when signed',
           result.recordedAssetLength === null ? 'n/a' : integer(result.recordedAssetLength)],
@@ -371,13 +372,24 @@ export function renderAct5(root: HTMLElement): void {
 
   const sign = async (): Promise<void> => {
     requireWebCrypto();
-    state.asset = encodeUtf8(assetInput.value);
+    const submittedText = assetInput.value;
+    state.asset = encodeUtf8(submittedText);
     state.keys = state.keys ?? await generateSignerKeyPair();
     const unsigned = await buildManifest(state.asset, defaultAssertions(), CLAIM_OPTIONS);
     state.manifest = await signManifest(unsigned, state.keys, 'Demo signer (session key)');
     state.signed = true;
     renderManifest();
-    await showValidation('Signed these exact bytes');
+    if (assetInput.value !== submittedText) {
+      state.verifiedText = null;
+      stage.settle();
+      clear(status); clear(hashView); clear(manifestView);
+      status.append(el('p', { class: 'note', 'data-retired': 'true' }, [
+        'The text changed while signing, so that result was retired. Press Verify again ' +
+        'for a result about what is in the box now.',
+      ]));
+      return;
+    }
+    await showValidation('Signed this asset binding', submittedText);
     setParam(SIGN_PARAM, null);
   };
 
@@ -446,7 +458,7 @@ export function renderAct5(root: HTMLElement): void {
     void perform(resetAct, 'Restoring the original text and signing it again…');
   });
 
-  const controls = [signIt, flipByte, stripIt, verifyIt, reset];
+  const controls = [signIt, flipByte, stripIt, verifyIt, reset, assetInput];
 
   /**
    * Nothing that breaks a manifest is offered before one exists: an audience watching
@@ -514,7 +526,7 @@ export function renderAct5(root: HTMLElement): void {
       'the page.',
     ]),
     el('div', { class: 'field' }, [
-      el('label', { for: 'sign-asset', text: 'Asset (the exact bytes that get signed)' }),
+      el('label', { for: 'sign-asset', text: 'Asset (the claim records a hash of these bytes)' }),
       assetInput,
     ]),
     el('div', { class: 'controls' }, controls),
@@ -595,7 +607,8 @@ export function renderAct6(root: HTMLElement): void {
 
   const signAndVerify = async (): Promise<void> => {
     requireWebCrypto();
-    const asset = encodeUtf8(claimInput.value);
+    const submittedText = claimInput.value;
+    const asset = encodeUtf8(submittedText);
     state.keys = state.keys ?? await generateSignerKeyPair();
     const keys = state.keys;
     const assertions: Assertion[] = [{
@@ -612,6 +625,17 @@ export function renderAct6(root: HTMLElement): void {
     const result = await validateManifest(manifest, asset);
     const digest = await sha256Hex(asset);
 
+    if (claimInput.value !== submittedText) {
+      state.signedText = null;
+      stage.settle();
+      clear(status); clear(detail);
+      status.append(el('p', { class: 'note', 'data-retired': 'true' }, [
+        'The statement changed while signing, so that result was retired. Press Sign and ' +
+        'verify it for a result about what is in the box now.',
+      ]));
+      return;
+    }
+
     /**
      * Whether the statement is false is not something this page can compute — which is the
      * act's entire point, and why the readout below answers the truth question by declining
@@ -620,8 +644,8 @@ export function renderAct6(root: HTMLElement): void {
      * moment a visitor's own sentence is in it the page has no standing to call it a lie,
      * and the honest verdict is the narrower one it can actually support.
      */
-    const shipped = claimInput.value.trim() === original.trim();
-    state.signedText = claimInput.value;
+    const shipped = submittedText.trim() === original.trim();
+    state.signedText = submittedText;
     clear(detail);
 
     // The tone does not move with the wording. What the alarm is about is a passing
@@ -642,7 +666,8 @@ export function renderAct6(root: HTMLElement): void {
       readout([
         ['Signature verifies', result.signatureValid ? 'yes' : 'no'],
         ['Hard binding matches', result.bindingValid ? 'yes' : 'no'],
-        ['Assertion hashes match', result.assertionChecks.every((c) => c.matches) ? 'yes' : 'no'],
+        ['Assertion hashes match', result.assertionChecks.length === 0
+          ? 'n/a' : result.assertionChecks.every((c) => c.matches) ? 'yes' : 'no'],
         ['Statement is true', 'not a question this mechanism can answer'],
         ['Assertion claims creation date', '1687-01-01'],
       ], 'Signed-lie verification'),
@@ -695,7 +720,7 @@ export function renderAct6(root: HTMLElement): void {
     void perform(signAndVerify);
   });
 
-  const controls = [signIt, reset];
+  const controls = [signIt, reset, claimInput];
 
   const perform = (action: () => Promise<void>): Promise<void> =>
     runGuarded(action, {

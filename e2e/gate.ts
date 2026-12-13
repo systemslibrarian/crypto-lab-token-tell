@@ -263,11 +263,11 @@ const DEPTH_STORAGE_KEY = 'token-tell:mode';
 
 const SECTIONS = [
   'hero-experiment', 'act-1', 'act-2', 'act-3', 'act-4', 'act-5', 'act-6', 'act-7',
-  'act-8', 'reference',
+  'act-8', 'reference', 'challenge-panel',
 ] as const;
 
-/** The four sections the short route shows. Their complement is what Full lab adds. */
-const DEMO_SECTIONS = ['hero-experiment', 'act-5', 'act-6', 'act-7'];
+/** The five sections the short route shows. Their complement is what Full lab adds. */
+const DEMO_SECTIONS = ['hero-experiment', 'act-5', 'act-6', 'act-7', 'challenge-panel'];
 
 /**
  * Which depth the page is actually in, read off the control rather than off the
@@ -376,6 +376,10 @@ export async function boot(
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(
     (seed: { theme: string; depthKey: string }) => {
+      // Playwright also installs init scripts in the Challenge's deliberately opaque
+      // sandbox iframe. That frame has no storage authority and does not own the page
+      // theme; touching localStorage there throws before the Python Worker can start.
+      if (window !== window.top) return;
       localStorage.setItem('theme', seed.theme);
       localStorage.removeItem(seed.depthKey);
     },
@@ -471,7 +475,7 @@ export async function boot(
   // as well as in total, because a total alone absorbs a disclosure appearing
   // in one panel while another loses its own.
   await expect(page.locator('details[open]')).toHaveCount(0);
-  await expect(page.locator('details')).toHaveCount(17);
+  await expect(page.locator('details')).toHaveCount(19);
   // The Hero: one over the digests, one calculation trail per result card, and two folded
   // explanations — the one-bit result and the cross-implementation result. Its date
   // corrections are deliberately not folded; see the comment on them.
@@ -490,6 +494,8 @@ export async function boot(
   await expect(page.locator('#act-7 details')).toHaveCount(1);
   // Act VIII paints nothing until its run, so only the framing panel's fold is here.
   await expect(page.locator('#act-8 details')).toHaveCount(1);
+  // The shared Challenge contributes only its Python quick reference and ungated solution.
+  await expect(page.locator('#challenge details')).toHaveCount(2);
   // Act VII's eleven row explanations are `aria-expanded` triggers over rows that
   // are `hidden`, not `<details>`, so they are counted in their own shape.
   await expect(page.locator('#act-7 .compare-table button[aria-expanded]')).toHaveCount(11);
@@ -1159,6 +1165,19 @@ async function driveDemo(page: Page, scanAt: ScanAt): Promise<void> {
   await lead.locator('summary').click();
   await expect(lead.locator('details')).toHaveAttribute('open', '');
   await scanAt('demo 1:15 — the load-bearing comparison card, explained');
+
+  // ── Challenge: one measured run and one fail-closed student error ───────
+  const challenge = page.locator('#challenge');
+  const solution = 'def adversary(oracle) -> int:\n    sample = oracle.sample()\n    return 1 if sample["score"] >= sample["threshold"] else 0\n';
+  await challenge.locator('#student-code').fill(solution);
+  await challenge.locator('#student-trials').fill('10');
+  await challenge.locator('#student-run').click();
+  await expect(challenge.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await scanAt('demo — the Python Challenge completed a measured threshold run');
+  await challenge.locator('#student-code').fill('def adversary(oracle) -> int:\n    return "wrong"\n');
+  await challenge.locator('#student-run').click();
+  await expect(challenge.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+  await scanAt('demo — the Python Challenge rejected a wrong return type');
 
   await driveChapters(page, scanAt, 'demo');
 

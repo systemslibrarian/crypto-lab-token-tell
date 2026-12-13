@@ -5,23 +5,45 @@
 
 :root {
   --accent: #b6a4ff;
+  --accent-hover: #cfc4ff;
   --accent-ink: #0b0f14;
   --bg: #0b0f14;
   --panel: #131a24;
   --raised: #1a2330;
+  --surface: var(--panel);
+  --surface-2: var(--raised);
+  --surface-3: #202b3a;
+  --bg-raised: var(--panel);
+  --panel-alt: var(--raised);
   --text: #e6edf3;
+  --ink: var(--text);
   --text-dim: #a9b8c7;
   --text-muted: #8fa0b1;
   --border: #2b3a4d;
-  --border-strong: #3d5169;
+  --border-strong: #5f7c99;
   --border-control: #5f7c99;
+  --control-border: var(--border-control);
   --ok: #4fe0c4;
-  --ok-ink: #04120f;
+  --safe: var(--ok);
+  --ok-bg: #10342d;
+  --ok-ink: #d9fff7;
+  --ok-text: var(--ok);
   --warn: #ffc266;
   --warn-ink: #1a1204;
   --alarm: #ff8a9c;
-  --alarm-ink: #1a0409;
+  --bad: var(--alarm);
+  --bad-text: var(--alarm);
+  --danger: var(--alarm);
+  --alarm-bg: #3b1b25;
+  --alarm-ink: #ffe5ea;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --accent-text: var(--accent);
+  --warning: var(--warn);
+  --warning-bg: #332512;
+  --neutral: var(--text-dim);
+  --neutral-bg: var(--raised);
+  --display: var(--sans);
+  --radius: 12px;
   /* The two faces now carry a rule rather than a habit: the sans face is for
      explanation and for labels, and the mono face is reserved for tokens, hashes,
      statistics and provenance tags. Naming the sans stack is what lets a panel opt
@@ -117,6 +139,10 @@ body {
 .cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 6%,transparent);box-sizing:border-box;}
 .cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;}
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
+.challenge-callout { margin: -0.35rem 0 1.5rem; padding: 0.75rem 1rem; border: 1px solid var(--border-control); border-left: 4px solid var(--accent); border-radius: 12px; background: color-mix(in srgb, var(--accent) 8%, var(--panel)); font-weight: 700; }
+.challenge-callout a { color: var(--text); }
+.lecture-reading { margin: 2rem 0 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+.lecture-reading h2 { margin-top: 0; }
 /* Once the hero is a column, `flex: 1 1 22rem` stops being a width and becomes 22rem of
    empty vertical space between the description and the why-it-matters panel. */
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-main{flex:0 1 auto;}.cl-hero-why{flex-basis:auto;width:100%;}}
@@ -1114,11 +1140,13 @@ figcaption { margin-top: 0.4rem; max-width: 78ch; }
   .cl-hero { display: contents; }
   .cl-hero-main { order: 1; margin-top: 1rem; }
   .lab-bar { order: 2; flex: 0 0 auto; margin: 0.5rem 0 1rem; }
-  .thesis { order: 3; }
-  .cta-row { order: 4; }
-  .cl-hero-why { order: 5; margin-bottom: 1.5rem; }
-  #chapters { order: 6; }
-  main { order: 7; }
+  .challenge-callout { order: 3; }
+  .thesis { order: 4; }
+  .cta-row { order: 5; }
+  .cl-hero-why { order: 6; margin-bottom: 1.5rem; }
+  #chapters { order: 7; }
+  main { order: 8; }
+  .lecture-reading { order: 9; }
 
   /* Whatever is left of the first viewport is spacing, and a phone column is the one
      place this page has none to spare. Nothing here removes a word or a control. */

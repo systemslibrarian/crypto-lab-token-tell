@@ -64,6 +64,12 @@ test('every precached URL is one the host will actually serve', async () => {
   // that escapes the subpath 404s on a project Pages site and takes the install with it.
   const escaping = core.filter((url) => !url.startsWith(BASE));
   expect(escaping, `precached outside ${BASE}: ${escaping.join(', ')}`).toEqual([]);
+
+  // The Python runtime and take-home kit are first-use assets, not part of first paint.
+  const eagerPython = core.filter((url) =>
+    url.includes('/pyodide/') || /\/assets\/runtime-[^/]+\.js$/.test(url)
+    || url.endsWith('-python-kit.zip'));
+  expect(eagerPython, `Python assets must stay deferred: ${eagerPython.join(', ')}`).toEqual([]);
 });
 
 const CONTENT_TYPES: Record<string, string> = {

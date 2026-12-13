@@ -196,8 +196,8 @@ const LIMITATIONS: string[] = [
   'The C2PA panel is C2PA-SHAPED, not conformant: no JUMBF structures, no COSE claim ' +
   'signatures, no certificate chains, no trust-list validation and no Conformance ' +
   'Program status.',
-  'No claim is made about detecting any vendor’s output. This detector reads the ' +
-  'configuration published here and nothing else.',
+  'This classroom detector cannot authenticate any commercial watermark, vendor output ' +
+  'or model output. It reads the configuration published here and nothing else.',
   'Every threshold on this page is specific to this configuration, this model and this ' +
   'corpus of 48 texts per class. A 1% threshold estimated from 48 samples rests on the ' +
   'highest score. All texts tied there meet the cutoff.',

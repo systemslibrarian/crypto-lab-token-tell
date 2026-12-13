@@ -24,6 +24,13 @@ that they do not is one of the things this lab is for.
 The signature half is real ECDSA P-256 through WebCrypto over a manifest carrying
 assertions, a claim binding them by hash, and a hard binding over the asset bytes.
 
+The final **Challenge** is student-written Python. It samples one of the lab's pinned
+320-token detector scores from a fair unmarked/watermarked class, runs the program in an
+isolated worker, and reports success, signed distinguishing advantage, and Wilson
+intervals from that run. The take-home kit in `python/` mirrors the same game. A visible
+**Further reading** section follows every exhibit and is rendered from the same citation
+data used by the Challenge notes and the source list below.
+
 Not production crypto — a teaching demo. The keys are published in this repository (they
 are the reference implementation's own defaults), the scoring statistic is the plain mean
 rather than the learned Bayesian detector both reference implementations ship, and the
@@ -38,12 +45,12 @@ for the whole page.
 
 - **Demo** — the 90-second route, and what a first-time visitor is given: the hero
   experiment, the two signing acts, a four-question comparison, and a panel that branches
-  into the rest. Five chapters.
+  into the rest, followed by the Python Challenge. Six chapters.
 - **Full lab** — Acts I to VIII in order plus the reference section: tournament sampling,
   the detector opened up, entropy, the attack sweeps, the wrong-key sweep, the one-bit key
   mutation, the cross-implementation comparison, the eleven-row comparison table, the
   population estimate over a mixed corpus, and the limitations, maths, vectors and
-  sources. Ten chapters.
+  sources, and the Python Challenge. Eleven chapters.
 
 The depth is a display decision over one page, not a second copy of it. Elements only an
 auditor needs carry `data-depth="lab"`, the few compact restatements written for the short
@@ -54,15 +61,11 @@ shorter render path — the one change that would make the page dishonest, becau
 of the two copies would be the code under test — would fail it.
 
 Stated plainly, because it is what the short route costs: **Demo hides most of the page.**
-Six of the ten sections are hidden, along with three panels inside the hero — the
+Six of the eleven sections are hidden, along with three panels inside the hero — the
 wrong-key sweep, the one-bit key mutation and the cross-implementation comparison — and
-Act VII's stripping-versus-regeneration experiment. At a laptop width the short route is
-7,458 px of document against the full lab's 26,334; on a phone, 12,837 against 46,439.
-All four are `document.documentElement.scrollHeight`, read off the production build at
-1052 and 390 CSS pixels wide in headless Chromium — exact rather than rounded, because two
-of them were once rounded to fifty and printed beside two that were not, and specific to
-that renderer: the same build with different fonts installed measures a few percent
-apart.
+Act VII's stripping-versus-regeneration experiment. The production browser suite measures
+both routes at desktop and phone widths after the Challenge has rendered, rather than
+pinning CSS-pixel heights that change whenever explanatory content is corrected.
 
 Three ways back to all of it: the **Full lab** segment; `?mode=lab` in the address; or the
 "Choose the depth" panel that closes the short route, whose five questions each open the
@@ -106,8 +109,8 @@ displacing the thing being navigated to.
 
 ## Exhibits
 
-The short route shows exhibits 1, 6, 7 and 8 — the first without its sweeps, the eighth
-compressed to four of its eleven questions. Full lab shows all nine whole and in order,
+The short route shows exhibits 1, 6, 7, 8 and 10 — the first without its sweeps, the eighth
+compressed to four of its eleven questions. Full lab shows all ten whole and in order,
 plus the reference section: the limitations, the maths, the test vectors and the sources.
 
 1. **Same text, different key.** Opening with where a mark can go — a wire figure in a
@@ -149,6 +152,10 @@ plus the reference section: the limitations, the maths, the test vectors and the
    marked fraction with a 95% interval that closes as the corpus grows — while the
    individual verdicts underneath it, counted on the same documents at the same moment,
    stay exactly as weak as Act II said they were.
+10. **Challenge.** Write `def adversary(oracle) -> int:` in Python and classify one public
+    no-edit mean g-score. The threshold solution is exactly right on 88 of the 96 pinned
+    samples (11/12 success and 5/6 signed advantage); the constant control is exactly one
+    half. Random runs sample with replacement, so the displayed measurement fluctuates.
 
 ## Live Demo
 
@@ -158,7 +165,8 @@ It opens on the short route. Press **Run the proof**, then sign the same words, 
 byte, strip the manifest, sign a false statement and watch it verify. Switch to **Full
 lab** to paste your own text into the detector, run the wrong-key sweep, drag the
 tournament depth from 1 to 30 and sweep the attacks. Every number on the page is computed
-in the browser as you use it.
+in the browser as you use it. The Challenge is reachable in both routes and lazy-loads
+Python only on the first **Run**.
 
 ## The 90-Second Demo
 
@@ -171,9 +179,9 @@ input, and once on unwatermarked text. The digests above the cards are what make
 first two runs the same experiment.
 → *Changed only the secret → the watermark verdict disappeared.*
 
-**0:25 — Sign the same bytes.** Act V signs on arrival; flip one byte, then strip the
+**0:25 — Sign the same asset binding.** Act V signs on arrival; flip one byte, then strip the
 manifest, then reset.
-→ *Signed these exact bytes → integrity verification passed.*
+→ *Signed this asset binding → integrity verification passed.*
 → *Changed one byte → integrity verification failed.*
 → *Removed the manifest → there was nothing left to verify.*
 
@@ -191,6 +199,10 @@ signature.*
 on the act that answers it: how the hidden token choice works (Act I), how to read the
 detector (Act II), how robust it is (Acts III and IV), what it is good for (Act VIII), and
 whether the claims can be verified (the reference section).
+
+**Challenge — Measure your own classifier.** The final section is shared by both routes.
+Load the worked threshold program or write your own, choose a trial count, and compare its
+measured success with the exact complete-corpus prediction.
 
 ## Deep Links
 
@@ -211,8 +223,9 @@ the link is rendered as selected text to copy by hand rather than failing silent
 | `scenario` | `high_entropy`, `low_entropy`, `mid_entropy` | Opens Act I's tournament on that pinned distribution. |
 | `sign` | `tampered`, `stripped` | Opens Act V with the hard binding broken, or with the manifest removed, instead of signed and intact. |
 
-The anchors are `#hero-experiment`, `#act-1` through `#act-8`, `#reference`, and
-`#branch-depth` for the panel that closes the short route. A section the current depth
+The anchors are `#hero-experiment`, `#act-1` through `#act-8`, `#reference`, `#challenge`,
+and `#branch-depth` for the panel that closes the short route. The legacy
+`#student-adversary` and `#attack-challenge` anchors redirect to `#challenge`. A section the current depth
 hides cannot be reached by anchor alone, so a link into Acts I to IV, Act VIII or the
 reference section needs `mode=lab` beside it; the branch links inside the page switch the depth for
 you. Every anchor lands its heading clear of both sticky bars, which the visual suite
@@ -311,6 +324,20 @@ That is what makes verification issuer-only.
 C2PA runs the other way round: the private key signs, and anyone with the certificate
 chain can check. That difference is the subject of the last act.
 
+## Python Challenge Kit
+
+The dependency-free kit is in `python/`: `oracle.py`, `run_game.py`, starters, worked
+solutions, shared helpers, tests, and the browser/kit public fixture. For example:
+
+```bash
+python3 python/run_game.py python/solutions/threshold_detector.py --trials 960
+python3 -m unittest discover -s python/tests -v
+```
+
+The browser remains authoritative because it recomputes the selected token sequence with
+the lab's existing TypeScript scorer. The kit carries the same checked public score and
+scored-position values for repeatable home practice.
+
 ## How to Run Locally
 
 ```
@@ -352,18 +379,49 @@ pip install -r tools/requirements-transformers.txt  # capture_sampling_table.py 
 - [crypto-lab-chain-of-trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) —
   the certificate machinery C2PA's trust model rests on.
 
+## Primary Sources
+
+- **Opening experiment; Acts I, II and VII; Reference; Challenge.** Sumanth Dathathri,
+  Abigail See, Sumedh Ghaisas, Po-Sen Huang, Rob McAdam, Johannes Welbl, Vandana Bachani,
+  Alex Kaskasoli, Robert Stanforth, Tatiana Matejovicova, Jamie Hayes, Nidhi Vyas, Majd Al
+  Merey, Jonah Brown-Cohen, Rudy Bunel, Borja Balle, Taylan Cemgil, Zahra Ahmed, Kitty
+  Stacpoole, Ilia Shumailov, Ciprian Baetu, Sven Gowal, Demis Hassabis, Pushmeet Kohli,
+  “Scalable watermarking for identifying large language model outputs,” *Nature*
+  634(8035), 2024, pp. 818–823.
+  [doi:10.1038/s41586-024-08025-4](https://doi.org/10.1038/s41586-024-08025-4)
+- **Act III.** Miranda Christ, Sam Gunn, Or Zamir, “Undetectable Watermarks for Language
+  Models,” *Cryptology ePrint Archive*, Report 2023/763, 2023.
+  [Official source (no DOI)](https://eprint.iacr.org/2023/763)
+- **Opening experiment; Acts IV and VIII; Challenge.** John Kirchenbauer, Jonas Geiping,
+  Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha,
+  Micah Goldblum, Tom Goldstein, “On the Reliability of Watermarks for Large Language
+  Models,” *arXiv*, 2023.
+  [doi:10.48550/arXiv.2306.04634](https://doi.org/10.48550/arXiv.2306.04634)
+- **Acts V, VI and VII.** Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar,
+  Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman,
+  Bharg Barot, Kaur Kullman, “Verifying Provenance of Digital Media: Security Analysis of
+  C2PA and its Implementation,” *Cryptology ePrint Archive*, Report 2026/804, 2026.
+  [Official source (no DOI)](https://eprint.iacr.org/2026/804)
+- **Act V; Reference.** National Institute of Standards and Technology (US), “Digital
+  Signature Standard (DSS),” FIPS 186-5, 2023.
+  [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5)
+
 ## Build & Verify
 
 ```
-npm test              # 230 unit tests, including differential vectors from both references
+npm test              # unit, Python-kit, and Tier A Challenge mutation gates
+npm run test:unit     # 239 unit tests, including differential vectors from both references
+npm run test:python   # 5 native Python kit tests
+npm run test:student-mutations # 16 Challenge source conditions, each built and killed
 npm run verify        # the independent verifier: 112 checks, sharing no module with the lab
 npm run verify:manifest
 npm run verify:computations   # every computable claim evaluated in its own declared language
-npm run test:a11y     # all five browser suites, 63 tests, against the production build
+npm run test:a11y     # all browser suites, 74 tests, against the production build
 ```
 
 `npm run test:a11y` builds the site and serves the build with `vite preview` before it
-starts, so what passes there is what ships. The five suites can be run one at a time:
+starts, so what passes there is what ships. The original five suites remain alongside the
+Challenge, Further reading, and accuracy-regression specs:
 
 ```
 npx playwright test e2e/a11y.spec.ts     # axe WCAG 2.1 A/AA plus further oracles; slow
@@ -371,6 +429,9 @@ npx playwright test e2e/claims.spec.ts   # 22 tests that re-derive what the page
 npx playwright test e2e/offline.spec.ts  # the precache under host rules, not preview's
 npx playwright test e2e/smoke.spec.ts    # every act mounts and computes at either depth
 npx playwright test e2e/visual.spec.ts   # 34 geometry tests at four viewports; ~80 s
+npx playwright test e2e/student-challenge.spec.ts
+npx playwright test e2e/reading.spec.ts
+npx playwright test e2e/accuracy.spec.ts
 ```
 
 The unit suite is differential, not self-referential: every expectation for the hash, the
@@ -476,11 +537,20 @@ is handsome; it checks that no result is clipped, vertical, overlapping or hidde
 
 ## Performance
 
-The bundle is large for a lab of this kind — around 840 kB, 335 kB gzipped — and almost
-all of it is data rather than code: the GPT-2 merge list the tokenizer is rebuilt from,
-and the two committed corpora that let the page recompute its own thresholds in the
-browser instead of asking you to trust them. That trade was made deliberately in favour of
-being checkable.
+The main JavaScript bundle is 947,023 bytes (369,807 bytes through local gzip). Together
+with the document and stylesheet, the initial shell is 1,006,378 bytes raw / 383,608 bytes
+through local gzip. Against commit `ffd4483`, the Challenge and Further reading interface
+add 100,726 raw bytes / 29,472 gzipped bytes to that initial shell. Almost all of the older
+bundle is data rather than code: the GPT-2 merge list and the two committed corpora that
+let the page recompute its own thresholds in the browser instead of asking you to trust
+them. These figures come from production builds on 2026-12-12; content hashes change when
+the inputs do.
+
+Python stays out of first paint and out of the service worker's initial precache. The
+first Run may fetch 13,437,713 raw bytes of runtime files (6,325,900 bytes when each is
+locally gzipped); the take-home kit is a separate 14,394-byte ZIP. Subsequent requests are
+eligible for the lab's cache-on-first-use path. The browser suite asserts that no
+`pyodide/`, runtime chunk, or kit URL appears in the generated `CORE` precache list.
 
 Detection at the reference implementation's default depth of 30 costs about 390 hash steps
 per scored position, so a 320-token passage scores in a few milliseconds. The wrong-key

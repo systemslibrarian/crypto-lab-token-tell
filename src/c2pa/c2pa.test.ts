@@ -145,6 +145,8 @@ describe('sign, then verify', () => {
     expect(result.valid).toBe(false);
     expect(result.actualAssetHash).toBe(await sha256Hex(ASSET));
     expect(result.summary).toContain('nothing to verify');
+    expect(result.summary).toContain('no attached local manifest');
+    expect(result.summary).not.toContain('no provenance');
   });
 
   it('verifies a signed statement that is plainly false', async () => {

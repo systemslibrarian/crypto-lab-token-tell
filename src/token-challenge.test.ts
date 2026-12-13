@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  createTokenChallenge,
+  DETECTOR_THRESHOLD,
+  pinnedChallengeRates,
+  SAMPLE_COUNT_PER_CLASS,
+  thresholdGuess,
+  type Bit,
+  type TokenChallengePlatform,
+} from './token-challenge.ts';
+
+const fixture = (bit: Bit, index = 0) => ({ bit, index });
+
+describe('Token Tell Challenge contract', () => {
+  it('independently derives the exact paired-corpus outcomes', async () => {
+    const rates = pinnedChallengeRates();
+    expect(rates).toEqual({ thresholdWins: 88, constantWins: 48, total: 96 });
+    expect(rates.thresholdWins / rates.total).toBe(11 / 12);
+    expect(2 * rates.thresholdWins / rates.total - 1).toBeCloseTo(5 / 6, 14);
+    expect(rates.constantWins / rates.total).toBe(1 / 2);
+
+    let measured = 0;
+    for (const bit of [0, 1] as const) {
+      for (let index = 0; index < SAMPLE_COUNT_PER_CLASS; index += 1) {
+        const game = createTokenChallenge(fixture(bit, index));
+        const sample = await game.oracles.sample(null) as Record<string, number | string>;
+        const guess = (sample.score as number) >= (sample.threshold as number) ? 1 : 0;
+        measured += Number((await game.finish(guess)).won);
+      }
+    }
+    expect(measured).toBe(88);
+  });
+
+  it('returns only the public no-edit score contract and independent records', async () => {
+    const game = createTokenChallenge(fixture(1, 47));
+    const sample = await game.oracles.sample(undefined) as Record<string, number | string>;
+    expect(typeof sample.score).toBe('number');
+    expect(sample.threshold).toBe(DETECTOR_THRESHOLD);
+    expect(sample.token_count).toBe(320);
+    expect(sample.edit_preset).toBe('none');
+    expect(sample.scored_positions).toBeGreaterThan(0);
+    const guess = thresholdGuess(sample.score as number);
+    const result = await game.finish(guess);
+    expect(result.won).toBe(guess === 1);
+    expect(result.record).toMatchObject({
+      construction: 'deepmind-addb4a1', editPreset: 'none', tokenCount: 320,
+      scoredPositions: sample.scored_positions, calls: 1,
+    });
+    expect(result.record).not.toHaveProperty('bit');
+    expect(result.record).not.toHaveProperty('index');
+  });
+
+  it('uses an unbiased class and rejection-sampled corpus index', async () => {
+    const expectedGame = createTokenChallenge(fixture(1, 47));
+    const expected = await expectedGame.oracles.sample(null) as Record<string, number>;
+    const chunks = [Uint8Array.of(1), Uint8Array.of(255), Uint8Array.of(47)];
+    const platform: TokenChallengePlatform = {
+      randomBytes(length) {
+        expect(length).toBe(1);
+        const next = chunks.shift();
+        if (!next) throw new Error('unexpected random request');
+        return next;
+      },
+    };
+    const game = createTokenChallenge(undefined, platform);
+    const sample = await game.oracles.sample([]) as Record<string, number>;
+    expect(sample.score).toBe(expected.score);
+    expect((await game.finish(1)).won).toBe(true);
+    expect(chunks).toHaveLength(0);
+  });
+
+  it('enforces one no-argument call, sticky failures and closed state', async () => {
+    const argument = createTokenChallenge(fixture(0));
+    await expect(argument.oracles.sample('please')).rejects.toThrow('takes no argument');
+    await expect(argument.oracles.sample(null)).rejects.toThrow('takes no argument');
+
+    const repeated = createTokenChallenge(fixture(0));
+    await repeated.oracles.sample(null);
+    await expect(repeated.oracles.sample(null)).rejects.toThrow('once');
+
+    const closed = createTokenChallenge(fixture(0));
+    await closed.finish(0);
+    await expect(closed.oracles.sample(null)).rejects.toThrow('already closed');
+  });
+
+  it('rejects invalid answers, fixtures and random sources', async () => {
+    for (const answer of ['0', 2, -1, true, null]) {
+      const game = createTokenChallenge(fixture(0));
+      expect(() => game.parseResult(answer)).toThrow('integer 0 or 1');
+    }
+    expect(() => createTokenChallenge({ bit: 2 as never, index: 0 })).toThrow('zero or one');
+    expect(() => createTokenChallenge({ bit: 0, index: -1 })).toThrow('outside');
+    expect(() => createTokenChallenge({ bit: 0, index: 48 })).toThrow('outside');
+    expect(() => createTokenChallenge({ bit: 0, index: 1.5 })).toThrow('outside');
+    expect(() => createTokenChallenge(undefined, { randomBytes: () => new Uint8Array() })).toThrow('invalid byte');
+  });
+
+  it('refuses a scorer result that is not in the pinned class distribution', () => {
+    const invalidScorer = (() => ({
+      score: 0.9, gSum: 1, tokenCount: 320, candidatePositions: 316,
+      scoredPositions: 1, maskedRepeatedContext: 0, maskedAfterEos: 0,
+      depth: 1, gValueCount: 1, perPosition: [], constructionId: 'deepmind-addb4a1',
+    })) as never;
+    expect(() => createTokenChallenge(fixture(0), undefined, invalidScorer))
+      .toThrow('disagrees with the pinned corpus');
+  });
+});

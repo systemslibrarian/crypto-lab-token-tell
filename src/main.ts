@@ -24,6 +24,7 @@
  * is looking at.
  */
 
+import 'crypto-lab-hidden-bit/experiments/style.css';
 import './style.css';
 
 import { renderHeroExperiment } from './ui/hero-experiment.ts';
@@ -39,6 +40,8 @@ import { mountChapters, renderChapters } from './ui/chapters.ts';
 import { applyMode, renderModeControl, setParam } from './ui/mode.ts';
 import { renderShareControl } from './ui/share.ts';
 import { nextFrame } from './ui/dom.ts';
+import { mountTokenChallenge } from './student-challenge.ts';
+import { readingSectionMarkup } from './reading.ts';
 
 /**
  * Render order, not document order: the four panels the short route shows come first, so
@@ -56,6 +59,7 @@ const PANELS: [string, (root: HTMLElement) => void][] = [
   ['act-4', renderAct4],
   ['act-8', renderAct8],
   ['reference', renderReference],
+  ['challenge-panel', mountTokenChallenge],
 ];
 
 /**
@@ -78,6 +82,11 @@ const EXPERIMENT_PARAMS = ['sample', 'scenario', 'sign'];
 const landing = window.location.hash;
 
 function honourLanding(): void {
+  const shared = window.location.hash.startsWith('#share=');
+  if (shared || challengeHashes.has(landing)) {
+    document.getElementById('challenge')?.scrollIntoView({ block: 'start' });
+    return;
+  }
   if (!landing.startsWith('#') || landing.length < 2) return;
   const target = document.getElementById(landing.slice(1));
   if (!target || target.closest('[hidden]')) return;
@@ -132,6 +141,9 @@ async function resetEverything(): Promise<void> {
 mount('mode-host', renderModeControl());
 mount('share-host', renderShareControl());
 
+const reading = document.getElementById('lecture-reading');
+if (reading) reading.innerHTML = readingSectionMarkup();
+
 const chapterHost = document.getElementById('chapters');
 if (chapterHost instanceof HTMLElement) mountChapters(chapterHost);
 
@@ -146,6 +158,18 @@ void renderAll().then(() => {
   if (chapterHost instanceof HTMLElement) renderChapters(chapterHost);
   honourLanding();
 });
+
+const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
+function activateChallengeHash(): void {
+  const shared = window.location.hash.startsWith('#share=');
+  if (!shared && !challengeHashes.has(window.location.hash)) return;
+  if (!shared && window.location.hash !== '#challenge') {
+    window.history.replaceState(window.history.state, '', '#challenge');
+  }
+  requestAnimationFrame(() => document.getElementById('challenge')?.scrollIntoView({ block: 'start' }));
+}
+window.addEventListener('hashchange', activateChallengeHash);
+activateChallengeHash();
 
 // Only the built site has a service worker: the dev server answers `sw.js` with the SPA
 // shell, and a registration that fails on a text/html body is reported as a console error

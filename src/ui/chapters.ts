@@ -49,6 +49,7 @@ const LAB_CHAPTERS: readonly Chapter[] = [
   { id: 'act-7', label: 'VII · What each proves' },
   { id: 'act-8', label: 'VIII · Measure a population' },
   { id: 'reference', label: 'Reference' },
+  { id: 'challenge', label: 'Challenge' },
 ];
 
 /**
@@ -66,6 +67,7 @@ const DEMO_CHAPTERS: readonly Chapter[] = [
   { id: 'act-6', label: 'Sign a lie' },
   { id: 'act-7', label: 'What each proves' },
   { id: 'branch-depth', label: 'Go deeper' },
+  { id: 'challenge', label: 'Challenge' },
 ];
 
 const SELECT_ID = 'chapter-select';

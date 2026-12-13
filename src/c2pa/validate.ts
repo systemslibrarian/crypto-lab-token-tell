@@ -59,7 +59,7 @@ export async function validateManifest(
       valid: false,
       summary:
         'No manifest. There is nothing to verify, and nothing was broken to get here — ' +
-        'the asset is byte-for-byte what it was, and now carries no provenance at all.',
+        'the asset is byte-for-byte what it was, but it has no attached local manifest.',
     };
   }
 

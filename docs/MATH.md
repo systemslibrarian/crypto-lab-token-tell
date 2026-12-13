@@ -262,10 +262,11 @@ makes no claim about it beyond the observable access model.
 
 **OQ-6 · Whether any published route allows third-party verification of SynthID-Text.**
 Checked as carefully as the available first-party sources allow: the Gemini app
-verification covers image, video and audio and requires sign-in; the SynthID Detector
-portal is waitlisted and currently described for image, video and audio; the Cloud AI
-Content Detection API is images-only, private preview, and is a classifier rather than a
-watermark reader; and Google's guidance frames detector exposure as three choices the
-issuer makes. No route was found. Should a publicly-verifiable variant ship, the
+verification covers image, video and audio and requires sign-in; Google opened the
+issuer-operated SynthID Detector globally in English in October 2026 for image, video and
+audio, and in December added C2PA Content Credentials and partner media; the Google Cloud
+Verify AI API is generally available for images. None publishes the detector or makes the
+secret configuration independently verifiable. No public third-party route was found.
+Should a publicly-verifiable variant ship, the
 load-bearing row of Act VII would need revisiting — which is why it is written as a
 property of the construction, with the product situation reported separately.
