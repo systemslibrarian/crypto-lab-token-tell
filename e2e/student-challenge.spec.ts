@@ -11,6 +11,7 @@ const SOLUTION = `def adversary(oracle) -> int:
 
 async function enter(page: Page): Promise<void> {
   await page.goto('./#challenge');
+  await expect(page.getByRole('button', { name: 'Full lab', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#challenge')).toBeVisible();
   await expect(page.locator('#student-code')).toBeVisible();
 }
@@ -33,6 +34,7 @@ test.describe('Python Challenge', () => {
     await page.goto('./');
     await expect(page.locator('.cl-hero + .challenge-callout a')).toHaveText('🎯 Challenge — write your own attack in Python and measure it →');
     await page.locator('.challenge-callout a').click();
+    await expect(page.getByRole('button', { name: 'Full lab', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#challenge h2')).toHaveText('Challenge');
     await expect(page.locator('.challenge-kind')).toHaveText('Distinguish');
     await expect(page.locator('.challenge-level')).toHaveText('Intermediate');
@@ -45,6 +47,7 @@ test.describe('Python Challenge', () => {
     for (const anchor of ['student-adversary', 'attack-challenge', 'challenge']) {
       await page.goto(`#${anchor}`);
       await expect(page).toHaveURL(/#challenge$/);
+      await expect(page.getByRole('button', { name: 'Full lab', exact: true })).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('#student-code')).toBeVisible();
       await expect(page.locator('#challenge h2')).toBeInViewport();
     }
@@ -126,12 +129,13 @@ test.describe('Python Challenge', () => {
     await page.locator('#student-share').click();
     const link = await page.locator('#student-share-link').inputValue();
     const url = new URL(link);
-    expect([...url.searchParams]).toEqual([['mode', 'demo']]);
+    expect([...url.searchParams]).toEqual([['mode', 'lab']]);
     expect(url.hash.startsWith('#share=')).toBe(true);
     const second = await context.newPage();
     const requests: string[] = [];
     second.on('request', (request) => requests.push(request.url()));
     await second.goto(link);
+    await expect(second.getByRole('button', { name: 'Full lab', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(second.locator('#student-code')).toHaveValue(source);
     await expect(second.locator('#student-share-status')).toContainText('It has not been run');
     await expect(second.locator('#student-attempted')).toHaveText('0');

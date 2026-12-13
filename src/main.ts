@@ -37,7 +37,7 @@ import { renderAct7 } from './ui/act7-compare.ts';
 import { renderAct8 } from './ui/act8-aggregate.ts';
 import { renderReference } from './ui/reference.ts';
 import { mountChapters, renderChapters } from './ui/chapters.ts';
-import { applyMode, renderModeControl, setParam } from './ui/mode.ts';
+import { applyMode, renderModeControl, setMode, setParam } from './ui/mode.ts';
 import { renderShareControl } from './ui/share.ts';
 import { nextFrame } from './ui/dom.ts';
 import { mountTokenChallenge } from './student-challenge.ts';
@@ -163,10 +163,15 @@ const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-ch
 function activateChallengeHash(): void {
   const shared = window.location.hash.startsWith('#share=');
   if (!shared && !challengeHashes.has(window.location.hash)) return;
+  if (shared) {
+    setMode('lab');
+    requestAnimationFrame(() => document.getElementById('challenge')?.scrollIntoView({ block: 'start' }));
+    return;
+  }
   if (!shared && window.location.hash !== '#challenge') {
     window.history.replaceState(window.history.state, '', '#challenge');
   }
-  requestAnimationFrame(() => document.getElementById('challenge')?.scrollIntoView({ block: 'start' }));
+  setMode('lab', { anchor: 'challenge' });
 }
 window.addEventListener('hashchange', activateChallengeHash);
 activateChallengeHash();
