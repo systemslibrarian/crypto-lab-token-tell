@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2026-12-13T23:41:14.919Z",
+  "recordedAt": "2026-12-13T23:56:49.399Z",
   "baselinePassed": 6,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "dist/assets/index-vIfQI5dm.js",
-    "sha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940"
+    "file": "dist/assets/index-BJ6VhuHi.js",
+    "sha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1"
   },
   "sourceSha256": "5165861e6d64a4ce3205bf7288b86bde7efb868611e0da86e18bdc269565d787",
   "testsSha256": "0fc807d71bdd855a3a5b22ba59f899be9c3d4dbf016fb5d186e912bf19e6c175",
@@ -18,11 +18,11 @@
       "name": "inverted win check",
       "owner": "Token Tell Challenge contract independently derives the exact paired-corpus outcomes",
       "failureMessages": [
-        "AssertionError: expected 8 to be 88 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:32:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 8 to be 88 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:32:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "e783a173b48fa948518cb788e88394e62a3cd3f79b1c98d449f92331739c7cf3",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "b15eddae8709aa3e4f8be76668f182cc17f5198b23e14bb9416eb9b5f1138fa1",
       "mutatedSourceSha256": "3ef2e729cffe66d27ed91814ddc2270fde76d262de9b3e0b7a4015d8435eafab",
       "killed": true
     },
@@ -30,11 +30,11 @@
       "name": "fixed hidden class",
       "owner": "Token Tell Challenge contract uses an unbiased class and rejection-sampled corpus index",
       "failureMessages": [
-        "AssertionError: expected 0.5019354838709678 to be 0.5873873873873874 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:68:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 0.5019354838709678 to be 0.5873873873873874 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:68:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "f74b1e64e2e4c3814af79caf40df4697e9aba83b7d7b9e66a8c7501b6d5578af",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "8f1590ba64b6942f98a0595b08c99d57d237a9d7d5649f43c23c411cd58f2a5b",
       "mutatedSourceSha256": "3cca5790d6ff206285ce7416d4eaa8a4253cf98836c2d506a159c4bcddffc334",
       "killed": true
     },
@@ -42,11 +42,11 @@
       "name": "biased corpus index",
       "owner": "Token Tell Challenge contract uses an unbiased class and rejection-sampled corpus index",
       "failureMessages": [
-        "AssertionError: expected 0.5290909090909091 to be 0.5873873873873874 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:68:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 0.5290909090909091 to be 0.5873873873873874 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:68:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "4d35b042544503ec14491d8f10de673a9e9dce36844a6850eafce0f8939e419a",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "5879230fc084c0070f52f3acdfa8d09341003543919805e740ba93f0f47910bc",
       "mutatedSourceSha256": "e60881e4c073184daa23581f12fc1006d0b394648e80c82e38b2b3899cf9c97e",
       "killed": true
     },
@@ -54,11 +54,11 @@
       "name": "invalid fixture class accepted",
       "owner": "Token Tell Challenge contract rejects invalid answers, fixtures and random sources",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:92:71\n    at file:///Users/gmcas/repo"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:92:71\n    at file:///Users/gmcas/repo"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "e8191c0bbe23ed4872a70cd57f402d19fa4bbddb0b42ddff0d708a5c649a34bf",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "d6223ddf86c9ec173efff9eaf8caeaf1d5ad22933caceadb29ebc1a06eedb564",
       "mutatedSourceSha256": "9617d7c7c06d63147773c5a92648296d5cf3e46b57f7b89570fdd32da17cb352",
       "killed": true
     },
@@ -66,11 +66,11 @@
       "name": "invalid fixture index accepted",
       "owner": "Token Tell Challenge contract rejects invalid answers, fixtures and random sources",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw error including 'outside' but got 'The pinned Challenge sample is incomp…'\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0"
+        "AssertionError: expected [Function] to throw error including 'outside' but got 'The pinned Challenge sample is incomp…'\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "b40d764deff76ed832ddf3627cda57092dcb59cf062a3cc1de3098f88d4c0135",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "481e49f88289289c14dd4fd6f533ac55773721013f0117e761731a9b5b8aab51",
       "mutatedSourceSha256": "5fccd8a3ed141fbfbca61bf98a2f70d698a35c0ed86b10fed4fef3b8ce96f99d",
       "killed": true
     },
@@ -78,11 +78,11 @@
       "name": "reversed class corpus",
       "owner": "Token Tell Challenge contract independently derives the exact paired-corpus outcomes",
       "failureMessages": [
-        "Error: The Challenge score disagrees with the pinned corpus.\n    at sampleFor (/private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.ts:100:11)\n    at createTokenChallenge (/private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.ts:115:18)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:26:22\n    at file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1"
+        "Error: The Challenge score disagrees with the pinned corpus.\n    at sampleFor (/private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.ts:100:11)\n    at createTokenChallenge (/private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.ts:115:18)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:26:22\n    at file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "701561ad52fd668ecee4342a2df3f39c60b24767e7fc7054c67107c883218bfe",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "dcdecb9dfad89f95da848db83e087d6614ef3ac0601a27a9cb07140a92a50e29",
       "mutatedSourceSha256": "e4e33f78ccb1d601f7f98ff9beb00facddd910bef5fd490f7ac989c490a4dae3",
       "killed": true
     },
@@ -90,11 +90,11 @@
       "name": "unpinned score accepted",
       "owner": "Token Tell Challenge contract refuses a scorer result that is not in the pinned class distribution",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:106:8\n    at file:///Users/gmcas/repo"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:106:8\n    at file:///Users/gmcas/repo"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "e697a6511b282ed4397e8c3b5738e4422ac15a3b9ef57d3e5bee926dbd62aa82",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "a8ebff963d697d2ac62cf4c5429419fdb67cd10e0beefee2dc09c2b9c6c5c450",
       "mutatedSourceSha256": "a4db4c42fde6ee9cc13401f547d5ce021dd7582146fa1f3cc2b4af8a911c1586",
       "killed": true
     },
@@ -102,11 +102,11 @@
       "name": "returned score shifted",
       "owner": "Token Tell Challenge contract independently derives the exact paired-corpus outcomes",
       "failureMessages": [
-        "AssertionError: expected 48 to be 88 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:32:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 48 to be 88 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:32:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "52a0fa8ff61e745f5faa5280283e7407bcf7fbfd54bf0d7df25efbf752dad146",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "93601cf52a24fec3a66513bb0032c93cf4fd89144432e80970b0b6ad7b4c3844",
       "mutatedSourceSha256": "b9af96ad82fdd51bd73c8d15c68f324c79adbd2177ae189074cf510a0560193f",
       "killed": true
     },
@@ -114,11 +114,11 @@
       "name": "returned threshold shifted",
       "owner": "Token Tell Challenge contract independently derives the exact paired-corpus outcomes",
       "failureMessages": [
-        "AssertionError: expected 48 to be 88 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:32:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 48 to be 88 // Object.is equality\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:32:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "dec44cd8b69e0139c135840219846ceec18ea189c3226b0caaf70d29dd8bb0df",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "ccdba665b6800cbcfb67d568651ad85166e2bfd1bf838fc91a0b11b47c1e759f",
       "mutatedSourceSha256": "4dd5a407f647bc28480f6c95f3e4354c2795aa2e9e8e836cca33b3f87043c121",
       "killed": true
     },
@@ -126,11 +126,11 @@
       "name": "sample argument accepted",
       "owner": "Token Tell Challenge contract enforces one no-argument call, sticky failures and closed state",
       "failureMessages": [
-        "Error: promise resolved \"{ score: 0.49516129032258066, …(4) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/"
+        "Error: promise resolved \"{ score: 0.49516129032258066, …(4) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "2837fa449ed9dbf41d1cde3f6efd030530b360dc4c515bd200fbfd76a96b8242",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "bbbe624f6453f1a466ea78144ad1f5c58866c17e47dc7feb54e84725c43e9401",
       "mutatedSourceSha256": "ddc44a6ad02ad7fc982ee7a621f0b8da80f2c6cd5af5e2598cc41e2fde243fda",
       "killed": true
     },
@@ -138,11 +138,11 @@
       "name": "second sample accepted",
       "owner": "Token Tell Challenge contract enforces one no-argument call, sticky failures and closed state",
       "failureMessages": [
-        "Error: promise resolved \"{ score: 0.49516129032258066, …(4) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/"
+        "Error: promise resolved \"{ score: 0.49516129032258066, …(4) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "da45828147bf517c9e446eff1be61a333a3158ad1ea44387f43abc1dbbdc1d12",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "1c2cd45b6ed8d044fa838167b6fea87ee3bf4eb996d978c1ec93295b2e727001",
       "mutatedSourceSha256": "5df8baf28681b8fb08b6e38e83f054615c647633f3e0f2c2b21a791494d1a827",
       "killed": true
     },
@@ -150,11 +150,11 @@
       "name": "sticky failure forgotten",
       "owner": "Token Tell Challenge contract enforces one no-argument call, sticky failures and closed state",
       "failureMessages": [
-        "Error: promise resolved \"{ score: 0.49516129032258066, …(4) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/"
+        "Error: promise resolved \"{ score: 0.49516129032258066, …(4) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "2797013fb6f45129955bae9b74285b84eb1c0e3d264ef3fb175601c53a9eace0",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "147e451647e4ebf73095c4ee136d04d530adbf515ee5885718e199628d981b50",
       "mutatedSourceSha256": "d5fefb41fac818ecfa134b4d7cb3b64d514cef1d36dd3f9358355cb6a64f3f3f",
       "killed": true
     },
@@ -162,11 +162,11 @@
       "name": "invalid answer accepted",
       "owner": "Token Tell Challenge contract rejects invalid answers, fixtures and random sources",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:90:46\n    at file:///Users/gmcas/repo"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:90:46\n    at file:///Users/gmcas/repo"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "5c6254075975d1f022e7c7585a8c6ca3ad999b3a1d66fcb790649d1465f2eff0",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "c22811dea1aaed2c5891de9fec63dbb0eaff0aa29234800ef2a405acb0e49458",
       "mutatedSourceSha256": "d84fbff2a672b60600abe2fb69f30dff873ef7bed07365189914ca33eb5f3f24",
       "killed": true
     },
@@ -174,11 +174,11 @@
       "name": "game remains open after scoring",
       "owner": "Token Tell Challenge contract enforces one no-argument call, sticky failures and closed state",
       "failureMessages": [
-        "Error: promise resolved \"{ score: 0.49516129032258066, …(4) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/"
+        "Error: promise resolved \"{ score: 0.49516129032258066, …(4) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "5e5bfc87bf0124874cd947c9fdc0cdfa9e4bed740b915cdfcf85dabac5461433",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "6619f0ed326e51e106372df23e2881696860b1d35a1e4fb6d6ee048a5cfcae09",
       "mutatedSourceSha256": "d9f4832b096c1bf699f1c33b02521e651840d7d6b832afa961742799f66eb3f2",
       "killed": true
     },
@@ -186,11 +186,11 @@
       "name": "hidden class exposed in record",
       "owner": "Token Tell Challenge contract returns only the public no-edit score contract and independent records",
       "failureMessages": [
-        "AssertionError: expected { …(6) } to not have property \"bit\"\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:50:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { …(6) } to not have property \"bit\"\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:50:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "f001a25642a0dca996de2e4830ec6f34bc6faede10934f2f27d2134641474067",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "734bf18a55173f03eb20b0a8df2d6c480a8bd9f85a0ac3dd90ab383f21424572",
       "mutatedSourceSha256": "260c6ab2bc24114784f2d0bf42be3078495957d9b1c334456540a6e98a3194f0",
       "killed": true
     },
@@ -198,11 +198,11 @@
       "name": "corpus index exposed in record",
       "owner": "Token Tell Challenge contract returns only the public no-edit score contract and independent records",
       "failureMessages": [
-        "AssertionError: expected { …(6) } to not have property \"index\"\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-pOYdz0/src/token-challenge.test.ts:51:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { …(6) } to not have property \"index\"\n    at /private/var/folders/wz/rhjpp_9d3ql1ykjyrjtwjjwr0000gn/T/token-tell-challenge-mutations-MYGujr/src/token-challenge.test.ts:51:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/gmcas/repos/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940",
-      "mutatedBundleSha256": "164860655cab8acd5c7895d6386525cac1ccfc7f9c8409eb842898ac1282b39d",
+      "baselineBundleSha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1",
+      "mutatedBundleSha256": "028c217c52aa6ec94a57801c16fba82a2cd8e2d29116277a7e95359f62fe2193",
       "mutatedSourceSha256": "f2cc1fdb28b8b9a386d4b7a0298e677f6bc1a30c9fa4b1905fa9021205dc385f",
       "killed": true
     }
@@ -211,8 +211,8 @@
   "restored": true,
   "allKilled": true,
   "restoredBundle": {
-    "file": "dist/assets/index-vIfQI5dm.js",
-    "sha256": "d3ecd62906d45b7e619a6a1311a8b6cc3a694ec88bda8fc6e18cd94df8b27940"
+    "file": "dist/assets/index-BJ6VhuHi.js",
+    "sha256": "cae7bf4d7314a46ff4fa4357cd9b4b4aef0da854f047537bc271c5d56715eaf1"
   },
   "restoredBundleMatchesBaseline": true
 }

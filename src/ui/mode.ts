@@ -143,6 +143,10 @@ function scrollToAnchor(anchorId: string, behavior?: ScrollBehavior): void {
   // scroll offset is computed against them.
   requestAnimationFrame(() => {
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // An immediate deep link can overtake a smooth section-preserving scroll
+    // scheduled by the depth control. Stop that older animation at its current
+    // position before placing the newly requested target.
+    if (behavior === 'instant') window.scrollTo({ top: window.scrollY, behavior: 'instant' });
     target.scrollIntoView({ behavior: behavior ?? (smooth ? 'smooth' : 'auto'), block: 'start' });
   });
 }

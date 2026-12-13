@@ -186,7 +186,7 @@ function activateChallengeHash(): void {
   // A deep link is an address, not a tour through every chapter above it. An
   // atomic jump also prevents the chapter observer from rewriting the URL to
   // an intermediate section while a smooth scroll crosses the full document.
-  setMode('lab', { anchor: 'challenge', behavior: 'auto' });
+  setMode('lab', { anchor: 'challenge', behavior: 'instant' });
 }
 window.addEventListener('hashchange', activateChallengeHash);
 activateChallengeHash();
