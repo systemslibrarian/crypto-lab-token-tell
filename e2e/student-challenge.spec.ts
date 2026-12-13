@@ -16,6 +16,21 @@ async function enter(page: Page): Promise<void> {
   await expect(page.locator('#student-code')).toBeVisible();
 }
 
+async function settleNavigation(page: Page): Promise<void> {
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    let previousY = Number.NaN;
+    let stableFrames = 0;
+    const sample = (): void => {
+      const y = window.scrollY;
+      stableFrames = Number.isNaN(previousY) || Math.abs(y - previousY) < 0.5 ? stableFrames + 1 : 0;
+      previousY = y;
+      if (stableFrames >= 6) resolve();
+      else requestAnimationFrame(sample);
+    };
+    sample();
+  }));
+}
+
 async function runBatch(page: Page, trials: number): Promise<number> {
   await page.locator('#student-trials').fill(String(trials));
   await page.locator('#student-run').click();
@@ -52,6 +67,21 @@ test.describe('Python Challenge', () => {
       await expect(page.locator('#challenge h2')).toBeInViewport();
     }
     expect(pythonRequests).toEqual([]);
+  });
+
+  test('Demo Challenge navigation settles on the canonical anchor', async ({ page }) => {
+    for (const route of ['click', 'challenge', 'student-adversary', 'attack-challenge']) {
+      await test.step(route, async () => {
+        await page.goto('./?mode=demo');
+        if (route === 'click') await page.locator('.challenge-callout a').click();
+        else await page.evaluate((anchor) => { window.location.hash = anchor; }, route);
+        await expect(page.getByRole('button', { name: 'Full lab', exact: true })).toHaveAttribute('aria-pressed', 'true');
+        await expect(page).toHaveURL(/\?mode=lab#challenge$/);
+        await expect(page.locator('#challenge h2')).toBeInViewport();
+        await settleNavigation(page);
+        await expect(page).toHaveURL(/\?mode=lab#challenge$/);
+      });
+    }
   });
 
   test('threshold program measures near eleven twelfths while the constant control stays near one half', async ({ page }) => {

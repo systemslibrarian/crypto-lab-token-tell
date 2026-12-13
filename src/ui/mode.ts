@@ -133,7 +133,7 @@ export function onModeChange(listener: (mode: Mode) => void): () => void {
   };
 }
 
-function scrollToAnchor(anchorId: string): void {
+function scrollToAnchor(anchorId: string, behavior?: ScrollBehavior): void {
   const target = document.getElementById(anchorId);
   if (!target) return;
   const url = new URL(window.location.href);
@@ -143,18 +143,18 @@ function scrollToAnchor(anchorId: string): void {
   // scroll offset is computed against them.
   requestAnimationFrame(() => {
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    target.scrollIntoView({ behavior: behavior ?? (smooth ? 'smooth' : 'auto'), block: 'start' });
   });
 }
 
-export function setMode(mode: Mode, options: { anchor?: string } = {}): void {
+export function setMode(mode: Mode, options: { anchor?: string; behavior?: ScrollBehavior } = {}): void {
   const changed = mode !== currentMode();
   active = mode;
   writeStored(mode);
   setParam(MODE_PARAM, mode);
   applyMode();
   if (changed) for (const listener of listeners) listener(mode);
-  if (options.anchor) scrollToAnchor(options.anchor);
+  if (options.anchor) scrollToAnchor(options.anchor, options.behavior);
 }
 
 /** A branch out of the short route: the target is lab-only, so open the lab first. */

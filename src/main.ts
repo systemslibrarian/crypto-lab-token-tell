@@ -82,8 +82,18 @@ const EXPERIMENT_PARAMS = ['sample', 'scenario', 'sign'];
 const landing = window.location.hash;
 
 function honourLanding(): void {
-  const shared = window.location.hash.startsWith('#share=');
-  if (shared || challengeHashes.has(landing)) {
+  const currentHash = window.location.hash;
+  const shared = currentHash.startsWith('#share=');
+  // Challenge navigation can happen while the cooperative render pass is
+  // still adding panels above its host. Honour the current address once that
+  // pass finishes, without mistaking an observer-updated hash for the address
+  // that a different cold deep link originally requested.
+  if (shared || challengeNavigationRequested) {
+    if (!shared && currentHash !== '#challenge') {
+      const url = new URL(window.location.href);
+      url.hash = '#challenge';
+      window.history.replaceState(window.history.state, '', url);
+    }
     document.getElementById('challenge')?.scrollIntoView({ block: 'start' });
     return;
   }
@@ -160,9 +170,11 @@ void renderAll().then(() => {
 });
 
 const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
+let challengeNavigationRequested = false;
 function activateChallengeHash(): void {
   const shared = window.location.hash.startsWith('#share=');
   if (!shared && !challengeHashes.has(window.location.hash)) return;
+  challengeNavigationRequested = true;
   if (shared) {
     setMode('lab');
     requestAnimationFrame(() => document.getElementById('challenge')?.scrollIntoView({ block: 'start' }));
@@ -171,7 +183,10 @@ function activateChallengeHash(): void {
   if (!shared && window.location.hash !== '#challenge') {
     window.history.replaceState(window.history.state, '', '#challenge');
   }
-  setMode('lab', { anchor: 'challenge' });
+  // A deep link is an address, not a tour through every chapter above it. An
+  // atomic jump also prevents the chapter observer from rewriting the URL to
+  // an intermediate section while a smooth scroll crosses the full document.
+  setMode('lab', { anchor: 'challenge', behavior: 'auto' });
 }
 window.addEventListener('hashchange', activateChallengeHash);
 activateChallengeHash();
