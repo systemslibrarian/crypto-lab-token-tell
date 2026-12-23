@@ -153,9 +153,15 @@ plus the reference section: the limitations, the maths, the test vectors and the
    individual verdicts underneath it, counted on the same documents at the same moment,
    stay exactly as weak as Act II said they were.
 10. **Challenge.** Write `def adversary(oracle) -> int:` in Python and classify one public
-    no-edit mean g-score. The threshold solution is exactly right on 88 of the 96 pinned
-    samples (11/12 success and 5/6 signed advantage); the constant control is exactly one
-    half. Random runs sample with replacement, so the displayed measurement fluctuates.
+    no-edit mean g-score. `oracle.sample()` (once per game) returns the score, the threshold,
+    the token count and the edit preset; return 0 for unmarked or 1 for watermarked. The
+    threshold solution is exactly right on 88 of the 96 pinned samples (11/12 success and 5/6
+    signed advantage); the constant control is exactly one half. Random runs sample with
+    replacement, so the displayed measurement fluctuates. The scored-position count is not
+    returned: many watermarked passages in this corpus repeat a few tokens, so that count
+    alone would separate the classes without the key. The 96 scores are public, so a program
+    that memorizes them beats the threshold rule; the panel says that this measures the
+    corpus, not a detector.
 
 ## Live Demo
 
@@ -335,8 +341,13 @@ python3 -m unittest discover -s python/tests -v
 ```
 
 The browser remains authoritative because it recomputes the selected token sequence with
-the lab's existing TypeScript scorer. The kit carries the same checked public score and
-scored-position values for repeatable home practice.
+the lab's existing TypeScript scorer. The kit carries the same checked public scores for
+repeatable home practice. Its `run_game.py` runs the program in a separate Python process, as the
+page does, and gives it an oracle with `sample()` and nothing else; the hidden class stays
+in the game's process. It checks answers as the page does (`True` and `False` count as 1
+and 0), keeps the page's 4-second limit per game, and stops at the first broken rule even
+when the program catches the error. Its helpers file is
+the page's own `helpers.py`.
 
 ## How to Run Locally
 
@@ -410,13 +421,13 @@ pip install -r tools/requirements-transformers.txt  # capture_sampling_table.py 
 
 ```
 npm test              # unit, Python-kit, and Tier A Challenge mutation gates
-npm run test:unit     # 239 unit tests, including differential vectors from both references
-npm run test:python   # 5 native Python kit tests
-npm run test:student-mutations # 16 Challenge source conditions, each built and killed
+npm run test:unit     # 242 unit tests, including differential vectors from both references
+npm run test:python   # 19 native Python kit tests
+npm run test:student-mutations # 19 Challenge source conditions, each built and killed
 npm run verify        # the independent verifier: 112 checks, sharing no module with the lab
 npm run verify:manifest
 npm run verify:computations   # every computable claim evaluated in its own declared language
-npm run test:a11y     # all browser suites, 74 tests, against the production build
+npm run test:a11y     # all browser suites, 76 tests, against the production build
 ```
 
 `npm run test:a11y` builds the site and serves the build with `vite preview` before it

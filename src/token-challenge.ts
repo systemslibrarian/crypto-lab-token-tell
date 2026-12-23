@@ -43,6 +43,7 @@ export const TOKEN_COUNT = 320;
 export const SAMPLE_COUNT_PER_CLASS = 48;
 export const DETECTOR_THRESHOLD = stats.threshold_fpr_1_percent;
 const GPT2_EOS = 50256;
+const CLASS_NAMES = ['unmarked', 'watermarked'] as const;
 const SCORE_TOLERANCE = 1e-12;
 
 const webPlatform: TokenChallengePlatform = {
@@ -78,6 +79,7 @@ function checkedFixture(fixture: TokenChallengeFixture): TokenChallengeFixture {
   return { bit: fixture.bit, index: fixture.index };
 }
 
+/** sample() and sample(None) arrive as [] and null; both mean "no argument". */
 function noArgument(raw: unknown): boolean {
   return raw === undefined || raw === null || (Array.isArray(raw) && raw.length === 0);
 }
@@ -142,12 +144,15 @@ export function createTokenChallenge(
         transcript.push({
           method: 'sample',
           input: 'none',
-          output: 'copied detector score, threshold, scored-position count and no-edit preset',
+          output: 'detector score, threshold, token count and edit preset',
         });
+        // The scored-position count is deliberately not returned. Many watermarked passages
+        // in this corpus repeat the same few tokens, so repeated-context masking leaves them
+        // with very few scored positions. That count alone separates the two classes about
+        // as well as the threshold rule does, without the score and without the key.
         return {
           score: sample.score,
           threshold: DETECTOR_THRESHOLD,
-          scored_positions: sample.scoredPositions,
           token_count: TOKEN_COUNT,
           edit_preset: 'none',
         };
@@ -161,7 +166,7 @@ export function createTokenChallenge(
       return {
         won,
         title: won ? 'Correct text class' : 'Incorrect text class',
-        detail: `Your guess was ${guess}; this trial used class ${chosen.bit}.`,
+        detail: `You answered ${guess}. This game used class ${chosen.bit} (${CLASS_NAMES[chosen.bit]}).`,
         queries: transcript.map((entry) => ({ ...entry })),
         distinguishing: { bit: chosen.bit, guess },
         record: {

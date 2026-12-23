@@ -1,3 +1,9 @@
 def adversary(oracle) -> int:
     sample = oracle.sample()
-    return 1 if sample["score"] >= sample["threshold"] else 0
+    score = sample["score"]
+    threshold = sample["threshold"]
+    # Detector rule: a score at or above
+    # the threshold means watermarked.
+    if score >= threshold:
+        return 1
+    return 0

@@ -140,6 +140,24 @@ test.describe('Python Challenge', () => {
     await expect(page.locator('#student-share-status')).toContainText('too long to share as a link');
   });
 
+  test('sample() shows only four public fields, None counts as no argument, and a second call stops the run', async ({ page }) => {
+    await enter(page);
+    // The page's runner turns True/False into 1/0; the kit's run_game.py does the same.
+    await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    s = oracle.sample(None)\n    print(sorted(s))\n    return s["score"] >= s["threshold"]\n');
+    await runBatch(page, 10);
+    await expect(page.locator('#student-output')).toHaveText("['edit_preset', 'score', 'threshold', 'token_count']");
+    for (const [source, message] of [
+      ['def adversary(oracle) -> int:\n    s = oracle.sample()\n    return 1 if s["scored_positions"] < 176 else 0\n', "KeyError: 'scored_positions'"],
+      ['def adversary(oracle) -> int:\n    s = oracle.sample()\n    try:\n        oracle.sample()\n    except Exception:\n        pass\n    return 1 if s["score"] >= s["threshold"] else 0\n', 'sample may be called once'],
+    ] as const) {
+      await page.locator('#student-code').fill(source);
+      await page.locator('#student-run').click();
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+      await expect(page.locator('#student-state')).toContainText(message);
+      await expect(page.locator('#student-completed')).toHaveText('0');
+    }
+  });
+
   test('runtime-load failure names the cause, links the kit, and recovers', async ({ page }) => {
     await page.route('**/pyodide/**', (route) => route.fulfill({ status: 404, body: 'gone' }));
     await enter(page);

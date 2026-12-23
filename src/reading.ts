@@ -59,8 +59,8 @@ export const READING_DATA = {
       { paper: 'dss', why: 'The governing standard is the source for the P-256 ECDSA comparison.' },
     ],
     challenge: [
-      { paper: 'synthid', why: 'The configured mean-score detector supplies the one-score classification rule used by the Challenge.' },
-      { paper: 'reliability', why: 'The reliability analysis is why the result is scoped to this fixed corpus, configuration and no-edit preset.' },
+      { paper: 'synthid', why: 'It describes the mean g-value score that this lab’s detector computes and that your program receives.' },
+      { paper: 'reliability', why: 'It shows that detection depends on the edits made to a text and on how much text is checked. That is why this result holds only for these unedited stored passages.' },
     ],
   },
   labels: {

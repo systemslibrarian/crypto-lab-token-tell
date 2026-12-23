@@ -35,6 +35,9 @@ const owners = {
   'game remains open after scoring': 'enforces one no-argument call, sticky failures and closed state',
   'hidden class exposed in record': 'returns only the public no-edit score contract and independent records',
   'corpus index exposed in record': 'returns only the public no-edit score contract and independent records',
+  'scored positions disclosed by sample': 'returns only the public no-edit score contract and independent records',
+  'null argument refused': 'accepts exactly the no-argument forms the Python runner sends',
+  'outcome hides the true class': 'explains each outcome with the answer and the true class',
 };
 
 const mutations = [
@@ -57,6 +60,9 @@ const mutations = [
   ['game remains open after scoring', [['      closed = true;', '      closed = false;']]],
   ['hidden class exposed in record', [['          calls,\n', '          calls, bit: chosen.bit,\n']]],
   ['corpus index exposed in record', [['          calls,\n', '          calls, index: chosen.index,\n']]],
+  ['scored positions disclosed by sample', [['          token_count: TOKEN_COUNT,\n', '          scored_positions: sample.scoredPositions,\n          token_count: TOKEN_COUNT,\n']]],
+  ['null argument refused', [['return raw === undefined || raw === null || (Array.isArray(raw) && raw.length === 0);', 'return raw === undefined || (Array.isArray(raw) && raw.length === 0);']]],
+  ['outcome hides the true class', [['This game used class ${chosen.bit} (${CLASS_NAMES[chosen.bit]}).', 'This game is over (${CLASS_NAMES.length} classes).']]],
 ];
 
 const evidence = {

@@ -30,23 +30,26 @@ describe('Token Tell Challenge contract', () => {
       }
     }
     expect(measured).toBe(88);
-  });
+    // Scoring all 96 passages takes several seconds on a busy machine.
+  }, 60_000);
 
   it('returns only the public no-edit score contract and independent records', async () => {
     const game = createTokenChallenge(fixture(1, 47));
     const sample = await game.oracles.sample(undefined) as Record<string, number | string>;
+    // Exactly these four fields: the scored-position count would separate the classes
+    // through repetition in this corpus, without the score and without the key.
+    expect(Object.keys(sample).sort()).toEqual(['edit_preset', 'score', 'threshold', 'token_count']);
     expect(typeof sample.score).toBe('number');
     expect(sample.threshold).toBe(DETECTOR_THRESHOLD);
     expect(sample.token_count).toBe(320);
     expect(sample.edit_preset).toBe('none');
-    expect(sample.scored_positions).toBeGreaterThan(0);
     const guess = thresholdGuess(sample.score as number);
     const result = await game.finish(guess);
     expect(result.won).toBe(guess === 1);
     expect(result.record).toMatchObject({
-      construction: 'deepmind-addb4a1', editPreset: 'none', tokenCount: 320,
-      scoredPositions: sample.scored_positions, calls: 1,
+      construction: 'deepmind-addb4a1', editPreset: 'none', tokenCount: 320, calls: 1,
     });
+    expect((result.record as Record<string, unknown>).scoredPositions).toBeGreaterThan(0);
     expect(result.record).not.toHaveProperty('bit');
     expect(result.record).not.toHaveProperty('index');
   });
@@ -82,6 +85,34 @@ describe('Token Tell Challenge contract', () => {
     const closed = createTokenChallenge(fixture(0));
     await closed.finish(0);
     await expect(closed.oracles.sample(null)).rejects.toThrow('already closed');
+  });
+
+  it('accepts exactly the no-argument forms the Python runner sends', async () => {
+    // Python's oracle.sample() arrives as [], oracle.sample(None) as null.
+    for (const raw of [undefined, null, []]) {
+      const game = createTokenChallenge(fixture(1, 3));
+      await expect(game.oracles.sample(raw)).resolves.toMatchObject({ edit_preset: 'none' });
+    }
+    for (const raw of [0, false, '', [null], [[]], {}, Uint8Array.of()]) {
+      const game = createTokenChallenge(fixture(1, 3));
+      await expect(game.oracles.sample(raw)).rejects.toThrow('sample takes no argument.');
+    }
+  });
+
+  it('explains each outcome with the answer and the true class', async () => {
+    const right = createTokenChallenge(fixture(1, 0));
+    await right.oracles.sample(null);
+    expect(await right.finish(1)).toMatchObject({
+      won: true, title: 'Correct text class',
+      detail: 'You answered 1. This game used class 1 (watermarked).',
+      distinguishing: { bit: 1, guess: 1 },
+    });
+    const wrong = createTokenChallenge(fixture(0, 0));
+    expect(await wrong.finish(1)).toMatchObject({
+      won: false, title: 'Incorrect text class',
+      detail: 'You answered 1. This game used class 0 (unmarked).',
+      distinguishing: { bit: 0, guess: 1 },
+    });
   });
 
   it('rejects invalid answers, fixtures and random sources', async () => {
