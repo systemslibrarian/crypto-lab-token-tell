@@ -26,18 +26,18 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "ajv": "^8.20.0",
     "happy-dom": "^21.0.4",
-    "js-yaml": "^5.6.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.2",
+    "js-yaml": "^5.6.1",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.4",
     "vitest": "^5.0.3"
   },
   "dependencies": {
-    "@noble/hashes": "^2.4.0",
+    "@noble/hashes": "^2.5.1",
     "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8"
   }
 }
