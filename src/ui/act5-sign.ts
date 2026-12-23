@@ -264,8 +264,8 @@ export function renderAct5(root: HTMLElement): void {
   clear(root);
   const stage = remountStage(ACT_5);
   // The numeral is the anchor, the README and the verifier's name for this beat; the noun
-  // phrase is the chapter chip standing directly above it. Carrying both is what stops a
-  // visitor twenty-five seconds into the short route being told they are at Act V of
+  // phrase is the exhibit strip's name for it. Carrying both is what stops a visitor
+  // twenty-five seconds into the short route being told they are at Act V of
   // something whose first four acts the page is not offering them.
   root.append(...actHeader(
     'act-5',

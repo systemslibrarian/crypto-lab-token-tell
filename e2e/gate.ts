@@ -841,8 +841,8 @@ export async function scan(page: Page, label: string): Promise<void> {
   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
   // has the shape they catch: a sticky `<header role="banner">` above a
   // `<div id="app">` holding a `<header class="cl-hero">` with an
-  // `<aside class="cl-hero-why">` inside it, two `<nav>`s (the shared actions
-  // and the section list), one `<main>` wrapping the acts, and a footer. The
+  // `<aside class="cl-hero-why">` inside it, three `<nav>`s (the shared actions,
+  // the exhibit strip and Related demos), one `<main>` wrapping the acts, and a footer. The
   // aside sits OUTSIDE `<main>` for this reason: nested inside it, the
   // complementary landmark is no longer top level and this run says so.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
@@ -958,7 +958,7 @@ type ScanAt = (state: string) => Promise<void>;
  *    `page.click()` resolves — but only until something scrolls out from under
  *    the cursor, which several of these actions do, so the states meant to be
  *    hovered are hovered explicitly rather than inherited from a click.
- *    `button:hover`, `.mode-switch-option:hover`, `.chapters-link:hover` and
+ *    `button:hover`, `.mode-switch-option:hover`, `.exhibit-strip-item:hover` and
  *    `.cl-btn:hover` all repaint an edge or a fill.
  *
  *  - NO FIXED TIMEOUTS. Every wait is on a real DOM completion signal: a
@@ -1179,7 +1179,7 @@ async function driveDemo(page: Page, scanAt: ScanAt): Promise<void> {
   await expect(challenge.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
   await scanAt('demo — the Python Challenge rejected a wrong return type');
 
-  await driveChapters(page, scanAt, 'demo');
+  await driveStrip(page, scanAt, 'demo');
 
   // ── Presenter reliability: recover a tampered page without a reload ─────
   await act5.getByRole('button', { name: 'Flip one byte of the asset' }).click();
@@ -1196,64 +1196,37 @@ async function driveDemo(page: Page, scanAt: ScanAt): Promise<void> {
 }
 
 /**
- * The chapter control, in whichever of its two shapes this viewport gets.
- *
- * One control, two renderings: a row of links on a wide screen, a chooser and
- * two step buttons on a phone, with the one that does not apply removed by
- * `display: none` rather than faded out. Which is operable is asked rather than
- * assumed — driving the other would time out on an element with no box, and
- * asserting on it would be asserting about something no reader can reach.
+ * The exhibit strip, which is the same eleven links at every width and at both
+ * depths: one row on a wide screen, a grid on a phone.
  *
  * Nothing here assumes where in the list the drive arrived: the earlier beats
- * scroll the page, so the current chapter is wherever they left it, and the
+ * scroll the page, so the current exhibit is wherever they left it, and the
  * ends of the range are reached by choosing them rather than by counting on
- * them.
+ * them. The Challenge cell opens the full lab, as every Challenge link does, so
+ * the depth the drive was in is put back before it returns.
  */
-async function driveChapters(page: Page, scanAt: ScanAt, depth: string): Promise<void> {
-  const row = page.locator('.chapters-inner');
-  if (await row.isVisible()) {
-    const links = row.locator('.chapters-link');
-    const last = links.last();
-    // Nine chapter names are wider than the strip at every desktop width, so
-    // focusing the last one is also the check that a link the reader cannot
-    // see is still reachable and still brings itself into view.
-    await last.focus();
-    await expect(last).toBeFocused();
-    await scanAt(`${depth} — the last chapter link focused, revealed inside the strip`);
-    await last.hover();
-    await scanAt(`${depth} — a chapter link hovered`);
-    await last.click();
-    await expect(last).toHaveAttribute('aria-current', 'true');
-    await scanAt(`${depth} — the last chapter marked as current`);
-    await links.first().click();
-    await expect(links.first()).toHaveAttribute('aria-current', 'true');
-    return;
+async function driveStrip(page: Page, scanAt: ScanAt, depth: 'demo' | 'lab'): Promise<void> {
+  const links = page.locator('.exhibit-strip-item');
+  await expect(links).toHaveCount(11);
+  const first = links.first();
+  const last = links.last();
+  await last.focus();
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport();
+  await scanAt(`${depth} — the last strip link focused`);
+  await last.hover();
+  await scanAt(`${depth} — a strip link hovered`);
+  await last.click();
+  await expect(last).toHaveAttribute('aria-current', 'true');
+  await scanAt(`${depth} — the last exhibit marked as current`);
+  if (depth === 'demo') {
+    await page.getByRole('button', { name: 'Demo', exact: true }).click();
+    await expectDepthApplied(page, 'demo');
   }
-
-  const compact = page.locator('.chapters-compact');
-  await expect(compact).toBeVisible();
-  const select = page.locator('#chapter-select');
-  const previous = page.getByRole('button', { name: 'Previous section' });
-  const next = page.getByRole('button', { name: 'Next section' });
-  const options = await select.locator('option').count();
-
-  await select.selectOption({ index: 0 });
-  // The ends of the range are genuinely inactive, and a real `disabled` is what
-  // keeps them out of the tab order and out of the oracles that exempt an
-  // inactive control. Each end is its own rendering.
-  await expect(previous).toBeDisabled();
-  await scanAt(`${depth} — the compact chapter control at the first chapter`);
-  await select.focus();
-  await expect(select).toBeFocused();
-  await scanAt(`${depth} — the chapter chooser focused`);
-  await next.click();
-  await expect(previous).toBeEnabled();
-  await scanAt(`${depth} — one chapter stepped forward`);
-  await select.selectOption({ index: options - 1 });
-  await expect(next).toBeDisabled();
-  await scanAt(`${depth} — the last chapter chosen, and the step forward disabled`);
-  await select.selectOption({ index: 0 });
-  await expect(previous).toBeDisabled();
+  await first.click();
+  await expect(first).toHaveAttribute('aria-current', 'true');
+  await expect(last).not.toHaveAttribute('aria-current', 'true');
+  await scanAt(`${depth} — the first exhibit marked as current`);
 }
 
 /**
@@ -1466,7 +1439,7 @@ async function driveLab(page: Page, scanAt: ScanAt): Promise<void> {
   await scanAt('every folded explanation open at once');
   for (const index of opened) await summaries.nth(index).click();
 
-  await driveChapters(page, scanAt, 'lab');
+  await driveStrip(page, scanAt, 'lab');
 
   // ── Focus rings on two different control shapes ─────────────────────────
   // `locator.focus()` succeeds on an element that paints nothing, so each is

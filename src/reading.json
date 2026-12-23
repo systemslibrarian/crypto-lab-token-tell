@@ -1,0 +1,48 @@
+[
+  {
+    "label": "Opening experiment, Act I — The hidden choice, Act II — Find the signal, Act VII — What each proves, Reference, Challenge",
+    "citation": "Sumanth Dathathri, Abigail See, Sumedh Ghaisas, Po-Sen Huang, Rob McAdam, Johannes Welbl, Vandana Bachani, Alex Kaskasoli, Robert Stanforth, Tatiana Matejovicova, Jamie Hayes, Nidhi Vyas, Majd Al Merey, Jonah Brown-Cohen, Rudy Bunel, Borja Balle, Taylan Cemgil, Zahra Ahmed, Kitty Stacpoole, Ilia Shumailov, Ciprian Baetu, Sven Gowal, Demis Hassabis, Pushmeet Kohli, “Scalable watermarking for identifying large language model outputs,” Nature, 634(8035), 2024, pp. 818–823.",
+    "doi": "10.1038/s41586-024-08025-4",
+    "catalogId": "CL18617",
+    "checkedUtc": "2026-12-12",
+    "note": "Opening experiment: The detector and tournament-sampling sections define the keyed g-value evidence reproduced by the opening experiment. Act I — The hidden choice: The methods and supplementary construction describe the tournament choice and its distortion boundary. Act II — Find the signal: The scoring section defines the mean g-value statistic and its unwatermarked expectation. Act VII — What each proves: The paper scopes its detector to the configured watermark and evaluates identification rather than general authorship. Reference: The primary construction and evaluation are the source for the lab’s terminology and pinned implementation comparison. Challenge: It describes the mean g-value score that this lab’s detector computes and that your program receives."
+  },
+  {
+    "label": "Act III — Entropy",
+    "citation": "Miranda Christ, Sam Gunn, Or Zamir, “Undetectable Watermarks for Language Models,” Cryptology ePrint Archive, Report 2023/763, 2023.",
+    "doi": null,
+    "catalogId": "CL9590",
+    "checkedUtc": "2026-12-12",
+    "officialSource": "https://eprint.iacr.org/2023/763",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Published as an IACR Cryptology ePrint Archive report, which has no DOI.",
+    "note": "Act III — Entropy: The definitions distinguish computational undetectability from the empirical detector score shown by the lab."
+  },
+  {
+    "label": "Opening experiment, Act IV — Attack it, Act VIII — Measure a population, Challenge",
+    "citation": "John Kirchenbauer, Jonas Geiping, Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha, Micah Goldblum, Tom Goldstein, “On the Reliability of Watermarks for Large Language Models,” arXiv, 2023.",
+    "doi": "10.48550/arXiv.2306.04634",
+    "catalogId": "ARX-2306.04634v4",
+    "checkedUtc": "2026-12-12",
+    "note": "Opening experiment: The threat-model and removal sections explain why detector reliability depends on the watermark, attack and evaluation setting. Act IV — Attack it: The attack evaluation identifies edits and paraphrasing as explicit robustness questions rather than universal guarantees. Act VIII — Measure a population: The reliability study motivates measuring false-positive and true-positive behavior over populations rather than one score. Challenge: It shows that detection depends on the edits made to a text and on how much text is checked. That is why this result holds only for these unedited stored passages."
+  },
+  {
+    "label": "Act V — Sign it, Act VI — Sign a lie, Act VII — What each proves",
+    "citation": "Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar, Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman, Bharg Barot, Kaur Kullman, “Verifying Provenance of Digital Media: Security Analysis of C2PA and its Implementation,” Cryptology ePrint Archive, Report 2026/804, 2026.",
+    "doi": null,
+    "catalogId": "CL178",
+    "checkedUtc": "2026-12-12",
+    "officialSource": "https://eprint.iacr.org/2026/804",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Published as an IACR Cryptology ePrint Archive report, which has no DOI.",
+    "note": "Act V — Sign it: The system analysis separates a valid signed claim from the trust and binding questions a verifier still has to answer. Act VI — Sign a lie: The attack analysis shows why signature validity alone does not establish that every signed assertion is true. Act VII — What each proves: The provenance analysis supplies the contrasting signed-claim model and its implementation limits."
+  },
+  {
+    "label": "Act V — Sign it, Reference",
+    "citation": "National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023.",
+    "doi": "10.6028/NIST.FIPS.186-5",
+    "catalogId": "CL11487",
+    "checkedUtc": "2026-12-12",
+    "note": "Act V — Sign it: Sections 6 and 6.4 specify ECDSA signature generation and verification. Reference: The governing standard is the source for the P-256 ECDSA comparison."
+  }
+]

@@ -2,7 +2,7 @@
  * Copy the link to what is currently on screen.
  *
  * The address bar is already a working deep link — the mode is written into it on every
- * change and the chapter control keeps the anchor current — so sharing is a copy, not a
+ * change and the exhibit strip keeps the anchor current — so sharing is a copy, not a
  * link builder. What it must not do is fail silently: `navigator.clipboard` is absent
  * outside a secure context and rejects without a user gesture or a permission, and an
  * unhandled rejection from a copy button is both a broken affordance and a console error

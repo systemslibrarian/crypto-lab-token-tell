@@ -637,7 +637,7 @@ export async function auditContrast(
       //     hearing — the reset status in `index.html:217`, the depth switch's,
       //     the copy-link one, the hero sweep's and Act VII's;
       //   - names and descriptions for controls whose visible text is not
-      //     enough on its own: the chapter chooser's label, the three
+      //     enough on its own: the three
       //     `Show calculation` suffixes that tell one card's disclosure from
       //     another's, and the two `title`-replacing notes on Copy link and
       //     the global reset;

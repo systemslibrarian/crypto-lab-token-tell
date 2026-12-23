@@ -19,9 +19,8 @@
  * it stands. `auditNonText` runs from inside `scan()` rather than from a
  * logging wrapper, so it judged every state `driveAllStates` reaches, at both
  * depths and both viewports: arrival and the staged reveal; the depth control
- * focused, hovered and pressed in both directions; the chapter control, which
- * is the link row at 1280 and the chooser with its two step buttons at 380,
- * each end of its range disabled in turn; the three calculation trails open at
+ * focused, hovered and pressed in both directions; the exhibit strip, focused,
+ * hovered and marked; the three calculation trails open at
  * once; the digests revealed and the clipboard refused; the wrong-key sweep
  * busy and settled; Act V's mutation controls disabled with no manifest to
  * break; the corpus and attack sweeps; the mechanism control at each of its

@@ -1,26 +1,46 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { READING_DATA, readingSectionMarkup, withReading } from './reading.ts';
+import { EXHIBIT_NOTES, READING_LIST, withReading } from './reading.ts';
 
 const expected = [
   '10.1038/s41586-024-08025-4',
-  undefined,
+  null,
   '10.48550/arXiv.2306.04634',
-  undefined,
+  null,
   '10.6028/NIST.FIPS.186-5',
 ] as const;
 
+/** The exhibits the list names, with the element id of each on the page. */
+const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+  'Opening experiment': 'hero-experiment',
+  'Act I — The hidden choice': 'act-1',
+  'Act II — Find the signal': 'act-2',
+  'Act III — Entropy': 'act-3',
+  'Act IV — Attack it': 'act-4',
+  'Act V — Sign it': 'act-5',
+  'Act VI — Sign a lie': 'act-6',
+  'Act VII — What each proves': 'act-7',
+  'Act VIII — Measure a population': 'act-8',
+  Reference: 'reference',
+  Challenge: 'challenge-panel',
+};
+
+const index = readFileSync('index.html', 'utf8');
+
 describe('Further reading data', () => {
   it('pins the five selected catalog sources and registry check date', () => {
-    expect(Object.values(READING_DATA.papers).map((paper) => 'doi' in paper ? paper.doi : undefined)).toEqual(expected);
-    expect(Object.values(READING_DATA.papers).map((paper) => paper.library)).toEqual([
+    expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
+    expect(READING_LIST.map((record) => record.catalogId)).toEqual([
       'CL18617', 'CL9590', 'ARX-2306.04634v4', 'CL178', 'CL11487',
     ]);
-    expect(Object.values(READING_DATA.papers).every((paper) => paper.checkedUtc === '2026-12-12')).toBe(true);
-    const markup = readingSectionMarkup();
+    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-12')).toBe(true);
+    const markup = index.slice(
+      index.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
+      index.indexOf('<!-- END GENERATED FURTHER READING -->'),
+    );
     for (const doi of expected) {
-      if (doi === undefined) continue;
+      if (doi === null) continue;
       expect(markup).toContain(`href="https://doi.org/${doi}"`);
       expect(markup).toContain(`>doi:${doi}</a>`);
     }
@@ -29,20 +49,30 @@ describe('Further reading data', () => {
   });
 
   it('names only real exhibit ids and keeps Challenge notes free of decimal fractions', () => {
-    const index = readFileSync('index.html', 'utf8');
-    for (const id of Object.keys(READING_DATA.exhibits).filter((id) => id !== 'challenge')) {
-      expect(index).toContain(`id="${id}"`);
+    const named = new Set<string>();
+    for (const record of READING_LIST) {
+      for (const label of record.label.split(', ')) {
+        named.add(label);
+        expect(record.note).toContain(`${label}: `);
+        expect(index).toContain(`id="${EXHIBIT_IDS[label]}"`);
+      }
     }
-    expect(index).toContain('id="challenge-panel"');
+    expect([...named].sort()).toEqual(Object.keys(EXHIBIT_IDS).sort());
+    for (const entry of EXHIBIT_NOTES.challenge) {
+      // The card's sentence is the one that closes that source's Further reading note.
+      const record = READING_LIST.find((item) => item.doi === entry.paper);
+      expect(record?.note.endsWith(`Challenge: ${entry.why}`)).toBe(true);
+    }
     const card = withReading('challenge', { construction: 'c', game: 'g', budget: 'b', predict: 'p' });
+    expect(card.notes).toHaveLength(2);
     expect(card.notes?.join(' ')).not.toMatch(/\b\d+\.\d+\b/);
   });
 
   it('keeps README source links synchronized', () => {
     const readme = readFileSync('README.md', 'utf8');
-    for (const paper of Object.values(READING_DATA.papers)) {
-      if ('doi' in paper) expect(readme).toContain(`doi:${paper.doi}`);
-      else expect(readme).toContain(paper.url);
+    for (const record of READING_LIST) {
+      if (record.doi) expect(readme).toContain(`doi:${record.doi}`);
+      else expect(readme).toContain(record.officialSource);
     }
   });
 });

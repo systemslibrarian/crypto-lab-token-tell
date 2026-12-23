@@ -72,8 +72,14 @@ const MAX_BLANK_BAND_PX = 96;
  */
 const MAX_HERO_GAP_PX = 40;
 
-/** The chip cloud this control replaced was 322 px tall on a phone. */
-const MAX_CHAPTERS_PX = 56;
+/**
+ * The exhibit strip is in the page's flow, so its height is what stands between the hero
+ * and the first act. Half a screen is the most it may take at any width, and a cell is
+ * never smaller than one touch target.
+ */
+const MAX_STRIP_SCREENS = 0.5;
+const MIN_STRIP_CELL_PX = 44;
+const STRIP_CELLS = 11;
 
 /**
  * A value's box must be wide enough for eight characters of its own font. Eight is the
@@ -117,6 +123,12 @@ interface BlankBand {
   readonly below: string;
 }
 
+interface StripCell extends Box {
+  readonly label: string;
+  /** Text wider or taller than the cell that holds it, which the strip would clip. */
+  readonly clipped: boolean;
+}
+
 interface FirstScreen {
   readonly documentWidth: number;
   readonly viewportWidth: number;
@@ -129,8 +141,8 @@ interface FirstScreen {
   readonly cta: Box | null;
   readonly ctaHit: string;
   readonly ctaCovered: boolean;
-  readonly chapters: Box | null;
-  readonly chaptersShape: 'row' | 'compact' | 'none';
+  readonly strip: Box | null;
+  readonly stripCells: readonly StripCell[];
 }
 
 /**
@@ -250,10 +262,9 @@ const readFirstScreen = (): FirstScreen => {
     }
   }
 
-  // Only a bar that is currently PINNED can cover anything. The chapter control is
-  // sticky, but at the top of the document it is still in flow below the call to action,
-  // and counting it there would fail the page for the position it is not in. Pinned means
-  // the element has reached its own `top` offset.
+  // Only a bar that is currently PINNED can cover anything. A sticky element still in flow
+  // is not covering the thing below it. Pinned means the element has reached its own `top`
+  // offset.
   const stickyBottom = Array.from(document.querySelectorAll('body *'))
     .filter((element) => getComputedStyle(element).position === 'sticky')
     .map((element) => ({ element, rect: element.getBoundingClientRect() }))
@@ -277,11 +288,12 @@ const readFirstScreen = (): FirstScreen => {
       ctaRect.left + ctaRect.width / 2, ctaRect.top + ctaRect.height / 2)
     : null;
 
-  const chapters = document.getElementById('chapters');
-  const row = document.querySelector('.chapters-inner');
-  const compact = document.querySelector('.chapters-compact');
-  const shown = (element: Element | null): boolean =>
-    element !== null && getComputedStyle(element).display !== 'none';
+  const stripCells = Array.from(document.querySelectorAll('.exhibit-strip-item'))
+    .map((cell): StripCell => ({
+      ...(boxOf(cell) as Box),
+      label: (cell.textContent ?? '').trim(),
+      clipped: cell.scrollWidth > cell.clientWidth + 1 || cell.scrollHeight > cell.clientHeight + 1,
+    }));
 
   return {
     documentWidth: root.scrollWidth,
@@ -297,8 +309,8 @@ const readFirstScreen = (): FirstScreen => {
     cta: boxOf(cta),
     ctaHit: name(hit),
     ctaCovered: cta !== null && hit !== null && hit !== cta && !cta.contains(hit),
-    chapters: boxOf(chapters),
-    chaptersShape: shown(row) ? 'row' : shown(compact) ? 'compact' : 'none',
+    strip: boxOf(document.getElementById('chapters')),
+    stripCells,
   };
 };
 
@@ -374,8 +386,8 @@ interface AnchorGeometry {
 /**
  * Where a deep-link target came to rest, and whether anything is sitting on top of it.
  *
- * Two sticky bars stack above this document, so "did the jump clear the bars" is a
- * question about the lowest edge of all of them rather than about a constant. The hit
+ * A sticky bar stands above this document, so "did the jump clear it" is a question about
+ * the lowest edge of whatever is pinned rather than about a constant. The hit
  * test is the part that cannot be argued with: a heading whose own centre belongs to some
  * other element is covered, whatever the arithmetic says about the offsets.
  */
@@ -424,7 +436,7 @@ const readAnchor = (id: string): AnchorGeometry => {
   };
 };
 
-interface ChapterSample {
+interface StripSample {
   readonly y: number;
   /** Arrived at the bottom edge of the sticky bars, and at the line a deep link parks on. */
   readonly expected: readonly string[];
@@ -432,58 +444,54 @@ interface ChapterSample {
   readonly atFoot: boolean;
 }
 
-interface ChapterSweep {
+interface StripSweep {
   readonly ids: readonly string[];
-  readonly samples: readonly ChapterSample[];
+  readonly samples: readonly StripSample[];
 }
 
 /**
- * Scroll the document to its foot in steps, and record what the chapter control claimed
- * at each one against what the geometry said.
+ * Scroll the document to its foot in steps, and record what the exhibit strip claimed at
+ * each one against what the geometry said.
  *
  * The contract, stated here because it is the thing being gated rather than the thing
- * being implemented: the marked chapter is the LAST chapter whose own top edge has passed
- * the line at the top of the document — and at the foot of the document it is the LAST
- * chapter in the list, because no further scrolling exists to bring the remaining targets
- * up past that line and a control that can never mark its own last entry is broken. The
- * short route's "Go deeper" panel sits inside Act VII a few hundred pixels above the end
- * of the document, so at every width above a phone the first half of that rule alone can
- * never reach it.
+ * being implemented: the marked exhibit is the LAST one on screen at this depth whose own
+ * top edge has passed the line at the top of the document — and at the foot of the document
+ * it is the LAST exhibit in the list, because no further scrolling exists to bring a
+ * remaining target up past that line and a control that can never mark its own last entry
+ * is broken.
  *
  * "The line" is two lines fourteen pixels apart, and both are accepted. The lower is the
- * bottom edge of the two sticky bars, from the custom properties the control itself
- * publishes. The upper is where the stylesheet parks a deep-linked section — the same two
- * heights plus the breathing room that stops a heading sitting flush against the bar —
+ * bottom edge of the sticky bar, from the custom property the page itself publishes. The
+ * upper is where the stylesheet parks a deep-linked section — the same height plus the
+ * breathing room that stops a heading sitting flush against the bar —
  * and a section that has just been jumped to has to count as arrived the moment it lands,
- * or the chapter a reader chose would not be the chapter marked. Which of the two a given
- * implementation reads is not this file's business; naming a chapter that has arrived by
+ * or the exhibit a reader chose would not be the exhibit marked. Which of the two a given
+ * implementation reads is not this file's business; naming an exhibit that has arrived by
  * neither of them is. Both are read from the page's own computed style rather than from
  * constants, so a change to the bars or to the spacing moves the oracle with them.
  *
  * The sweep runs inside the page rather than a step at a time from the test because four
  * hundred-odd round trips is a minute of waiting for nothing: the mark is repainted by an observer
  * and a frame callback, both of which are delivered inside the page, so four frames after
- * each jump is the settle — and the marked chapter and the geometry are read in the same
+ * each jump is the settle — and the marked exhibit and the geometry are read in the same
  * frame, which is what makes a disagreement a real disagreement rather than a race.
  */
-const sweepChapters = async (step: number): Promise<ChapterSweep> => {
+const sweepStrip = async (step: number): Promise<StripSweep> => {
   const root = document.documentElement;
   const custom = (name: string): number =>
     Number.parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0;
   const frame = (): Promise<void> =>
     new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   const links = (): HTMLAnchorElement[] =>
-    Array.from(document.querySelectorAll<HTMLAnchorElement>('#chapters .chapters-link'));
+    Array.from(document.querySelectorAll<HTMLAnchorElement>('#chapters .exhibit-strip-item'));
   const idOf = (link: Element | undefined): string =>
     (link?.getAttribute('href') ?? '').replace('#', '');
   const furthest = (): number => Math.max(0, root.scrollHeight - window.innerHeight);
 
-  // Read fresh at every sample rather than captured once. The control rebuilds itself
-  // whenever the depth changes or a target appears, and the short route's "Go deeper"
-  // panel arrives after the first render, so a list taken at the top of the sweep is one
-  // chapter short of the list being marked from a few hundred pixels down.
+  // Read fresh at every sample rather than captured once, so the list judged is the list
+  // on the page at that sample.
   let ids = links().map((link) => idOf(link));
-  const samples: ChapterSample[] = [];
+  const samples: StripSample[] = [];
   for (let y = 0; ; y += step) {
     const to = Math.min(y, furthest());
     window.scrollTo(0, to);
@@ -493,13 +501,13 @@ const sweepChapters = async (step: number): Promise<ChapterSweep> => {
     for (let i = 0; i < 4; i++) await frame();
 
     ids = links().map((link) => idOf(link));
-    const bars = custom('--cl-topbar-h') + custom('--chapters-h');
+    const bars = custom('--cl-topbar-h');
     const parked = Number.parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
     let atBars = '';
     let atParked = '';
     for (const id of ids) {
       const target = document.getElementById(id);
-      // A chapter whose target is not being painted has no top edge to have passed
+      // An exhibit whose target is not being painted has no top edge to have passed
       // anything, and its zero rect would otherwise read as "arrived".
       if (!target || target.getClientRects().length === 0) continue;
       if (atBars === '') atBars = id;
@@ -633,19 +641,31 @@ for (const viewport of VIEWPORTS) {
             `${screen.blank.above} and ${screen.blank.below}, reads as a missing panel`,
           ).toBeLessThanOrEqual(MAX_BLANK_BAND_PX);
 
-          // Navigation must not displace the thing it navigates to: the chip cloud this
-          // control replaced was 322 px tall on a phone.
-          expect(screen.chapters, `${where}: the chapter control must exist`).not.toBeNull();
-          const chapters = screen.chapters as Box;
+          // Navigation must not displace the thing it navigates to.
+          expect(screen.strip, `${where}: the exhibit strip must exist`).not.toBeNull();
+          const strip = screen.strip as Box;
           expect(
-            chapters.height,
-            `${where}: the chapter control is ${chapters.height}px tall in its ` +
-            `${screen.chaptersShape} shape`,
-          ).toBeLessThanOrEqual(MAX_CHAPTERS_PX);
-          expect(
-            screen.chaptersShape,
-            `${where}: exactly one shape of the chapter control must paint`,
-          ).toBe(viewport.width <= 640 ? 'compact' : 'row');
+            strip.height,
+            `${where}: the exhibit strip is ${strip.height}px tall`,
+          ).toBeLessThanOrEqual(screen.viewportHeight * MAX_STRIP_SCREENS);
+          // Every exhibit paints at both depths, in one row where the column holds eleven
+          // cells and in a grid that never scrolls or clips where it does not.
+          expect(screen.stripCells.length, `${where}: the strip must list every exhibit`)
+            .toBe(STRIP_CELLS);
+          for (const cell of screen.stripCells) {
+            expect(Math.min(cell.width, cell.height),
+              `${where}: the "${cell.label}" cell is ${cell.width}x${cell.height}`)
+              .toBeGreaterThanOrEqual(MIN_STRIP_CELL_PX);
+            expect(cell.clipped, `${where}: the "${cell.label}" cell clips its text`).toBe(false);
+            expect(cell.left, `${where}: the "${cell.label}" cell starts left of the strip`)
+              .toBeGreaterThanOrEqual(strip.left - 1);
+            expect(cell.left + cell.width,
+              `${where}: the "${cell.label}" cell runs past the strip's right edge`)
+              .toBeLessThanOrEqual(strip.left + strip.width + 1);
+          }
+          const rows = new Set(screen.stripCells.map((cell) => cell.top)).size;
+          expect(rows, `${where}: the rows of the exhibit strip`)
+            .toBe(viewport.width <= 760 ? 4 : viewport.width <= 1180 ? 2 : 1);
         }
       });
 
@@ -768,25 +788,37 @@ for (const viewport of VIEWPORTS) {
 
       for (const mode of MODES) {
         await open(page, mode);
-        // The chapter list is read from the links, which both shapes of the control
-        // render; the navigation below then goes through whichever shape this width
-        // actually paints, because driving the hidden one would prove nothing.
-        const chapters = await page.locator('#chapters .chapters-link')
+        // The strip lists every exhibit at both depths. From Demo, a cell whose act the
+        // short route hides has to open the full lab at that act, so each jump starts from
+        // the depth under test rather than from wherever the last one left the page.
+        const hrefs = await page.locator('#chapters .exhibit-strip-item')
           .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
-        expect(chapters.length,
-          `${mode}: the chapter control must offer the beats of this depth`)
-          .toBeGreaterThan(3);
-        const compact = viewport.width <= 640;
+        expect(hrefs.length, `${mode}: the strip must offer every exhibit`)
+          .toBe(STRIP_CELLS);
+        const depth = (name: string): Locator =>
+          page.getByRole('button', { name, exact: true });
+        const own = mode === 'demo' ? 'Demo' : 'Full lab';
 
-        for (const href of chapters) {
+        for (const href of hrefs) {
           const id = href.replace('#', '');
-          if (compact) await page.locator('#chapter-select').selectOption(id);
-          else await page.locator(`#chapters .chapters-link[href="${href}"]`).click();
+          if (await depth(own).getAttribute('aria-pressed') !== 'true') await depth(own).click();
           await scrollSettled(page);
-          const anchor = await page.evaluate(readAnchor, id);
+          const hidden = await page.locator(`#${id}`).isHidden();
+          const cell = page.locator(`#chapters .exhibit-strip-item[href="${href}"]`);
+          await cell.click();
+          await scrollSettled(page);
           const where = `${mode} @${viewport.width}, jumped to #${id}`;
 
-          expect(anchor.found, `${where}: the chapter must point at something`).toBe(true);
+          await expect(page.locator(`#${id}`), `${where}: the act must be shown`).toBeVisible();
+          await expect(cell, `${where}: the cell must be marked`)
+            .toHaveAttribute('aria-current', 'true');
+          if (hidden) {
+            await expect(depth('Full lab'), `${where}: a hidden act opens the full lab`)
+              .toHaveAttribute('aria-pressed', 'true');
+          }
+          await scrollSettled(page);
+          const anchor = await page.evaluate(readAnchor, id);
+          expect(anchor.found, `${where}: the cell must point at something`).toBe(true);
           expect(
             anchor.headingTop,
             `${where}: "${anchor.headingText}" starts at ${anchor.headingTop}, above the ` +
@@ -828,15 +860,33 @@ for (const viewport of VIEWPORTS) {
           `cold ?mode=${mode}#${id} @${viewport.width}: the heading is covered by ` +
           `${anchor.hit}`).toBe(true);
       }
+
+      // #branch-depth has no cell of its own, but its address is still published. Its act
+      // builds the panel late, so wait for the heading itself before measuring the landing.
+      await open(page, 'demo', '#branch-depth');
+      await expect(page.locator('#branch-depth .panel-title').first()).toBeInViewport();
+      await scrollSettled(page);
+      const branch = await page.evaluate(readAnchor, 'branch-depth');
+      const cold = `cold ?mode=demo#branch-depth @${viewport.width}`;
+      expect(branch.found, `${cold}: the address must point at something`).toBe(true);
+      expect(branch.headingTop, `${cold}: "${branch.headingText}" landed at ` +
+        `${branch.headingTop} against sticky bars ending at ${branch.stickyBottom}`)
+        .toBeGreaterThanOrEqual(branch.stickyBottom);
+      expect(branch.sectionTop, `${cold}: the target's own top edge is behind the sticky bars`)
+        .toBeGreaterThanOrEqual(branch.stickyBottom - 1);
+      expect(branch.headingTop, `${cold}: the heading must land on screen`)
+        .toBeLessThan(branch.viewportHeight);
+      expect(branch.hitInsideHeading, `${cold}: the heading is covered by ${branch.hit}`)
+        .toBe(true);
     });
 
-    test('the marked chapter follows a real scroll, and the last chapter is reachable',
+    test('the marked exhibit follows a real scroll, and the last exhibit is reachable',
       async ({ page }) => {
         // The two `aria-current` assertions this repository already had both fire straight
         // after a CLICK, which the control answers eagerly from its own click handler.
         // Nothing anywhere scrolled the page and then asked what was marked — which is how
         // a control that disagreed with the document at a third of all positions, and that
-        // could never mark its own last chapter at any width, passed every gate green.
+        // could never mark its own last entry at any width, passed every gate green.
         //
         // The phone's Full lab document is a little over 39,000 px, so this is about 130
         // samples at that width alone, and roughly nine seconds of sweeping. The budget is
@@ -845,11 +895,11 @@ for (const viewport of VIEWPORTS) {
 
         for (const mode of MODES) {
           await open(page, mode);
-          const { ids, samples } = await page.evaluate(sweepChapters, 300);
+          const { ids, samples } = await page.evaluate(sweepStrip, 300);
           const where = `${mode} @${viewport.width}`;
 
-          expect(ids.length, `${where}: the chapter control must offer this depth's beats`)
-            .toBeGreaterThan(3);
+          expect(ids.length, `${where}: the strip must offer every exhibit`)
+            .toBe(STRIP_CELLS);
           expect(samples.length, `${where}: the sweep must reach the foot of the document`)
             .toBeGreaterThan(3);
 
@@ -859,17 +909,17 @@ for (const viewport of VIEWPORTS) {
             wrong.map((sample) =>
               `y=${sample.y}${sample.atFoot ? ' (foot)' : ''}: marked ` +
               `${sample.marked ?? 'nothing'}, arrived ${sample.expected.join(' or ')}`),
-            `${where}: the chapter control disagreed with the document at ` +
+            `${where}: the exhibit strip disagreed with the document at ` +
             `${wrong.length} of ${samples.length} scroll positions`,
           ).toEqual([]);
 
           // Stated on its own because it is the headline failure and it would otherwise be
-          // one line inside the list above: a chapter that is never marked is a chapter the
+          // one line inside the list above: an exhibit that is never marked is one the
           // reader is never told they are in.
           const last = ids[ids.length - 1];
           expect(
             samples.some((sample) => sample.marked === last),
-            `${where}: "${last}" is the last chapter and was never marked across ` +
+            `${where}: "${last}" is the last exhibit and was never marked across ` +
             `${samples.length} positions down to the foot of the document`,
           ).toBe(true);
         }
@@ -926,8 +976,12 @@ for (const viewport of [VIEWPORTS[0], VIEWPORTS[2]]) {
 
         // The ring is painted by `:focus-visible`, which a scripted `focus()` does not
         // satisfy. Focusing the control before it and pressing Tab is the keyboard route
-        // a reader has, and it is the only one that renders what this asserts.
+        // a reader has, and it is the only one that renders what this asserts. The page's
+        // primary action sits in the hero after the presenter's row, so it comes first.
         await page.locator('#reset-all').focus();
+        await page.keyboard.press('Tab');
+        await expect(page.locator('#run-the-proof'),
+          'Tab from the reset control must reach the primary action').toBeFocused();
         await page.keyboard.press('Tab');
         const focus = await page.evaluate(() => {
           const active = document.activeElement;
@@ -940,7 +994,7 @@ for (const viewport of [VIEWPORTS[0], VIEWPORTS[2]]) {
             visible: active.matches(':focus-visible'),
           };
         });
-        expect(focus.id, 'Tab from the reset control must reach the below-hero Challenge entry')
+        expect(focus.id, 'Tab from the primary action must reach the below-hero Challenge entry')
           .toBe('challenge-entry');
         expect(focus.visible, 'a keyboard focus must match :focus-visible').toBe(true);
         expect(focus.style, 'the focused control must paint a ring, not merely hold focus')
@@ -1117,8 +1171,8 @@ test.describe('presenter states at laptop 1052', () => {
 /**
  * The page must not rearrange itself under the reader.
  *
- * Every control this lab's presenter bar is made of — the depth switch, the share action,
- * the chapter bar — is built from script, which is the shape that produces layout shift:
+ * Every control this lab's presenter bar is made of — the depth switch, the share action —
+ * is built from script, which is the shape that produces layout shift:
  * the host is an empty box at first paint and a real bar a fifth of a second later, and
  * everything below it moves. Here that was the thesis and the one action in the first
  * viewport, moving at about 200ms, which is precisely when a reader has started reading.
@@ -1175,11 +1229,8 @@ for (const viewport of VIEWPORTS) {
         // The whole mount, not the first frame of it: the acts render across several
         // frames and a shift can arrive with any of them.
         await expect(page.locator('#hero-experiment .result-card .verdict')).toHaveCount(3);
-        // `:visible`, because the control renders BOTH of its shapes and the stylesheet
-        // chooses between them by width: on a phone the link row is in the DOM and hidden,
-        // so a plain locator would settle on a node that is never going to be visible.
-        await expect(page.locator('.chapters-link:visible, .chapters-select:visible').first())
-          .toBeVisible();
+        await expect(page.locator('.exhibit-strip-item').first())
+          .toHaveAttribute('aria-current', 'true');
         await page.waitForLoadState('networkidle');
 
         const shift = await page.evaluate(() => {
@@ -1199,28 +1250,36 @@ for (const viewport of VIEWPORTS) {
 }
 
 /**
- * The chapter control arrives complete.
+ * The exhibit strip arrives complete.
  *
- * The short route's last chapter points at a panel Act VII builds, several frames after
- * this control first paints. Listed only once its target existed, it appeared inside the
- * bar a third of a second in — a control growing an entry while the reader is looking at
- * it. This asserts the count is right from the control's first paint, and that pressing
- * the entry works even if the press wins the race against the act that owns its target.
+ * It is markup rather than something script builds, so its count is right from the first
+ * paint and does not change when the acts mount. The short route's closing panel is not an
+ * exhibit: Act VII builds it, and a link that names it still has to land on it.
  */
-test('the chapter control lists every chapter from its first paint', async ({ page }) => {
+test('the exhibit strip lists every exhibit from its first paint', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./?mode=demo');
-  const links = page.locator('.chapters-inner .chapters-link');
-  // Asserted before the render pass has finished, which is the window the defect lived in.
-  await expect(links).toHaveCount(6);
+  const links = page.locator('#chapters .exhibit-strip-item');
+  // Asserted before the render pass has finished, and again after it.
+  await expect(links).toHaveCount(STRIP_CELLS);
   await expect(page.locator('#hero-experiment .result-card .verdict')).toHaveCount(3);
-  await expect(links).toHaveCount(6);
+  await expect(links).toHaveCount(STRIP_CELLS);
+  for (let index = 0; index < STRIP_CELLS; index += 1) {
+    await expect(links.nth(index).locator('.exhibit-strip-num'))
+      .toHaveText(String(index + 1).padStart(2, '0'));
+  }
 
-  // The asynchronously built destination still works, and the required final Challenge
-  // chapter is present from first paint and resolves to the shared panel.
-  await links.filter({ hasText: 'Go deeper' }).click();
-  await expect(page.locator('#branch-depth')).toBeVisible();
+  // The panel built last on the short route still answers its own address.
+  await page.goto('./?mode=demo#branch-depth');
   await expect(page).toHaveURL(/#branch-depth$/);
+  await expect(page.locator('#branch-depth')).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Demo', exact: true }))
+    .toHaveAttribute('aria-pressed', 'true');
+
+  // An act the short route hides is one press away, and so is the final Challenge.
+  await links.filter({ hasText: 'Entropy' }).click();
+  await expect(page.locator('#act-3')).toBeVisible();
+  await expect(page).toHaveURL(/\?mode=lab#act-3$/);
   await links.last().click();
   await expect(page.locator('#challenge')).toBeVisible();
   await expect(page).toHaveURL(/#challenge$/);

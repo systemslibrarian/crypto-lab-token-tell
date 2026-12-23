@@ -239,7 +239,7 @@ export function renderAct7(root: HTMLElement): void {
   detachWidthWatch = null;
 
   // Numeral and noun phrase together: the numeral is what the anchor, the README and the
-  // verifier call this beat, and the noun phrase is the chapter chip standing above it.
+  // verifier call this beat, and the noun phrase is the exhibit strip's name for it.
   root.append(...actHeader(
     'act-7',
     'Act VII · What each proves',
@@ -835,7 +835,7 @@ function renderBranchPanel(): HTMLElement {
   ]);
   node.id = 'branch-depth';
   // No `.branch-panel` class any more. It existed for one rule — the
-  // `scroll-margin-top` that cleared the two sticky bars — and that clearance
+  // `scroll-margin-top` that cleared the sticky bars — and that clearance
   // now lives once on the scrollport as `:root { scroll-padding-top }`, which
   // reaches every jump target without being told about any of them. Leaving
   // the class behind would leave a hook the stylesheet never mentions, and the

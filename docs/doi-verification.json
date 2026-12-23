@@ -1,0 +1,78 @@
+{
+  "checkedUtc": "2026-12-12",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 registry check already recorded in this repository. No new lookup was made when this file was written.",
+  "records": [
+    {
+      "doi": "10.1038/s41586-024-08025-4",
+      "title": "Scalable watermarking for identifying large language model outputs",
+      "authors": [
+        "Sumanth Dathathri",
+        "Abigail See",
+        "Sumedh Ghaisas",
+        "Po-Sen Huang",
+        "Rob McAdam",
+        "Johannes Welbl",
+        "Vandana Bachani",
+        "Alex Kaskasoli",
+        "Robert Stanforth",
+        "Tatiana Matejovicova",
+        "Jamie Hayes",
+        "Nidhi Vyas",
+        "Majd Al Merey",
+        "Jonah Brown-Cohen",
+        "Rudy Bunel",
+        "Borja Balle",
+        "Taylan Cemgil",
+        "Zahra Ahmed",
+        "Kitty Stacpoole",
+        "Ilia Shumailov",
+        "Ciprian Baetu",
+        "Sven Gowal",
+        "Demis Hassabis",
+        "Pushmeet Kohli"
+      ],
+      "year": 2024,
+      "venue": "Nature, 634(8035)",
+      "pages": "818-823",
+      "catalogId": "CL18617",
+      "citation": "Sumanth Dathathri, Abigail See, Sumedh Ghaisas, Po-Sen Huang, Rob McAdam, Johannes Welbl, Vandana Bachani, Alex Kaskasoli, Robert Stanforth, Tatiana Matejovicova, Jamie Hayes, Nidhi Vyas, Majd Al Merey, Jonah Brown-Cohen, Rudy Bunel, Borja Balle, Taylan Cemgil, Zahra Ahmed, Kitty Stacpoole, Ilia Shumailov, Ciprian Baetu, Sven Gowal, Demis Hassabis, Pushmeet Kohli, “Scalable watermarking for identifying large language model outputs,” Nature, 634(8035), 2024, pp. 818–823.",
+      "metadataSource": "Crossref, with DataCite fallback where applicable, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.48550/arXiv.2306.04634",
+      "title": "On the Reliability of Watermarks for Large Language Models",
+      "authors": [
+        "John Kirchenbauer",
+        "Jonas Geiping",
+        "Yuxin Wen",
+        "Manli Shu",
+        "Khalid Saifullah",
+        "Kezhi Kong",
+        "Kasun Fernando",
+        "Aniruddha Saha",
+        "Micah Goldblum",
+        "Tom Goldstein"
+      ],
+      "year": 2023,
+      "venue": "arXiv",
+      "catalogId": "ARX-2306.04634v4",
+      "citation": "John Kirchenbauer, Jonas Geiping, Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha, Micah Goldblum, Tom Goldstein, “On the Reliability of Watermarks for Large Language Models,” arXiv, 2023.",
+      "metadataSource": "Crossref, with DataCite fallback where applicable, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.186-5",
+      "title": "Digital Signature Standard (DSS)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2023,
+      "venue": "FIPS 186-5",
+      "catalogId": "CL11487",
+      "citation": "National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023.",
+      "metadataSource": "Crossref, with DataCite fallback where applicable, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    }
+  ]
+}

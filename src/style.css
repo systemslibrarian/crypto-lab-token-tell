@@ -50,16 +50,16 @@
      back out of an inherited mono — `.compare-card-answers` is a readout holding
      prose, not figures — without repeating the stack in six places. */
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* Two bars stick to the top of the window. Every in-page jump has to clear both,
-     and both measure themselves into these properties at mount, so this is one
-     definition rather than a constant repeated at each deep-link target. */
-  --sticky-offset: calc(var(--cl-topbar-h, 4rem) + var(--chapters-h, 3rem) + 0.9rem);
+  /* One bar sticks to the top of the window. Every in-page jump has to clear it, and it is
+     measured into this property at mount, so this is one definition rather than a constant
+     repeated at each deep-link target. */
+  --sticky-offset: calc(var(--cl-topbar-h, 4rem) + 0.9rem);
   /* The clearance belongs to the SCROLLPORT, not to each thing scrolled to. Stated here it
-     reaches everything the browser brings into view — a deep link, a chapter jump, a
+     reaches everything the browser brings into view — a deep link, a strip jump, a
      scroller a keyboard tabs into, and the focus ring dragged back up the page by
      Shift+Tab. That last one is the case no per-target `scroll-margin-top` could ever have
      covered: a button is not a jump target, and several of them parked with their whole box
-     behind the bars. WCAG 2.2 SC 2.4.11 Focus Not Obscured (Minimum, AA) is what that is. */
+     behind the bar. WCAG 2.2 SC 2.4.11 Focus Not Obscured (Minimum, AA) is what that is. */
   scroll-padding-top: var(--sticky-offset);
   color-scheme: dark;
 }
@@ -101,7 +101,7 @@ body {
 #app {
   max-width: 74rem;
   margin: 0 auto;
-  padding: 0 clamp(0.9rem, 3vw, 2rem) 3rem;
+  padding: 0 clamp(0.9rem, 3vw, 2rem);
 }
 /* `:where()` because this is a DEFAULT, and a default has to be overridable by the class
    that knows better. Written as `#app p` it carried an ID's weight, so it silently beat
@@ -141,8 +141,6 @@ body {
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
 .challenge-callout { margin: -0.35rem 0 1.5rem; padding: 0.75rem 1rem; border: 1px solid var(--border-control); border-left: 4px solid var(--accent); border-radius: 12px; background: color-mix(in srgb, var(--accent) 8%, var(--panel)); font-weight: 700; }
 .challenge-callout a { color: var(--text); }
-.lecture-reading { margin: 2rem 0 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
-.lecture-reading h2 { margin-top: 0; }
 /* Once the hero is a column, `flex: 1 1 22rem` stops being a width and becomes 22rem of
    empty vertical space between the description and the why-it-matters panel. */
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-main{flex:0 1 auto;}.cl-hero-why{flex-basis:auto;width:100%;}}
@@ -154,7 +152,10 @@ body {
   border-radius: 12px;
   padding: clamp(0.9rem, 2.5vw, 1.4rem);
   background: color-mix(in oklab, var(--accent) 9%, var(--panel));
-  margin: 0 0 1.5rem;
+  /* A full row of the hero, whose row gap is the spacing; the phone rules restate it. */
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  margin: 0;
 }
 .thesis-headline {
   font-size: clamp(1.05rem, 2.6vw, 1.45rem);
@@ -175,10 +176,6 @@ body {
   border-radius: 0 8px 8px 0;
 }
 .thesis-strip b { color: var(--text); font-weight: 600; }
-
-/* The nine-chip `.act-nav` cloud these rules styled was replaced by the sticky chapter
-   control; its markup is gone, so its styling goes with it rather than waiting to be
-   rediscovered by whoever reads this file next. */
 
 .act { margin: 0 0 3rem; }
 /* A kicker names the act. It is a label, so it takes the sans face; the mono face on
@@ -510,15 +507,41 @@ summary::marker { color: var(--accent); }
 code, .mono { font-family: var(--mono); font-size: 0.85em; }
 .hash { font-family: var(--mono); font-size: 0.78rem; word-break: break-all; color: var(--text-dim); }
 
-.scripture-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 2rem;
-  padding: 1.5rem clamp(0.9rem, 3vw, 2rem);
-  text-align: center;
-  color: var(--text-dim);
-  font-size: 0.85rem;
+/* The end of the page: Further reading, Related demos and the verse, on the column's own
+   edges. `#app` is that column. Scoped to it because the base `#app a` and `#app h2` rules
+   outrank a bare class. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
 }
-.scripture-footer p { margin: 0.3rem 0; }
+#app #further-reading h2,
+#app .related-demos h2 { margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 0.85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: 0.65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+#app .related-demos a {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+#app .related-demos a:hover,
+#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: 0.35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem 0.9rem 0.85rem; }
+}
 
 @media (max-width: 640px) {
   .controls { flex-direction: column; align-items: stretch; }
@@ -532,14 +555,14 @@ code, .mono { font-family: var(--mono); font-size: 0.85em; }
 }
 
 /* ---------------------------------------------------------------------------
-   Foundations: the depth switch, the chapter control, share, reset, and the
+   Foundations: the depth switch, the exhibit strip, share, reset, and the
    consequence line. Only the classes those modules own live here; the rest of
    the page's styling is deliberately left where it already is.
    --------------------------------------------------------------------------- */
 
-/* Two sticky bars stack at the top of the window — the shared site header and the chapter
-   control — and both measure themselves into `--cl-topbar-h` and `--chapters-h` at mount,
-   so whatever clears them clears what they actually are rather than a guessed constant.
+/* The shared site header sticks to the top of the window and is measured into
+   `--cl-topbar-h` at mount, so whatever clears it clears what it actually is rather than a
+   guessed constant.
    That clearance used to be a `scroll-margin-top` repeated on `.act`, `.branch-panel` and
    `.scroller`; it now lives once on the scrollport, as `scroll-padding-top` in `:root`.
    The move matters twice over. Scroll padding and scroll margin ADD where both are stated,
@@ -566,8 +589,8 @@ code, .mono { font-family: var(--mono); font-size: 0.85em; }
      whole of `main` down at about 230ms, and measured as 0.22 of layout shift at 1440 and
      0.18 at 390: the largest single thing an audience saw the page do, and it happened
      just as they began reading. Reserving the settled height means the switch appears in
-     a slot that was already its size. As with `.chapters`, the constant is measured and
-     the gate is the SHIFT rather than the number — see e2e/visual.spec.ts. */
+     a slot that was already its size. The constant is measured and the gate is the
+     SHIFT rather than the number — see e2e/visual.spec.ts. */
   box-sizing: border-box;
   min-height: 42px;
 }
@@ -581,6 +604,8 @@ code, .mono { font-family: var(--mono); font-size: 0.85em; }
    effect on the settled page: `main` is thousands of pixels tall by the time anyone has
    read the first card. */
 main { min-height: 100vh; }
+/* Further reading brings its own gap above it. */
+main > :last-child { margin-bottom: 0; }
 
 /* Act VII's mechanism switcher is the same control at a different scale, so it is the
    same rules rather than a second set that would drift. Both are groups of buttons whose
@@ -652,84 +677,75 @@ main { min-height: 100vh; }
 .reset-global { display: inline-flex; align-items: center; justify-content: center; padding: 0.4rem; }
 .reset-global svg { width: 18px; height: 18px; display: block; }
 
-.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 1.5rem; }
+.cta-row { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0; }
 .cta-button { font-size: 1rem; padding: 0.7rem 1.4rem; }
 /* Disabled, this button is not the primary action yet, so it should not look like one —
    and muted ink on the accent fill would be unreadable for the second it exists. */
 .cta-button:disabled { background: var(--raised); border-color: var(--border-control); color: var(--text-dim); }
 .cta-note { margin: 0; font-size: 0.85rem; color: var(--text-dim); max-width: 52ch; }
 
-.chapters {
-  position: sticky;
-  top: var(--cl-topbar-h, 4rem);
-  z-index: 900;
-  /* The control is built from script, so its host is an empty 12px box at first paint and
-     a 43px bar a fifth of a second later — and everything below it, which is the thesis
-     and the one action in the first viewport, was shoved down at exactly the moment a
-     reader had started reading it. Measured as layout shift that was 0.23 at 1440 and
-     0.18 at 390, against a 0.1 bar for "good", and it was the first thing an audience saw.
-     Reserving the height is the fix a JS-mounted bar always needs: the slot exists before
-     the thing that fills it, so filling it moves nothing. 43px is the filled height at
-     every viewport this lab supports — one row of chapter links, or the compact chooser
-     and its two step buttons — and it is `border-box` so the number is the whole bar
-     rather than the bar plus its padding. It is a measured constant and would rot in
-     silence, so e2e/visual.spec.ts gates cumulative layout shift rather than this number:
-     change the chips' padding or type size and the shift comes back, and the shift is
-     what actually matters. */
-  box-sizing: border-box;
-  min-height: 43px;
-  /* Opaque: a translucent bar floating over changing content is measured against its own
-     DOM ancestors, not against whatever happens to be scrolling beneath it. */
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 0.3rem 0.45rem;
-  margin: 0 0 2rem;
-}
-.chapters-inner {
-  display: flex;
-  gap: 0.35rem;
-  align-items: center;
-  overflow-x: auto;
-  list-style: none;
+/* The exhibit strip. --strip-line is the cell boundary: 4.42:1 against the page, 4.02:1
+   against a cell and 3.50:1 against a hovered cell. Each cell draws its own top and left
+   line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge. The items
+   are scoped to #app because the base `#app a` rule outranks a bare class. */
+.exhibit-strip { --strip-line: var(--border-control); margin: 0 0 2rem; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
   margin: 0;
   padding: 0;
-}
-.chapters-inner li { flex: 0 0 auto; }
-/* Scoped to #app because the base `#app a` rule outranks a bare class and would leave
-   every chapter underlined and accent-coloured, which is the chip cloud's look, not a
-   current-section mark. */
-#app .chapters-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.74rem;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid var(--border-control);
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
   border-radius: 8px;
-  white-space: nowrap;
-  text-decoration: none;
-  color: var(--text-dim);
+  overflow: hidden;
 }
-#app .chapters-link:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
-#app .chapters-current {
-  background: color-mix(in oklab, var(--accent) 18%, var(--panel));
-  border-color: var(--accent);
+.exhibit-strip > ol > li { display: flex; min-width: 0; }
+#app .exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.65rem 0.7rem;
+  border: 0 solid var(--strip-line);
+  border-top-width: 1px;
+  border-left-width: 1px;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: var(--surface);
   color: var(--text);
-  font-weight: 700;
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
-.chapters-mark { font-family: var(--mono); color: var(--accent); }
-.chapters-mark:empty { display: none; }
-
-.chapters-compact { display: flex; align-items: center; gap: 0.4rem; }
-.chapters-select { flex: 1 1 auto; min-width: 0; font-size: 0.85rem; padding: 0.35rem 2rem 0.35rem 0.6rem; }
-.chapters-step {
-  flex: 0 0 auto;
-  font-family: var(--mono);
-  font-size: 1rem;
-  line-height: 1;
-  padding: 0.4rem 0.7rem;
-  color: var(--text-dim);
+.exhibit-strip-num { display: block; margin-bottom: 0.2rem; color: var(--text-dim); font-size: 0.68rem; letter-spacing: 0.08em; }
+#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+/* Eleven cells in one row need the full column. Below it they take two rows of six, and on
+   a phone four rows of three; either way the last cell fills the end of its row. */
+@media (max-width: 1180px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .exhibit-strip > ol > li:last-child { grid-column: span 2; }
+}
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Forced colours paint a transparent border, which would underline every cell. */
+@media (forced-colors: active) {
+  #app .exhibit-strip-item { border-bottom-color: Canvas; }
+  #app .exhibit-strip-item[aria-current="true"] { border-bottom-color: Highlight; }
 }
 /* The mobile stylesheet stretches every button to full width, which would break this row
    and the presenter bar; these controls size to their content at every width. The
@@ -739,7 +755,6 @@ main { min-height: 100vh; }
    still be a full-width bar sitting beside the primary actions it is secondary to. */
 .mode-switch-option,
 .mechanism-switch-option,
-.chapters-compact button,
 .share-control button,
 .identity-copy,
 .reset-control { width: auto; align-self: flex-start; }
@@ -766,14 +781,7 @@ main { min-height: 100vh; }
 .disclosure > summary::marker { color: var(--accent); }
 .disclosure-body { margin-top: 0.5rem; }
 
-@media (min-width: 641px) {
-  .chapters-compact { display: none; }
-}
 @media (max-width: 640px) {
-  .chapters-inner { display: none; }
-  /* The whole control has to stay under 56 px on a phone, and a touch target is 44 of
-     them: the padding is what is left. */
-  .chapters { padding: 0.2rem 0.4rem; }
   .lab-bar { justify-content: flex-start; }
 }
 @media (pointer: coarse) {
@@ -782,8 +790,8 @@ main { min-height: 100vh; }
      primary action at 41px, every `Show calculation` at 20, the depth links at 18 and both
      sliders at 16. */
   button, select, summary, input[type="range"], #app .branch-link,
-  .mode-switch-option, .mechanism-switch-option, .chapters-step, .chapters-select,
-  .reset-control, .identity-copy, .share-control button {
+  .mode-switch-option, .mechanism-switch-option, .reset-control, .identity-copy,
+  .share-control button {
     min-height: 44px;
   }
   /* A `summary` spends its extra height as padding rather than as a taller line box — and
@@ -800,9 +808,9 @@ main { min-height: 100vh; }
   /* A range input is a replaced control: `min-height` does not grow one, so it takes a
      height outright. `accent-color` and the transparent ground are untouched. */
   input[type="range"] { height: 44px; }
-  /* The icon-only controls. The rule above gives them a height and never a width, which is
-     why both were 33px across and neither was a target at all. */
-  .reset-global, .chapters-step { min-width: 44px; }
+  /* The icon-only control. The rule above gives it a height and never a width, which is why
+     it was 33px across and no target at all. */
+  .reset-global { min-width: 44px; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -1129,8 +1137,8 @@ figcaption { margin-top: 0.4rem; max-width: 78ch; }
      definition, holding no control and no part of the argument the thesis makes — so on
      a phone it is met after the action instead of before it.
 
-     `display: contents` dissolves the hero's own box so its three children become items
-     of the page column and can be ordered against the thesis and the call to action.
+     `display: contents` dissolves the hero's own box so its children become items of the
+     page column and the aside can be ordered after the thesis and the call to action.
      Nothing is hidden, clipped, shortened or moved out of the tab order: the aside is
      the only element that moves relative to the source order and it contains nothing
      focusable, so the reading order and the focus order still agree everywhere a
@@ -1140,29 +1148,27 @@ figcaption { margin-top: 0.4rem; max-width: 78ch; }
   .cl-hero { display: contents; }
   .cl-hero-main { order: 1; margin-top: 1rem; }
   .lab-bar { order: 2; flex: 0 0 auto; margin: 0.5rem 0 1rem; }
-  .challenge-callout { order: 3; }
-  .thesis { order: 4; }
-  .cta-row { order: 5; }
-  .cl-hero-why { order: 6; margin-bottom: 1.5rem; }
-  #chapters { order: 7; }
+  .thesis { order: 3; }
+  .cta-row { order: 4; }
+  .cl-hero-why { order: 5; margin-bottom: 1.5rem; }
+  .challenge-callout { order: 6; }
+  .exhibit-strip { order: 7; }
   main { order: 8; }
-  .lecture-reading { order: 9; }
+  #further-reading { order: 9; }
+  .related-demos { order: 10; }
+  .scripture-footer { order: 11; }
 
   /* Whatever is left of the first viewport is spacing, and a phone column is the one
      place this page has none to spare. Nothing here removes a word or a control. */
   .cl-hero-desc { font-size: 0.95rem; line-height: 1.45; }
   .cl-hero-why { padding: 0.65rem 0.8rem; }
   .cl-hero-why-text { line-height: 1.45; }
-  .thesis { padding: 0.85rem 0.9rem; margin-bottom: 1rem; }
+  .thesis { flex: 0 0 auto; padding: 0.85rem 0.9rem; margin-bottom: 1rem; }
   .thesis-headline { line-height: 1.3; margin-bottom: 0.45rem; }
   .thesis-precise { line-height: 1.45; }
-  .cta-row { gap: 0.5rem; margin-bottom: 1.1rem; }
+  .cta-row { flex: 0 0 auto; gap: 0.5rem; margin-bottom: 1.1rem; }
   /* The reset lives beside four primary actions in Act V; stretched to the full width
      of a phone it reads as a fifth one. `.controls` is a stretch column here, so the
      cross-axis size has to be released as well as the width. */
   .controls > .reset-control, .controls > .identity-copy { align-self: flex-start; }
 }
-
-/* The chapter-step chevrons, drawn here rather than written as DOM text. */
-.chapters-step--prev::before { content: "\2039"; }
-.chapters-step--next::before { content: "\203A"; }

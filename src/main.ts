@@ -36,12 +36,11 @@ import { renderAct5, renderAct6 } from './ui/act5-sign.ts';
 import { renderAct7 } from './ui/act7-compare.ts';
 import { renderAct8 } from './ui/act8-aggregate.ts';
 import { renderReference } from './ui/reference.ts';
-import { mountChapters, renderChapters } from './ui/chapters.ts';
-import { applyMode, renderModeControl, setMode, setParam } from './ui/mode.ts';
+import { trackExhibitStrip } from './ui/strip.ts';
+import { applyMode, currentMode, renderModeControl, setMode, setParam } from './ui/mode.ts';
 import { renderShareControl } from './ui/share.ts';
 import { nextFrame } from './ui/dom.ts';
 import { mountTokenChallenge } from './student-challenge.ts';
-import { readingSectionMarkup } from './reading.ts';
 
 /**
  * Render order, not document order: the four panels the short route shows come first, so
@@ -138,11 +137,6 @@ function announceReset(): void {
 async function resetEverything(): Promise<void> {
   for (const name of EXPERIMENT_PARAMS) setParam(name, null);
   await renderAll();
-  // The chapter control outlives the render pass, but one of the sections it points at —
-  // Act VII's "Choose the depth" panel — is rebuilt by it. Its observer would be left
-  // watching a node that is no longer in the document, and the demo route's last chapter
-  // would stop marking itself as the reader reached it.
-  if (chapterHost instanceof HTMLElement) renderChapters(chapterHost);
   announceReset();
 }
 
@@ -151,23 +145,15 @@ async function resetEverything(): Promise<void> {
 mount('mode-host', renderModeControl());
 mount('share-host', renderShareControl());
 
-const reading = document.getElementById('lecture-reading');
-if (reading) reading.innerHTML = readingSectionMarkup();
-
-const chapterHost = document.getElementById('chapters');
-if (chapterHost instanceof HTMLElement) mountChapters(chapterHost);
+const strip = document.getElementById('chapters');
+if (strip) trackExhibitStrip(strip);
 
 const resetAll = document.getElementById('reset-all');
 if (resetAll instanceof HTMLButtonElement) {
   resetAll.addEventListener('click', () => void resetEverything());
 }
 
-void renderAll().then(() => {
-  // The last chapter of the short route is built by Act VII, so the control that lists it
-  // is rendered once more now that it exists.
-  if (chapterHost instanceof HTMLElement) renderChapters(chapterHost);
-  honourLanding();
-});
+void renderAll().then(honourLanding);
 
 const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
 let challengeNavigationRequested = false;
@@ -183,13 +169,29 @@ function activateChallengeHash(): void {
   if (!shared && window.location.hash !== '#challenge') {
     window.history.replaceState(window.history.state, '', '#challenge');
   }
-  // A deep link is an address, not a tour through every chapter above it. An
-  // atomic jump also prevents the chapter observer from rewriting the URL to
+  // A deep link is an address, not a tour through every section above it. An
+  // atomic jump also prevents the exhibit strip from rewriting the URL to
   // an intermediate section while a smooth scroll crosses the full document.
   setMode('lab', { anchor: 'challenge', behavior: 'instant' });
 }
 window.addEventListener('hashchange', activateChallengeHash);
 activateChallengeHash();
+
+/**
+ * An address that names an act the short route hides — an exhibit-strip cell pressed in
+ * Demo, or that cell opened in a new tab — opens the full lab at the act instead of
+ * landing on nothing. The jump is atomic for the reason given above.
+ */
+function openHashDepth(address: string): void {
+  const id = new URL(address).hash.slice(1);
+  if (currentMode() === 'lab' || !id) return;
+  if (!document.getElementById(id)?.closest('[data-depth="lab"]')) return;
+  setMode('lab', { anchor: id, behavior: 'instant' });
+}
+// The address the event carries, not the current one: a page still scrolling when the cell is
+// pressed can have written the section it was passing over the act that was asked for.
+window.addEventListener('hashchange', (event) => openHashDepth(event.newURL));
+openHashDepth(window.location.href);
 
 // Only the built site has a service worker: the dev server answers `sw.js` with the SPA
 // shell, and a registration that fails on a text/html body is reported as a console error

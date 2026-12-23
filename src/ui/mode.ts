@@ -187,13 +187,13 @@ window.addEventListener('popstate', () => {
 });
 
 /**
- * The section the reader is looking at, taken from the chapter control's own mark rather
+ * The section the reader is looking at, taken from the exhibit strip's own mark rather
  * than measured again here. The mark is what the reader can see; a second opinion computed
  * a different way would sooner or later disagree with it, and then a depth switch would
  * land somewhere the reader had no reason to expect.
  */
 function markedSectionId(): string | null {
-  const marked = document.querySelector('.chapters-link[aria-current="true"]');
+  const marked = document.querySelector('.exhibit-strip-item[aria-current="true"]');
   const href = marked?.getAttribute('href') ?? '';
   return href.startsWith('#') ? href.slice(1) : null;
 }

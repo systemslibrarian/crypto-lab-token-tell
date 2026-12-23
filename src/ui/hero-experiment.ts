@@ -21,7 +21,7 @@
  * cannot see it. The third is that the reveal moves the page: on a phone the closing line
  * sat eleven hundred pixels below the last thing the reader had been shown, so the two
  * beats that carry the argument — the first verdict and the consequence — bring themselves
- * into the band between the two sticky bars. A beat played below the fold has not played.
+ * into the band below the sticky top bar. A beat played below the fold has not played.
  */
 
 import texts from '../data/pinned/texts.json';
@@ -118,16 +118,14 @@ function prefersReducedMotion(): boolean {
 /**
  * Where the readable band begins.
  *
- * Two sticky bars stand above the document and the targets here are panels rather than
- * acts, so they carry no `scroll-margin-top` of their own. Both bars measure themselves
- * into custom properties at mount; reading those is what keeps every landing position
- * right when a bar changes height, rather than a constant that was true once.
+ * The sticky top bar stands above the document and the targets here are panels rather than
+ * acts, so they carry no `scroll-margin-top` of their own. The bar is measured into a
+ * custom property at mount; reading that is what keeps every landing position right when
+ * the bar changes height, rather than a constant that was true once.
  */
 function stickyTop(): number {
   const styles = window.getComputedStyle(document.documentElement);
-  const bar = (name: string): number =>
-    Number.parseFloat(styles.getPropertyValue(name)) || 0;
-  return bar('--cl-topbar-h') + bar('--chapters-h');
+  return Number.parseFloat(styles.getPropertyValue('--cl-topbar-h')) || 0;
 }
 
 function scrollToProof(target: HTMLElement): void {

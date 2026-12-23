@@ -45,12 +45,12 @@ for the whole page.
 
 - **Demo** — the 90-second route, and what a first-time visitor is given: the hero
   experiment, the two signing acts, a four-question comparison, and a panel that branches
-  into the rest, followed by the Python Challenge. Six chapters.
+  into the rest, followed by the Python Challenge.
 - **Full lab** — Acts I to VIII in order plus the reference section: tournament sampling,
   the detector opened up, entropy, the attack sweeps, the wrong-key sweep, the one-bit key
   mutation, the cross-implementation comparison, the eleven-row comparison table, the
   population estimate over a mixed corpus, and the limitations, maths, vectors and
-  sources, and the Python Challenge. Eleven chapters.
+  sources, and the Python Challenge.
 
 The depth is a display decision over one page, not a second copy of it. Elements only an
 auditor needs carry `data-depth="lab"`, the few compact restatements written for the short
@@ -102,10 +102,9 @@ about what the paragraph did — so they stay in the open, where a correction on
 panel a visitor meets belongs. The folding is worth 559 px of the full lab at a laptop
 width and 1,216 px on a phone.
 
-A sticky chapter control lists the beats of the current depth and marks the one on screen:
-a single row of chapters on a desktop, and below 640 px a compact selector with previous
-and next controls, because the nine stacked chips it replaced were 322 px of navigation
-displacing the thing being navigated to.
+The exhibit strip under the Challenge link lists all eleven sections at both depths and
+marks the one on screen: a single row of cells on a desktop and a grid of three columns on
+a phone. A cell whose act the short route hides opens the full lab at that act.
 
 ## Exhibits
 
@@ -213,7 +212,7 @@ measured success with the exact complete-corpus prediction.
 ## Deep Links
 
 Five things are written into the address with `replaceState`: the depth, the section on
-screen — whether it was reached through the chapter control, through a deep link, or by
+screen — whether it was reached through the exhibit strip, through a deep link, or by
 scrolling to it — the sample loaded into the detector, Act I's scenario, and whether Act V
 is tampered or stripped. Four are not: the scroll position within a section, a re-drawn
 tournament bracket, a slider position, and the mechanism column Act VII has in focus. So
@@ -231,11 +230,11 @@ the link is rendered as selected text to copy by hand rather than failing silent
 
 The anchors are `#hero-experiment`, `#act-1` through `#act-8`, `#reference`, `#challenge`,
 and `#branch-depth` for the panel that closes the short route. The legacy
-`#student-adversary` and `#attack-challenge` anchors redirect to `#challenge`. A section the current depth
-hides cannot be reached by anchor alone, so a link into Acts I to IV, Act VIII or the
-reference section needs `mode=lab` beside it; the branch links inside the page switch the depth for
-you. Every anchor lands its heading clear of both sticky bars, which the visual suite
-checks at four widths rather than trusting a scroll margin.
+`#student-adversary` and `#attack-challenge` anchors redirect to `#challenge`. A link to a
+section the short route hides (Acts I to IV, Act VIII or the reference section) opens the
+full lab at that section, with or without `mode=lab` beside it, and so do the exhibit strip
+and the branch links inside the page. Every anchor lands its heading clear of the sticky
+top bar, which the visual suite checks at four widths rather than trusting a scroll margin.
 
 A value the page does not hold — a sample it has no text for, a scenario it has no
 distribution for — is dropped from the address rather than left lying beside a different
@@ -381,41 +380,33 @@ pip install -r tools/requirements-transformers.txt  # capture_sampling_table.py 
                                                     # make_test_vectors.py --construction transformers
 ```
 
+## Further Reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Opening experiment, Act I — The hidden choice, Act II — Find the signal, Act VII — What each proves, Reference, Challenge.** Sumanth Dathathri, Abigail See, Sumedh Ghaisas, Po-Sen Huang, Rob McAdam, Johannes Welbl, Vandana Bachani, Alex Kaskasoli, Robert Stanforth, Tatiana Matejovicova, Jamie Hayes, Nidhi Vyas, Majd Al Merey, Jonah Brown-Cohen, Rudy Bunel, Borja Balle, Taylan Cemgil, Zahra Ahmed, Kitty Stacpoole, Ilia Shumailov, Ciprian Baetu, Sven Gowal, Demis Hassabis, Pushmeet Kohli, “Scalable watermarking for identifying large language model outputs,” Nature, 634(8035), 2024, pp. 818–823. [doi:10.1038/s41586-024-08025-4](https://doi.org/10.1038/s41586-024-08025-4). Opening experiment: The detector and tournament-sampling sections define the keyed g-value evidence reproduced by the opening experiment. Act I — The hidden choice: The methods and supplementary construction describe the tournament choice and its distortion boundary. Act II — Find the signal: The scoring section defines the mean g-value statistic and its unwatermarked expectation. Act VII — What each proves: The paper scopes its detector to the configured watermark and evaluates identification rather than general authorship. Reference: The primary construction and evaluation are the source for the lab’s terminology and pinned implementation comparison. Challenge: It describes the mean g-value score that this lab’s detector computes and that your program receives.
+- **Act III — Entropy.** Miranda Christ, Sam Gunn, Or Zamir, “Undetectable Watermarks for Language Models,” Cryptology ePrint Archive, Report 2023/763, 2023. [Official source (no DOI)](https://eprint.iacr.org/2023/763). Act III — Entropy: The definitions distinguish computational undetectability from the empirical detector score shown by the lab.
+- **Opening experiment, Act IV — Attack it, Act VIII — Measure a population, Challenge.** John Kirchenbauer, Jonas Geiping, Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha, Micah Goldblum, Tom Goldstein, “On the Reliability of Watermarks for Large Language Models,” arXiv, 2023. [doi:10.48550/arXiv.2306.04634](https://doi.org/10.48550/arXiv.2306.04634). Opening experiment: The threat-model and removal sections explain why detector reliability depends on the watermark, attack and evaluation setting. Act IV — Attack it: The attack evaluation identifies edits and paraphrasing as explicit robustness questions rather than universal guarantees. Act VIII — Measure a population: The reliability study motivates measuring false-positive and true-positive behavior over populations rather than one score. Challenge: It shows that detection depends on the edits made to a text and on how much text is checked. That is why this result holds only for these unedited stored passages.
+- **Act V — Sign it, Act VI — Sign a lie, Act VII — What each proves.** Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar, Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman, Bharg Barot, Kaur Kullman, “Verifying Provenance of Digital Media: Security Analysis of C2PA and its Implementation,” Cryptology ePrint Archive, Report 2026/804, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/804). Act V — Sign it: The system analysis separates a valid signed claim from the trust and binding questions a verifier still has to answer. Act VI — Sign a lie: The attack analysis shows why signature validity alone does not establish that every signed assertion is true. Act VII — What each proves: The provenance analysis supplies the contrasting signed-claim model and its implementation limits.
+- **Act V — Sign it, Reference.** National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Act V — Sign it: Sections 6 and 6.4 specify ECDSA signature generation and verification. Reference: The governing standard is the source for the P-256 ECDSA comparison.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by
+`npm run reading:write`; `docs/doi-verification.json` holds one bibliographic record per
+DOI.
+
 ## Related Demos
 
-- [crypto-lab-signed-bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/) —
-  what exactly a signature covers, and how canonicalization decides it.
-- [crypto-lab-j-uniward](https://systemslibrarian.github.io/crypto-lab-j-uniward/) —
-  steganography in images, where the payload really is hidden in the content.
-- [crypto-lab-chain-of-trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) —
-  the certificate machinery C2PA's trust model rests on.
+<!-- BEGIN GENERATED RELATED DEMOS -->
 
-## Primary Sources
+- [Signed Bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/)
+- [J-UNIWARD](https://systemslibrarian.github.io/crypto-lab-j-uniward/)
+- [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/)
 
-- **Opening experiment; Acts I, II and VII; Reference; Challenge.** Sumanth Dathathri,
-  Abigail See, Sumedh Ghaisas, Po-Sen Huang, Rob McAdam, Johannes Welbl, Vandana Bachani,
-  Alex Kaskasoli, Robert Stanforth, Tatiana Matejovicova, Jamie Hayes, Nidhi Vyas, Majd Al
-  Merey, Jonah Brown-Cohen, Rudy Bunel, Borja Balle, Taylan Cemgil, Zahra Ahmed, Kitty
-  Stacpoole, Ilia Shumailov, Ciprian Baetu, Sven Gowal, Demis Hassabis, Pushmeet Kohli,
-  “Scalable watermarking for identifying large language model outputs,” *Nature*
-  634(8035), 2024, pp. 818–823.
-  [doi:10.1038/s41586-024-08025-4](https://doi.org/10.1038/s41586-024-08025-4)
-- **Act III.** Miranda Christ, Sam Gunn, Or Zamir, “Undetectable Watermarks for Language
-  Models,” *Cryptology ePrint Archive*, Report 2023/763, 2023.
-  [Official source (no DOI)](https://eprint.iacr.org/2023/763)
-- **Opening experiment; Acts IV and VIII; Challenge.** John Kirchenbauer, Jonas Geiping,
-  Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha,
-  Micah Goldblum, Tom Goldstein, “On the Reliability of Watermarks for Large Language
-  Models,” *arXiv*, 2023.
-  [doi:10.48550/arXiv.2306.04634](https://doi.org/10.48550/arXiv.2306.04634)
-- **Acts V, VI and VII.** Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar,
-  Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman,
-  Bharg Barot, Kaur Kullman, “Verifying Provenance of Digital Media: Security Analysis of
-  C2PA and its Implementation,” *Cryptology ePrint Archive*, Report 2026/804, 2026.
-  [Official source (no DOI)](https://eprint.iacr.org/2026/804)
-- **Act V; Reference.** National Institute of Standards and Technology (US), “Digital
-  Signature Standard (DSS),” FIPS 186-5, 2023.
-  [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5)
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 
@@ -427,7 +418,7 @@ npm run test:student-mutations # 19 Challenge source conditions, each built and 
 npm run verify        # the independent verifier: 112 checks, sharing no module with the lab
 npm run verify:manifest
 npm run verify:computations   # every computable claim evaluated in its own declared language
-npm run test:a11y     # all browser suites, 76 tests, against the production build
+npm run test:a11y     # all browser suites, 77 tests, against the production build
 ```
 
 `npm run test:a11y` builds the site and serves the build with `vite preview` before it
@@ -436,7 +427,7 @@ Challenge, Further reading, and accuracy-regression specs:
 
 ```
 npx playwright test e2e/a11y.spec.ts     # axe WCAG 2.1 A/AA plus further oracles; slow
-npx playwright test e2e/claims.spec.ts   # 22 tests that re-derive what the page says
+npx playwright test e2e/claims.spec.ts   # 24 tests that re-derive what the page says
 npx playwright test e2e/offline.spec.ts  # the precache under host rules, not preview's
 npx playwright test e2e/smoke.spec.ts    # every act mounts and computes at either depth
 npx playwright test e2e/visual.spec.ts   # 34 geometry tests at four viewports; ~80 s
@@ -507,18 +498,19 @@ So this suite asserts geometry and driven state, numerically, at 390 × 844, 768
 
 - the page opens at the top and never scrolls sideways, including with the comparison in
   each of its shapes and with a question expanded;
-- **Run the proof** is inside the first screen at every width, below the sticky bars, and
+- **Run the proof** is inside the first screen at every width, below the sticky bar, and
   is not covered by anything — hit-tested, because arithmetic can agree while something
   floats over the button;
 - the first screen holds no blank band wider than 96 px, and no more than 40 px of nothing
   where the hero's two halves meet once the layout is a column;
-- the chapter control stays under 56 px tall and paints exactly one of its two shapes;
+- the exhibit strip shows all eleven cells at both depths, clips none of them, and takes no
+  more than half a screen;
 - no value in a result card, promoted or inside its opened calculation trail, is narrower
   than eight characters of its own font, runs to more than two lines, or wraps at fewer
   than four characters a line;
 - switching depth does not resize the result cards, so both depths are the same rendering;
-- every chapter jump and every cold deep link lands its heading below the sticky bars and
-  on screen, with the heading's own centre hit-testing to the heading;
+- every strip jump, from either depth, and every cold deep link lands its heading below the
+  sticky bar and on screen, with the heading's own centre hit-testing to the heading;
 - signed, tampered, stripped and reset each render, and keyboard focus paints a ring;
 - the busy state disables every control and says so in words, with the real signature
   slowed to a second and a half rather than faked;
@@ -542,7 +534,7 @@ than on the defect it was written to catch. A suite that fails for the wrong rea
 worse than none, because the first thing it teaches its reader is to re-record the
 baseline. Every threshold above is therefore either relative to something the page itself
 supplies — the character advance of the value's own font, the measured height of the
-sticky bars, the viewport in use — or a distance the layout's own spacing rules fix, so
+sticky bar, the viewport in use — or a distance the layout's own spacing rules fix, so
 the same numbers hold on a runner with other fonts. Nothing here checks whether the page
 is handsome; it checks that no result is clipped, vertical, overlapping or hidden.
 

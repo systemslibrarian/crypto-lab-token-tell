@@ -694,6 +694,17 @@ test('a deep link opens the exact scenario it advertises', async ({ page }) => {
   await expectLandsClearOfTheStickyBars(page, 'act-1');
 });
 
+test('a link that names an act the short route hides opens the full lab at that act',
+  async ({ page }) => {
+    // What an exhibit-strip cell opened in a new tab from Demo asks for.
+    await page.goto(`${DEMO}#act-3`);
+    await expect(page.getByRole('button', { name: 'Full lab', exact: true }))
+      .toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#act-3')).toBeVisible();
+    await expect(page).toHaveURL(/\?mode=lab#act-3$/);
+    await expectLandsClearOfTheStickyBars(page, 'act-3');
+  });
+
 test('a deep link to a sample loads that sample, and a link to nothing is dropped',
   async ({ page }) => {
     await page.goto(LAB);
@@ -717,9 +728,9 @@ test('a deep link to a sample loads that sample, and a link to nothing is droppe
   });
 
 /**
- * A deep link has to land its target below both sticky bars, not behind them. The bars
- * measure themselves into custom properties at mount, so the expectation is read off the
- * page rather than written here as a constant that was true once.
+ * A deep link has to land its target below the sticky top bar, not behind it. The bar is
+ * measured into a custom property at mount, so the expectation is read off the page
+ * rather than written here as a constant that was true once.
  */
 async function expectLandsClearOfTheStickyBars(page: Page, id: string): Promise<void> {
   await expect
@@ -727,12 +738,12 @@ async function expectLandsClearOfTheStickyBars(page: Page, id: string): Promise<
       const styles = getComputedStyle(document.documentElement);
       const px = (name: string): number =>
         Number.parseFloat(styles.getPropertyValue(name)) || 0;
-      const bars = px('--cl-topbar-h') + px('--chapters-h');
+      const bars = px('--cl-topbar-h');
       const top = document.getElementById(target)?.getBoundingClientRect().top ?? NaN;
       return top >= bars && top < bars + 48
         ? 'clear of the sticky bars'
         : `top ${Math.round(top)} against bars ending at ${Math.round(bars)}`;
-    }, id), { message: `#${id} must land below both sticky bars`, timeout: 15_000 })
+    }, id), { message: `#${id} must land below the sticky bar`, timeout: 15_000 })
     .toBe('clear of the sticky bars');
 }
 

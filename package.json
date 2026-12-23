@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run reading:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "npm run test:unit && npm run test:python && npm run test:student-mutations",
@@ -22,7 +22,9 @@
     "make:social": "node tools/make-social-image.mjs",
     "verify": "node verification/verifier/verify.mjs",
     "verify:manifest": "node verification/tools/validate-manifest.mjs verification/manifest.yaml",
-    "verify:computations": "node verification/tools/check-computations.mjs"
+    "verify:computations": "node verification/tools/check-computations.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
