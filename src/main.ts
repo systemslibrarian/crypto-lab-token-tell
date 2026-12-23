@@ -113,11 +113,13 @@ async function renderAll(): Promise<void> {
   for (const [id, render] of PANELS) {
     const root = document.getElementById(id);
     if (root instanceof HTMLElement) render(root);
+    // Settle the depth of what was just built before yielding, so a line that only the full
+    // lab shows is never painted on the short route while the later panels are being built.
+    applyMode();
     // Handing the main thread back between panels is what keeps the longest task on this
     // page shorter than a frame a reader would notice losing.
     await nextFrame();
   }
-  applyMode();
 }
 
 function mount(hostId: string, node: HTMLElement): void {

@@ -810,7 +810,11 @@ for (const viewport of VIEWPORTS) {
           const where = `${mode} @${viewport.width}, jumped to #${id}`;
 
           await expect(page.locator(`#${id}`), `${where}: the act must be shown`).toBeVisible();
-          await expect(cell, `${where}: the cell must be marked`)
+          // The message carries the geometry: a wrong mark cannot be explained without it.
+          const landed = await page.evaluate(readAnchor, id);
+          await expect(cell, `${where}: the cell must be marked; the section top is at ` +
+            `${landed.sectionTop}, the bars end at ${landed.stickyBottom}, and the marked cell ` +
+            `is ${await page.locator('#chapters [aria-current="true"]').getAttribute('href')}`)
             .toHaveAttribute('aria-current', 'true');
           if (hidden) {
             await expect(depth('Full lab'), `${where}: a hidden act opens the full lab`)

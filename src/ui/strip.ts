@@ -83,11 +83,14 @@ export function trackExhibitStrip(strip: HTMLElement): void {
   );
   if (exhibits.length === 0) return;
 
-  const setCurrent = (id: string): void => {
+  const mark = (id: string): void => {
     for (const exhibit of exhibits) {
       if (exhibit.id === id) exhibit.link.setAttribute('aria-current', 'true');
       else exhibit.link.removeAttribute('aria-current');
     }
+  };
+  const setCurrent = (id: string): void => {
+    mark(id);
     if (id === currentExhibitId) return;
     currentExhibitId = id;
     // The address bar is what "Copy link" hands out and what a reload restores, so it
@@ -103,10 +106,17 @@ export function trackExhibitStrip(strip: HTMLElement): void {
   };
   const update = (): void => setCurrent(currentId(exhibits));
 
-  // The cells are real anchors with no click handler: the browser does the navigation and
-  // the history entry, and the scroll that follows moves the mark. Writing the address here
-  // first would make the navigation a no-op, and main.ts would never hear the `hashchange`
-  // that opens the full lab for a hidden act.
+  // The cells are real anchors: the browser does the navigation and the history entry. A
+  // plain press only marks its own cell at once; the scroll that follows confirms it. The
+  // address is not written here, because that would make the navigation a no-op, and main.ts
+  // would never hear the `hashchange` that opens the full lab for a hidden act.
+  for (const { id, link } of exhibits) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      mark(id);
+      currentExhibitId = id;
+    });
+  }
   publishHeight();
   window.addEventListener('resize', publishHeight);
   update();
