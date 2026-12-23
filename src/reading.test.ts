@@ -5,8 +5,11 @@ import { EXHIBIT_NOTES, READING_LIST, withReading } from './reading.ts';
 
 const expected = [
   '10.1038/s41586-024-08025-4',
+  '10.48550/arXiv.2603.03410',
   null,
   '10.48550/arXiv.2306.04634',
+  '10.1109/trustcom66490.2025.00109',
+  '10.48550/arXiv.2402.19361',
   null,
   '10.6028/NIST.FIPS.186-5',
 ] as const;
@@ -29,12 +32,14 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
 const index = readFileSync('index.html', 'utf8');
 
 describe('Further reading data', () => {
-  it('pins the five selected catalog sources and registry check date', () => {
+  it('pins the eight selected catalog sources and their registry check dates', () => {
     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
     expect(READING_LIST.map((record) => record.catalogId)).toEqual([
-      'CL18617', 'CL9590', 'ARX-2306.04634v4', 'CL178', 'CL11487',
+      'CL18617', 'ARX-2603.03410v2', 'CL9590', 'ARX-2306.04634v4', 'ARX-2508.20228v2', 'ARX-2402.19361v2', 'CL178', 'CL11487',
     ]);
-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-12')).toBe(true);
+    expect(READING_LIST.map((record) => record.checkedUtc)).toEqual([
+      '2026-12-12', '2026-12-23', '2026-12-12', '2026-12-12', '2026-12-23', '2026-12-23', '2026-12-12', '2026-12-12',
+    ]);
     const markup = index.slice(
       index.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
       index.indexOf('<!-- END GENERATED FURTHER READING -->'),

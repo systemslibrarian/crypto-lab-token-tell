@@ -8,6 +8,14 @@
     "note": "Opening experiment: The detector and tournament-sampling sections define the keyed g-value evidence reproduced by the opening experiment. Act I — The hidden choice: The methods and supplementary construction describe the tournament choice and its distortion boundary. Act II — Find the signal: The scoring section defines the mean g-value statistic and its unwatermarked expectation. Act VII — What each proves: The paper scopes its detector to the configured watermark and evaluates identification rather than general authorship. Reference: The primary construction and evaluation are the source for the lab’s terminology and pinned implementation comparison. Challenge: It describes the mean g-value score that this lab’s detector computes and that your program receives."
   },
   {
+    "label": "Act I — The hidden choice, Act II — Find the signal",
+    "citation": "Romina Omidi, Yun Dong, Binghui Wang, “On Google's SynthID-Text LLM Watermarking System: Theoretical Analysis and Empirical Validation,” arXiv, 2026.",
+    "doi": "10.48550/arXiv.2603.03410",
+    "catalogId": "ARX-2603.03410v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Act I — The hidden choice: Proves that the mean score is inherently vulnerable to an increased number of tournament layers, the depth this act lets you raise from 1 to 30, and designs a layer inflation attack to break SynthID-Text. Act II — Find the signal: It also proves that the Bayesian score offers better watermark robustness with respect to layers; this lab scores with the plain mean instead of the learned Bayesian detector."
+  },
+  {
     "label": "Act III — Entropy",
     "citation": "Miranda Christ, Sam Gunn, Or Zamir, “Undetectable Watermarks for Language Models,” Cryptology ePrint Archive, Report 2023/763, 2023.",
     "doi": null,
@@ -25,6 +33,22 @@
     "catalogId": "ARX-2306.04634v4",
     "checkedUtc": "2026-12-12",
     "note": "Opening experiment: The threat-model and removal sections explain why detector reliability depends on the watermark, attack and evaluation setting. Act IV — Attack it: The attack evaluation identifies edits and paraphrasing as explicit robustness questions rather than universal guarantees. Act VIII — Measure a population: The reliability study motivates measuring false-positive and true-positive behavior over populations rather than one score. Challenge: It shows that detection depends on the edits made to a text and on how much text is checked. That is why this result holds only for these unedited stored passages."
+  },
+  {
+    "label": "Act IV — Attack it",
+    "citation": "Xia Han, Qi Li, Jianbing Ni, Mohammad Zulkernine, “Robustness Assessment and Enhancement of Text Watermarking for Google’s SynthID,” IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom), 2025, pp. 942–949.",
+    "doi": "10.1109/trustcom66490.2025.00109",
+    "catalogId": "ARX-2508.20228v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Act IV — Attack it: Finds that meaning-preserving attacks, among them paraphrasing and back-translation, the two rewrites this act pins from real models, can significantly degrade SynthID-Text’s detectability, and proposes SynGuard, which embeds the mark at both the lexical and the semantic level."
+  },
+  {
+    "label": "Act VII — What each proves",
+    "citation": "Nikola M. Jovanović, Robin Staab, Martin T. Vechev, “Watermark Stealing in Large Language Models,” International Conference on Machine Learning (ICML), 2024, pp. 22570–22593.",
+    "doi": "10.48550/arXiv.2402.19361",
+    "catalogId": "ARX-2402.19361v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Act VII — What each proves: Shows that querying a watermarked model’s API to approximately reverse-engineer its watermark makes spoofing practical and greatly boosts scrubbing, for under 50 US dollars against schemes previously considered safe, so the secret this act says only the issuer holds can be approximated by anyone who can query the model."
   },
   {
     "label": "Act V — Sign it, Act VI — Sign a lie, Act VII — What each proves",

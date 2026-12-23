@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-12",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 registry check already recorded in this repository. No new lookup was made when this file was written.",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 registry check already recorded in this repository. No new lookup was made when this file was written. The records checked on 23 December 2026 were added later from an OpenAlex lookup, as their metadataSource says.",
   "records": [
     {
       "doi": "10.1038/s41586-024-08025-4",
@@ -40,6 +40,21 @@
       "checkedUtc": "2026-12-12"
     },
     {
+      "doi": "10.48550/arXiv.2603.03410",
+      "title": "On Google's SynthID-Text LLM Watermarking System: Theoretical Analysis and Empirical Validation",
+      "authors": [
+        "Romina Omidi",
+        "Yun Dong",
+        "Binghui Wang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "catalogId": "ARX-2603.03410v2",
+      "citation": "Romina Omidi, Yun Dong, Binghui Wang, “On Google's SynthID-Text LLM Watermarking System: Theoretical Analysis and Empirical Validation,” arXiv, 2026.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2603.03410",
+      "checkedUtc": "2026-12-23"
+    },
+    {
       "doi": "10.48550/arXiv.2306.04634",
       "title": "On the Reliability of Watermarks for Large Language Models",
       "authors": [
@@ -60,6 +75,39 @@
       "citation": "John Kirchenbauer, Jonas Geiping, Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha, Micah Goldblum, Tom Goldstein, “On the Reliability of Watermarks for Large Language Models,” arXiv, 2023.",
       "metadataSource": "Crossref, with DataCite fallback where applicable, as recorded in this repository on 12 December 2026",
       "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1109/trustcom66490.2025.00109",
+      "title": "Robustness Assessment and Enhancement of Text Watermarking for Google’s SynthID",
+      "authors": [
+        "Xia Han",
+        "Qi Li",
+        "Jianbing Ni",
+        "Mohammad Zulkernine"
+      ],
+      "year": 2025,
+      "venue": "IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",
+      "pages": "942-949",
+      "catalogId": "ARX-2508.20228v2",
+      "citation": "Xia Han, Qi Li, Jianbing Ni, Mohammad Zulkernine, “Robustness Assessment and Enhancement of Text Watermarking for Google’s SynthID,” IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom), 2025, pp. 942–949.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/trustcom66490.2025.00109",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.48550/arXiv.2402.19361",
+      "title": "Watermark Stealing in Large Language Models",
+      "authors": [
+        "Nikola M. Jovanović",
+        "Robin Staab",
+        "Martin T. Vechev"
+      ],
+      "year": 2024,
+      "venue": "International Conference on Machine Learning (ICML)",
+      "pages": "22570-22593",
+      "catalogId": "ARX-2402.19361v2",
+      "citation": "Nikola M. Jovanović, Robin Staab, Martin T. Vechev, “Watermark Stealing in Large Language Models,” International Conference on Machine Learning (ICML), 2024, pp. 22570–22593.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2402.19361",
+      "checkedUtc": "2026-12-23"
     },
     {
       "doi": "10.6028/NIST.FIPS.186-5",
