@@ -37,7 +37,7 @@ const exercises: StudentExercise<0 | 1>[] = [{
   apiHint: 'oracle.sample() takes no argument and works once per game. It returns a dictionary with score, threshold, token_count (320) and edit_preset ("none"). Return 0 (unmarked) or 1 (watermarked).',
   metric: {
     kind: 'distinguishing',
-    explanation: 'Success rate is the share of games in which your answer was the right class. Signed advantage is 2 × success rate − 1: 0 is no better than a coin flip, 1 is always right. Over all 96 stored passages the threshold rule is right 88 times (success 11/12, advantage 5/6). Always answering 0 is right exactly half the time.',
+    explanation: 'Success rate is the share of games in which your answer was the right class. Signed advantage is 2 × success rate − 1: 0 is no better than a coin flip, 1 is always right. Make your prediction before you run; the expected numbers are under “Show solution”.',
   },
   card: withReading('challenge', {
     construction: 'This lab’s detector: the mean g-value score from SynthID-Text, computed on 48 unmarked and 48 watermarked GPT-2 passages of 320 tokens each, stored in the lab.',

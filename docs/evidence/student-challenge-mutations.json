@@ -1,13 +1,13 @@
 {
-  "recordedAt": "2026-12-23T10:21:25.611Z",
+  "recordedAt": "2026-12-23T16:08:33.834Z",
   "baselinePassed": 8,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "dist/assets/index-BT9iyxpE.js",
-    "sha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6"
+    "file": "dist/assets/index-DTEm4-S4.js",
+    "sha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b"
   },
   "sourceSha256": "1203970d593bb08b97b3231ec2e3002000b776536e91f0ae7e262376132db432",
-  "testsSha256": "8fdf4761a2a08fec31953c8b30b2e9192a07a37aa0eedbf4987d1fa7cdcaf729",
+  "testsSha256": "3a0f2c7580f5791ea4085db70ae5bb8e742552fb5e2b40b43f7c89b04098d89f",
   "runnerSha256": "0adc72aac532de8b098742f68f33bc57acd2b1e455e481c42241c4b8afac8f0d",
   "sharedRunner": {
     "resolved": "git+ssh://git@github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
@@ -18,11 +18,11 @@
       "name": "inverted win check",
       "owner": "Token Tell Challenge contract independently derives the exact paired-corpus outcomes",
       "failureMessages": [
-        "AssertionError: expected 8 to be 88 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:32:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 8 to be 88 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:33:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "c70a1a86fe6b3f0b87afe5a3af6442e1ba9d2ea4974be28450af5f6947d2f4ef",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "313e382e7a4ae81658d7b74dc852a4761a52f4acf0709b96c8bc037a6997b29d",
       "mutatedSourceSha256": "f4e2836258fd05df9e2966207352e1bf81f8000cec31daf0095ca338f061561a",
       "killed": true
     },
@@ -30,11 +30,11 @@
       "name": "fixed hidden class",
       "owner": "Token Tell Challenge contract uses an unbiased class and rejection-sampled corpus index",
       "failureMessages": [
-        "AssertionError: expected 0.5019354838709678 to be 0.5873873873873874 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:71:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 0.5019354838709678 to be 0.5873873873873874 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:75:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "9e6d8b2c93a91fa3c1ceb6b2219fbe24b4c50ef2955be8f7239250c74e5c2131",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "7e7d174174636d6d16d4a42e81e6995160fae95f4a15b03d4002e956e7fcdc55",
       "mutatedSourceSha256": "de5c868d0c2342e1fe7a457be22caefce2afb63fe89c19b547940c730ab0d99d",
       "killed": true
     },
@@ -42,11 +42,11 @@
       "name": "biased corpus index",
       "owner": "Token Tell Challenge contract uses an unbiased class and rejection-sampled corpus index",
       "failureMessages": [
-        "AssertionError: expected 0.5290909090909091 to be 0.5873873873873874 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:71:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 0.5290909090909091 to be 0.5873873873873874 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:75:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "f98b88ac21bb744fc271593ec39246f7054bd25427c90d58a523f512d3f7d1c7",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "16d136b4bb88f4b6d2fb1de4c32cd29974c12f44b1ef9755ff9a6911b24b324d",
       "mutatedSourceSha256": "ea7cdfcff73a92982a1564772e5ef8c21d93fb37a3cf25f952bd5c802232a552",
       "killed": true
     },
@@ -54,11 +54,11 @@
       "name": "invalid fixture class accepted",
       "owner": "Token Tell Challenge contract rejects invalid answers, fixtures and random sources",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:123:71\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n   "
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:127:71\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n   "
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "f677c28e51918738800074a60e63efb974498b668acbbaa5bbc3eb3008b19daf",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "6a853f6fb898b446a855e7553bf7f1d91edb564e4fd1fe67ef49c9ea046feee7",
       "mutatedSourceSha256": "1f438472110e1cc554f3d7cb4656baca06d22d388da2703b0468991783579020",
       "killed": true
     },
@@ -66,11 +66,11 @@
       "name": "invalid fixture index accepted",
       "owner": "Token Tell Challenge contract rejects invalid answers, fixtures and random sources",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw error including 'outside' but got 'The pinned Challenge sample is incomp…'\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:124:63\n    at file:///home/user/crypto-lab-toke"
+        "AssertionError: expected [Function] to throw error including 'outside' but got 'The pinned Challenge sample is incomp…'\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:128:63\n    at file:///home/user/crypto-lab-toke"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "be71ad7b9d09ed228ce4c379f20e6dbfdbea13d3e43579476e533443c615c25e",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "ecbc4172749671e2d66228945a8f31282806596270769a4ef13dd388d65712c4",
       "mutatedSourceSha256": "8d814008c10f604a7a3a4550853d65805e45683c89e6b03cc210c97f002dbd61",
       "killed": true
     },
@@ -78,11 +78,11 @@
       "name": "reversed class corpus",
       "owner": "Token Tell Challenge contract independently derives the exact paired-corpus outcomes",
       "failureMessages": [
-        "Error: The Challenge score disagrees with the pinned corpus.\n    at sampleFor (/tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.ts:102:11)\n    at createTokenChallenge (/tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.ts:117:18)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:26:22\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-token-tell/node_mo"
+        "Error: The Challenge score disagrees with the pinned corpus.\n    at sampleFor (/tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.ts:102:11)\n    at createTokenChallenge (/tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.ts:117:18)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:27:22\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-token-tell/node_mo"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "0f719701cb9c6de038e07c56c9f028011899bad63cabd617a1ffe5fdd473764c",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "c7dbd4e03d61649902688560304afdf08883cef25b18579e9dcfed269dc07af1",
       "mutatedSourceSha256": "571e4aa0a301b49f2d201945a2972c2935ad51c6f85e3d594ebba75f4853d497",
       "killed": true
     },
@@ -90,11 +90,11 @@
       "name": "unpinned score accepted",
       "owner": "Token Tell Challenge contract refuses a scorer result that is not in the pinned class distribution",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:137:8\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    "
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:141:8\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    "
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "aecb3ece02c8e195733ff3f03625d6897daa3909da6abc8f93834a3cbd06d0b1",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "9b6ef0db763b656b453f44b2f563cc079c4d721abf034ad6196c940fba9902b4",
       "mutatedSourceSha256": "88ecf2a4cfa744484eadd8ad2704dc6e2a07f8fbb3940d7175e6958320394b62",
       "killed": true
     },
@@ -102,11 +102,11 @@
       "name": "returned score shifted",
       "owner": "Token Tell Challenge contract independently derives the exact paired-corpus outcomes",
       "failureMessages": [
-        "AssertionError: expected 48 to be 88 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:32:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 48 to be 88 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:33:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "94c75e66ba75bdc6398f1967fce9629ed4594725e792b2cb7d92904745568d54",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "9f08a1fa74437bbbad4132b0c6d3051b7d315687c171b42460428bf7d1e416a2",
       "mutatedSourceSha256": "03b38c0de89b5d2042e4cb562f66b72229376bea02d9be2eb607671c1417fc28",
       "killed": true
     },
@@ -114,11 +114,11 @@
       "name": "returned threshold shifted",
       "owner": "Token Tell Challenge contract independently derives the exact paired-corpus outcomes",
       "failureMessages": [
-        "AssertionError: expected 48 to be 88 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:32:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 48 to be 88 // Object.is equality\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:33:22\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "e716868ca137fcf6fecd45de152f408bad9e8006185ffae60637912425ed7a9a",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "53de6903a76f13ebcfb5eb5d4d09ab6d8d62dc8296405a520fca2a875dcbf635",
       "mutatedSourceSha256": "8fd3e38290ab49ee34f98301bf338ea5d33e332e60f0f1c9f06887efd9d76d69",
       "killed": true
     },
@@ -126,11 +126,11 @@
       "name": "sample argument accepted",
       "owner": "Token Tell Challenge contract enforces one no-argument call, sticky failures and closed state",
       "failureMessages": [
-        "Error: promise resolved \"{ score: 0.49516129032258066, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:78:52\n    at file:///home/user/crypto-lab-toke"
+        "Error: promise resolved \"{ score: 0.49516129032258066, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:82:52\n    at file:///home/user/crypto-lab-toke"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "0bc8bb8c15db33dea913d866b3996e12eddf00419f7e5704e9f7308c34c940a8",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "ba42a0cda0af103568a4a30e4b9570c16ebed502b6cf1e2a79dbe6cf6b2e4ff3",
       "mutatedSourceSha256": "7b9c1a748767e9ac8ed0af3b3e1ddef0609bde52ba2666821e653a9f0fa6ecd8",
       "killed": true
     },
@@ -138,11 +138,11 @@
       "name": "second sample accepted",
       "owner": "Token Tell Challenge contract enforces one no-argument call, sticky failures and closed state",
       "failureMessages": [
-        "Error: promise resolved \"{ score: 0.49516129032258066, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:83:48\n    at process.processTicksAndRejections"
+        "Error: promise resolved \"{ score: 0.49516129032258066, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:87:48\n    at process.processTicksAndRejections"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "696fe975a7c17d84e76ade3c8b4bd4558314d8cf7b55b0958145c766e29a622c",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "4fa53fefdde1ee33b9354509afe63ad080e904e7f69f6f2f216e77e722bb3b74",
       "mutatedSourceSha256": "b9543e1ff74b969371f0c3b4d7cdbdb4fd64dae041a5af363fbe8509fb676c2e",
       "killed": true
     },
@@ -150,11 +150,11 @@
       "name": "sticky failure forgotten",
       "owner": "Token Tell Challenge contract enforces one no-argument call, sticky failures and closed state",
       "failureMessages": [
-        "Error: promise resolved \"{ score: 0.49516129032258066, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:79:48\n    at process.processTicksAndRejections"
+        "Error: promise resolved \"{ score: 0.49516129032258066, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:83:48\n    at process.processTicksAndRejections"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "03ad1f028e53bdb19bae28076f13cdde66db28359ae0a1f28df34922e542de55",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "e6ba971073f8146627c7759c19835bb8a4e646c7476ca4b6f45a15eafaf292c1",
       "mutatedSourceSha256": "cb8b47cf435237efdf454ffc1f4bad2beefaa7a16465b182a4828a0d180409fb",
       "killed": true
     },
@@ -162,11 +162,11 @@
       "name": "invalid answer accepted",
       "owner": "Token Tell Challenge contract rejects invalid answers, fixtures and random sources",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:121:46\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n   "
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:125:46\n    at file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n   "
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "de537ad69b28abf47e26c8bb8b8c366824164b3d33544fd1cbd98de709ad7da4",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "3e0fa1532d8c1f6344b84c6f27d5f0102f2e16111bcd0632fa4f83260a07a793",
       "mutatedSourceSha256": "4e6091993d93e1a158b94e2429f398380f20fb5a0d6b6766947862bafac6d2eb",
       "killed": true
     },
@@ -174,11 +174,11 @@
       "name": "game remains open after scoring",
       "owner": "Token Tell Challenge contract enforces one no-argument call, sticky failures and closed state",
       "failureMessages": [
-        "Error: promise resolved \"{ score: 0.49516129032258066, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:87:46\n    at process.processTicksAndRejections"
+        "Error: promise resolved \"{ score: 0.49516129032258066, …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:91:46\n    at process.processTicksAndRejections"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "9bad76adab9f0c3465522eba028161c1ba81d9243b40da598286007855c9894b",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "91cd33816cbff577ca14406d54a4d9837fd0f7b400073799e428d9ced3411f30",
       "mutatedSourceSha256": "3c5f3f3d037250e935b08e4f709afd933b6b3cdeff5de10a3656c8bd99d674d5",
       "killed": true
     },
@@ -186,11 +186,11 @@
       "name": "hidden class exposed in record",
       "owner": "Token Tell Challenge contract returns only the public no-edit score contract and independent records",
       "failureMessages": [
-        "AssertionError: expected { …(6) } to not have property \"bit\"\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:53:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { …(6) } to not have property \"bit\"\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:57:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "12d02ecb7775f52a25e542647d3df7a89b6a1dace632f2c22fdd83650845107b",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "4776bfd7b49a8ee1ef15bcfc2e9bad4b9713b1906b6a349d981fbb2eeecabdaf",
       "mutatedSourceSha256": "a6fec2cba45f2021603eea95cbb873c4777369cc1d91da1ffe9f8ee3ca9f9fee",
       "killed": true
     },
@@ -198,11 +198,11 @@
       "name": "corpus index exposed in record",
       "owner": "Token Tell Challenge contract returns only the public no-edit score contract and independent records",
       "failureMessages": [
-        "AssertionError: expected { …(6) } to not have property \"index\"\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:54:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { …(6) } to not have property \"index\"\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:58:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "e69917bb241e720298527f6d6aa0dff0e4606ac4489b365603c5bf22109ac287",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "d93588298681fe4029efdea16390117b28872e3dd9dcc936912596cb2b1a1c41",
       "mutatedSourceSha256": "794edc091c1eaa21414c5f3ae968a260dd2a694d9683fc431c80a8a52b670e9d",
       "killed": true
     },
@@ -210,11 +210,11 @@
       "name": "scored positions disclosed by sample",
       "owner": "Token Tell Challenge contract returns only the public no-edit score contract and independent records",
       "failureMessages": [
-        "AssertionError: expected [ 'edit_preset', 'score', …(3) ] to deeply equal [ 'edit_preset', 'score', …(2) ]\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:41:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+        "AssertionError: expected [ 'edit_preset', 'score', …(3) ] to deeply equal [ 'edit_preset', 'score', …(2) ]\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:42:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "7d3c3e58f0c036f99e7cefe9c8de6e7d1ead1a6fb3eb6838da759c4692ea6ab5",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "9f05c546bce302d1e3fe243b33b58e55326728a8c6e007d58a123372ed1ff7d3",
       "mutatedSourceSha256": "0fabe1c97c959196424ff8ca7c1af89e48318fcc9c856825db788b93d4976ee8",
       "killed": true
     },
@@ -222,11 +222,11 @@
       "name": "null argument refused",
       "owner": "Token Tell Challenge contract accepts exactly the no-argument forms the Python runner sends",
       "failureMessages": [
-        "Error: promise rejected \"TypeError: sample takes no argument.\" instead of resolving\n    at _Assertion.__VITEST_RESOLVES__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2152:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:94:45\n    at process.processTicksAndRejection"
+        "Error: promise rejected \"TypeError: sample takes no argument.\" instead of resolving\n    at _Assertion.__VITEST_RESOLVES__ (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2152:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:98:45\n    at process.processTicksAndRejection"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "e91cbafcd06a34a5c2341b22cdc0d958cc186a2643e973178c4bf8097a88eb60",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "ac05e8afcd7af551d6257bed3f56439c04aed82a51a0ed1fae04aea7c2d17bd3",
       "mutatedSourceSha256": "ad7cd9245c22ef980b0bdf8b597e3b1cf4e426d221698bd6ef59074ec5ad40d9",
       "killed": true
     },
@@ -234,11 +234,11 @@
       "name": "outcome hides the true class",
       "owner": "Token Tell Challenge contract explains each outcome with the answer and the true class",
       "failureMessages": [
-        "AssertionError: expected { won: true, …(5) } to match object { won: true, …(3) }\n(7 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1767:10)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-SqjGf8/src/token-challenge.test.ts:105:35\n    at process.processTicksAndReject"
+        "AssertionError: expected { won: true, …(5) } to match object { won: true, …(3) }\n(7 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1767:10)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-challenge-mutations-abUCgo/src/token-challenge.test.ts:109:35\n    at process.processTicksAndReject"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6",
-      "mutatedBundleSha256": "1738a7c4b21767ae73bfa9a080f35a69d78dfd7d8fba4955aa250770e538955a",
+      "baselineBundleSha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b",
+      "mutatedBundleSha256": "b8a985ed4a1835f3b845ab63dbbbce239d5e149a314e44203783b218da3ffb51",
       "mutatedSourceSha256": "dbeb4d892fc791ad2d0d5d870c8b78e6a11852f1d6655f21b26e8648f83ea185",
       "killed": true
     }
@@ -247,8 +247,8 @@
   "restored": true,
   "allKilled": true,
   "restoredBundle": {
-    "file": "dist/assets/index-BT9iyxpE.js",
-    "sha256": "1ce0621a9255c7df277491dd86c16a51411c3d2f48852106b095fe15fe58b3e6"
+    "file": "dist/assets/index-DTEm4-S4.js",
+    "sha256": "c38ec2ff23f9f101273c882e45d6462dc3e96452e0f9eb9d4043b2c7e9a28e3b"
   },
   "restoredBundleMatchesBaseline": true
 }

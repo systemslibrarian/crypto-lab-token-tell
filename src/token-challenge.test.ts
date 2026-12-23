@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -49,7 +50,10 @@ describe('Token Tell Challenge contract', () => {
     expect(result.record).toMatchObject({
       construction: 'deepmind-addb4a1', editPreset: 'none', tokenCount: 320, calls: 1,
     });
-    expect((result.record as Record<string, unknown>).scoredPositions).toBeGreaterThan(0);
+    // The record (shown only after the game) keeps the exact count, as pinned in the kit fixture.
+    const kit = JSON.parse(readFileSync('python/fixtures/vectors.json', 'utf8')) as { marked_scored_positions: number[] };
+    expect((result.record as Record<string, unknown>).scoredPositions).toBe(kit.marked_scored_positions[47]);
+    expect(kit.marked_scored_positions[47]).toBeGreaterThan(0);
     expect(result.record).not.toHaveProperty('bit');
     expect(result.record).not.toHaveProperty('index');
   });
