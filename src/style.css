@@ -63,6 +63,12 @@
   scroll-padding-top: var(--sticky-offset);
   color-scheme: dark;
 }
+/* A whole number of pixels. A jump lands a section on this line give or take the fraction of
+   a pixel the section itself sits at; with a fractional line on top of that, the landing could
+   end just over a pixel short, and the exhibit strip went on marking the section before it. */
+@supports (top: round(up, 1.5px, 1px)) {
+  :root { --sticky-offset: round(up, calc(var(--cl-topbar-h, 4rem) + 0.9rem), 1px); }
+}
 
 html {
   background-color: var(--bg);
