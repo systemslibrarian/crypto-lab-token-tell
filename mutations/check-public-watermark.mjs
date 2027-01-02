@@ -20,12 +20,14 @@ import { spawnSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const temporary = mkdtempSync(join(tmpdir(), 'token-tell-public-mutations-'));
-const tests = ['src/watermark/public/public-watermark.test.ts'];
+// The second file pins the guard's focus rule, which Act IX's render-time run exposed.
+const tests = ['src/watermark/public/public-watermark.test.ts', 'src/ui/busy.test.ts'];
 const SCHEME = 'src/watermark/public/scheme.ts';
 const ED25519 = 'src/watermark/public/ed25519.ts';
 const SPOOF = 'src/watermark/public/spoof.ts';
 const EDITS = 'src/watermark/edits.ts';
-const files = [SCHEME, ED25519, SPOOF, EDITS];
+const BUSY = 'src/ui/busy.ts';
+const files = [SCHEME, ED25519, SPOOF, EDITS, BUSY];
 const originals = Object.fromEntries(files.map((file) => [file, readFileSync(join(root, file), 'utf8')]));
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 
@@ -39,6 +41,8 @@ const KEYPAIR = 'generates a keypair whose private half cannot be exported';
 const SPOOF_MAX = 'picks, at every position, a word whose g-value sum is the largest available';
 const SEEDS = 'deletion and replacement use the seeds Act IV has always used';
 const IMBALANCE = 'measures the mass on each hash class instead of assuming it is one half';
+const NO_READER = 'a run no reader started never moves focus when it ends, whatever held focus as it began';
+const NO_SCROLL = 'a pressed control gets focus back without scrolling the page';
 
 /** [name, owner test, file, [[before, after], ...]] */
 const mutations = [
@@ -74,6 +78,11 @@ const mutations = [
     [['const random = makeRandom(1000 + Math.round(strength * 1000) * 17 + repeat);', 'const random = makeRandom(1001 + Math.round(strength * 1000) * 17 + repeat);']]],
   ['replacement never replaces', SEEDS, EDITS,
     [['    random() < strength\n', '    random() < strength * 0\n']]],
+  // The load-time focus jump: restore focus after every run, whoever started it.
+  ['render-time run restores focus unconditionally', NO_READER, BUSY,
+    [['options.startedBy === undefined ? document.activeElement : options.startedBy', 'document.activeElement']]],
+  ['restored focus scrolls the page', NO_SCROLL, BUSY,
+    [['target?.focus(target === recovery ? undefined : { preventScroll: true });', 'target?.focus();']]],
 ];
 
 const evidence = {
@@ -81,6 +90,7 @@ const evidence = {
   baselineBundle: null,
   sourceSha256: Object.fromEntries(files.map((file) => [file, digest(originals[file])])),
   testsSha256: digest(readFileSync(join(root, tests[0]), 'utf8')),
+  testFilesSha256: Object.fromEntries(tests.map((file) => [file, digest(readFileSync(join(root, file), 'utf8'))])),
   runnerSha256: digest(readFileSync(fileURLToPath(import.meta.url), 'utf8')),
   mutations: [], restoredPassed: 0, restored: false, allKilled: false,
 };

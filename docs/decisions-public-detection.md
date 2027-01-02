@@ -149,6 +149,34 @@ carry `data-enforced="true"`, the limitation text never folds, and
   `check-student-challenge.mjs`, whose evidence pins its own runner hash and which is
   scoped to one source file. Evidence: `docs/evidence/public-watermark-mutations.json`.
 
+## The load-time focus jump (fixed 2027-01-02)
+
+Act IX renders last, and its arrival run (key generation, planting, then the first
+detection, which is a second guarded run nested inside the first) finishes about a second
+after load. `restoreFocus` in `src/ui/busy.ts` took the element that held focus when each
+run began as the place to return to. A reader who pressed the Demo / Full lab switch in that
+second and then followed a link (which leaves focus on `<body>`) had focus handed back to the
+switch when the nested detection ended, without `preventScroll`: the page scrolled to the top
+and the exhibit strip rewrote the address to `#hero-experiment`. The catalog's live Challenge
+check saw it in 3 of 11 tries (CHALLENGE-ANCHOR).
+
+The fix: `runGuarded` takes `startedBy`. Left out, it is whatever held focus when the run began,
+as before; `null` says no reader action started the run, and the guard then never moves focus.
+Act IX's arrival run and the detection it starts pass `null`, and so do the other render-time
+runs (Act V's arrival signing and the tampered or stripped state a link asks for, Act VI's
+arrival signing, Act VII's arrival re-run). Presses keep their behaviour: the Detect button,
+the act resets and every other control still get focus back. A restored control is focused
+with `preventScroll: true`; only a failure notice's Try again button is still scrolled into view.
+
+Tests: `src/ui/busy.test.ts` (four cases, including the nested render-time run) and
+`e2e/claims.spec.ts` "Act IX's arrival run does not move focus, the page or the address when it
+ends", which parks Act IX's Ed25519 key generation and first verification with an init script so
+the race happens every time, presses Full lab, follows a link to the Challenge, releases the run
+and asserts focus, address and landing. It fails against the previous source (focus went back to
+the switch). Two mutations in `mutations/check-public-watermark.mjs` (which now also runs
+`src/ui/busy.test.ts`) reintroduce the unconditional restore and the scrolling focus; both are
+killed.
+
 ## Not done, on purpose or for lack of scope
 
 - The verification manifest (`verification/claims.mjs`, `manifest.yaml`) and the

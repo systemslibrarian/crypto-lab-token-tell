@@ -991,3 +991,89 @@ test('Act IV\'s edits break the public detector exactly where an independent mas
       expect(Number(publicText), `${attack} at ${strengthText}`).toBe(expectIntact);
     }
   });
+
+/**
+ * The load-time focus jump (hub LAST check CHALLENGE-ANCHOR, 2027-01-01). Act IX renders
+ * last and runs its key generation and first detection about a second after load. A
+ * reader who pressed the Full lab switch in that second and then followed a link to the
+ * Challenge was sent back to the top when the run ended: the guard gave focus back to the
+ * switch, without preventScroll, and the exhibit strip rewrote the address.
+ *
+ * Timing-lucky in the wild, so held open here: an init script parks Act IX's Ed25519 key
+ * generation until the switch has been pressed, and its first verification (the nested
+ * detection, which is the run that had captured the switch) until the link has been
+ * followed. Only Act IX uses Ed25519; Acts V and VI sign with ECDSA P-256 and run freely.
+ */
+test('Act IX’s arrival run does not move focus, the page or the address when it ends',
+  async ({ page }) => {
+    await page.addInitScript(() => {
+      const subtle = crypto.subtle;
+      const hold = () => {
+        let open = (): void => {};
+        const opened = new Promise<void>((resolve) => { open = resolve; });
+        return { opened, open: () => open(), held: false };
+      };
+      const gates = { key: hold(), verify: hold() };
+      (window as unknown as { __act9Gates: typeof gates }).__act9Gates = gates;
+      const ed25519 = (algorithm: unknown): boolean =>
+        (typeof algorithm === 'string' ? algorithm : (algorithm as { name?: string })?.name) === 'Ed25519';
+      const generateKey = subtle.generateKey.bind(subtle) as (...args: unknown[]) => Promise<unknown>;
+      const verify = subtle.verify.bind(subtle) as (...args: unknown[]) => Promise<boolean>;
+      Object.defineProperty(subtle, 'generateKey', {
+        configurable: true,
+        value: async (...args: unknown[]) => {
+          if (ed25519(args[0])) { gates.key.held = true; await gates.key.opened; }
+          return generateKey(...args);
+        },
+      });
+      Object.defineProperty(subtle, 'verify', {
+        configurable: true,
+        value: async (...args: unknown[]) => {
+          if (ed25519(args[0])) { gates.verify.held = true; await gates.verify.opened; }
+          return verify(...args);
+        },
+      });
+    });
+    const held = (gate: 'key' | 'verify') => page.evaluate((name) =>
+      (window as unknown as { __act9Gates: Record<string, { held: boolean }> }).__act9Gates[name].held, gate);
+    const open = (gate: 'key' | 'verify') => page.evaluate((name) =>
+      (window as unknown as { __act9Gates: Record<string, { open: () => void }> }).__act9Gates[name].open(), gate);
+
+    await page.goto(DEMO);
+    // Act IX's arrival run has begun and is parked on its key generation.
+    await expect.poll(() => held('key'), { timeout: 30_000 }).toBe(true);
+    const full = page.getByRole('button', { name: 'Full lab', exact: true });
+    await full.click();
+    await expect(full).toHaveAttribute('aria-pressed', 'true');
+    await expect(full).toBeFocused();
+
+    // The nested detection begins with focus on the switch, and parks on its first check.
+    await open('key');
+    await expect.poll(() => held('verify'), { timeout: 30_000 }).toBe(true);
+    await expect(page.locator('#act-9 .progress').first()).toHaveText('Checking every window with the public key…');
+
+    // The reader follows a link to the Challenge, which leaves focus on <body>.
+    await page.evaluate(() => { window.location.hash = 'challenge'; });
+    await expect(page).toHaveURL(/#challenge$/);
+    await expectLandsClearOfTheStickyBars(page, 'challenge');
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    const landed = await page.evaluate(() => window.scrollY);
+    expect(landed).toBeGreaterThan(0);
+
+    // The run ends.
+    await open('verify');
+    await expect(page.locator('#act-9 .act9-checks')).toHaveCount(1, { timeout: 30_000 });
+    await expect(page.locator('#act-9 .progress').first()).toHaveText('');
+    // restoreFocus waits one turn of the event loop; give it several frames.
+    await page.evaluate(() => new Promise((done) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 250)));
+    }));
+
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+    // The finished panel grows, and the page re-takes the Challenge landing once it has
+    // (honourLanding in main.ts), so the offset may move; what may not happen is the jump
+    // back to the top, the hero address, or the Challenge leaving the top of the view.
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(landed / 2);
+    await expect(page).toHaveURL(/#challenge$/);
+    await expectLandsClearOfTheStickyBars(page, 'challenge');
+  });

@@ -499,7 +499,10 @@ export function renderAct5(root: HTMLElement): void {
   };
   assetInput.addEventListener('input', retire);
 
-  const perform = async (action: () => Promise<void>, busyText: string): Promise<void> => {
+  // `startedBy: null` marks the act's own arrival run below; a press leaves it out.
+  const perform = async (
+    action: () => Promise<void>, busyText: string, startedBy?: null,
+  ): Promise<void> => {
     // The guard restores whatever each control was before the run, which is the right
     // default and the wrong answer here: the run is exactly what decides which of them
     // should now be available. Settled through the guard rather than after this await,
@@ -507,6 +510,7 @@ export function renderAct5(root: HTMLElement): void {
     // recovered run used to leave every control it had just made available switched off.
     await runGuarded(action, {
       controls, region: status, progress, busyText, onSettled: settleControls,
+      ...(startedBy === null ? { startedBy } : {}),
     });
   };
 
@@ -559,9 +563,10 @@ export function renderAct5(root: HTMLElement): void {
   const cold = coldMountAct5;
   coldMountAct5 = false;
   void (async () => {
-    await perform(sign, SIGNING);
-    if (requested === 'tampered') await perform(tamperAsset, RECHECKING);
-    else if (requested === 'stripped') await perform(stripManifest, RECHECKING);
+    // Started by the page, not the reader, so none of these runs may move focus when it ends.
+    await perform(sign, SIGNING, null);
+    if (requested === 'tampered') await perform(tamperAsset, RECHECKING, null);
+    else if (requested === 'stripped') await perform(stripManifest, RECHECKING, null);
     if (cold) honourAnchor(ACT_5);
   })();
 }
@@ -722,12 +727,13 @@ export function renderAct6(root: HTMLElement): void {
 
   const controls = [signIt, reset, claimInput];
 
-  const perform = (action: () => Promise<void>): Promise<void> =>
+  const perform = (action: () => Promise<void>, startedBy?: null): Promise<void> =>
     runGuarded(action, {
       controls,
       region: status,
       progress,
       busyText: 'Signing the statement and verifying it…',
+      ...(startedBy === null ? { startedBy } : {}),
     });
 
   root.append(panel('Sign something false', [
@@ -752,7 +758,8 @@ export function renderAct6(root: HTMLElement): void {
   const cold = coldMountAct6;
   coldMountAct6 = false;
   void (async () => {
-    await perform(signAndVerify);
+    // The act's own arrival run: no reader action started it.
+    await perform(signAndVerify, null);
     if (cold) honourAnchor(ACT_6);
   })();
 }

@@ -700,9 +700,12 @@ function renderStripVsRegenerate(): HTMLElement {
   // not, and a signing failure must not blank a regeneration result that is still true.
   const rerun = resetButton('Reset and re-run both', () => { void runBoth(); });
 
-  async function runBoth(): Promise<void> {
+  // `null` when the act runs itself on arrival (below); left out for the reset button.
+  async function runBoth(startedBy?: null): Promise<void> {
+    const origin = startedBy === null ? { startedBy } : {};
     await Promise.all([
       runGuarded(runStrip, {
+        ...origin,
         // One control, one owner. The guard snapshots each control's state on entry and
         // restores it on exit, so two concurrent runs over the same button record two
         // snapshots — `[false]` for whichever entered first, `[true]` for the other — and
@@ -716,6 +719,7 @@ function renderStripVsRegenerate(): HTMLElement {
         busyText: 'Signing, then removing the manifest…',
       }),
       runGuarded(runRegen, {
+        ...origin,
         controls: [],
         region: regen,
         progress: regenProgress,
@@ -724,7 +728,7 @@ function renderStripVsRegenerate(): HTMLElement {
     ]);
   }
 
-  void runBoth();
+  void runBoth(null);
 
   return panel('Two different failures', [
     el('p', { class: 'note' }, [

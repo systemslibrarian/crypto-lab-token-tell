@@ -186,7 +186,9 @@ function renderDetectPanel(onSession: (s: Session) => void): { node: HTMLElement
   };
   textarea.addEventListener('input', retire);
 
-  const runDetect = (): Promise<void> => runGuarded(async () => {
+  // `startedBy` is left out for a press of Detect or the act's reset, and is `null` when the
+  // render-time generation below runs it: no reader action started that one.
+  const runDetect = (startedBy?: null): Promise<void> => runGuarded(async () => {
     if (!current) return;
     const tokens = tokenizer().encode(textarea.value);
     const detection = await detect(current.keys.verifier, current.r, tokens);
@@ -195,7 +197,10 @@ function renderDetectPanel(onSession: (s: Session) => void): { node: HTMLElement
     results.append(...renderDetection(current, tokens, detection));
     clear(rawHost);
     rawHost.append(renderRaw(current, tokens, detection));
-  }, { controls, region: results, progress, busyText: 'Checking every window with the public key…' });
+  }, {
+    controls, region: results, progress, busyText: 'Checking every window with the public key…',
+    ...(startedBy === null ? { startedBy } : {}),
+  });
 
   const reset = (): void => {
     if (!current) return;
@@ -215,8 +220,13 @@ function renderDetectPanel(onSession: (s: Session) => void): { node: HTMLElement
     generationOut.append(renderGeneration(current));
     for (const c of controls) c.disabled = false;
     onSession(current);
-    await runDetect();
-  }, { region: generationOut, progress, busyText: 'Generating a key, signing, and planting 512 bits…' });
+    await runDetect(null);
+  }, {
+    region: generationOut, progress, busyText: 'Generating a key, signing, and planting 512 bits…',
+    // Only ever run when the act is built (on load, and again after a global reset), so no
+    // reader action started it, whatever holds focus by the time it begins.
+    startedBy: null,
+  });
 
   const ready = nextFrame().then(generate);
 

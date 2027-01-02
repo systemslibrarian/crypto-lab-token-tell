@@ -442,15 +442,15 @@ DOI.
 
 ```
 npm test              # unit, Python-kit, Challenge and Act IX mutation gates
-npm run test:unit     # 265 unit tests, including differential vectors from both references
+npm run test:unit     # 269 unit tests, including differential vectors from both references
 npm run test:python   # 19 native Python kit tests
 npm run test:student-mutations # 19 Challenge source conditions, each built and killed
-npm run test:public-mutations  # 16 Act IX mechanism conditions, each built and killed
+npm run test:public-mutations  # 18 Act IX conditions (16 mechanism, 2 focus), each built and killed
 npm run vectors:public         # Act IX's independent Python vectors are current
 npm run verify        # the independent verifier: 112 checks, sharing no module with the lab
 npm run verify:manifest
 npm run verify:computations   # every computable claim evaluated in its own declared language
-npm run test:a11y     # all browser suites, 82 tests, against the production build
+npm run test:a11y     # all browser suites, 83 tests, against the production build
 ```
 
 `npm run test:a11y` builds the site and serves the build with `vite preview` before it
@@ -459,7 +459,7 @@ Challenge, Further reading, and accuracy-regression specs:
 
 ```
 npx playwright test e2e/a11y.spec.ts     # axe WCAG 2.1 A/AA plus further oracles; slow
-npx playwright test e2e/claims.spec.ts   # 29 tests that re-derive what the page says
+npx playwright test e2e/claims.spec.ts   # 30 tests that re-derive what the page says
 npx playwright test e2e/offline.spec.ts  # the precache under host rules, not preview's
 npx playwright test e2e/smoke.spec.ts    # every act mounts and computes at either depth
 npx playwright test e2e/visual.spec.ts   # 34 geometry tests at four viewports; ~80 s

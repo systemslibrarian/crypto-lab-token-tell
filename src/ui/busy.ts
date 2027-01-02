@@ -37,6 +37,19 @@ export interface GuardOptions {
    * line the retry never reaches.
    */
   readonly onSettled?: () => void;
+  /**
+   * Who started the run. Left out, it is whatever held focus when the run began: a control
+   * the reader pressed. `null` says no reader action started it — the render-time pass an
+   * act makes when the page builds it, and any run such a pass starts — so the guard never
+   * moves focus when it ends.
+   *
+   * Reading the focus is not enough for those runs. Act IX renders last and its key
+   * generation and first detection finish about a second after load, by which time the
+   * reader may have pressed the Demo / Full lab switch and followed a link: focus was on the
+   * switch when the nested detection began, the link left it on <body>, and restoring it
+   * scrolled the page back to the top and let the exhibit strip rewrite the address.
+   */
+  readonly startedBy?: Element | null;
 }
 
 type Disableable = HTMLElement & { disabled: boolean };
@@ -89,9 +102,12 @@ function isDisabled(node: HTMLElement): boolean {
  * Put the keyboard back where it was, or somewhere it can carry on from.
  *
  * A run that nobody started from the keyboard — the render-time pass every act makes on
- * load — has no focus to restore, and taking one would scroll the page to a panel the
- * reader has not asked for, so those runs are left alone. Everything else is a control the
- * reader pressed, and the guard switched it off underneath them.
+ * load, passed here as `null` — has no focus to restore, and taking one would scroll the
+ * page to a panel the reader has not asked for, so those runs are left alone. Everything
+ * else is a control the reader pressed, and the guard switched it off underneath them.
+ * Giving it back does not scroll: the reader was looking at that control when they pressed
+ * it, and may have scrolled on since. Only a failure notice is brought into view, because
+ * the retry it offers is the next thing to read.
  *
  * Deferred by a turn of the event loop so it lands after `onSettled` has decided which
  * controls are available: the button that was pressed may be the one the run just made
@@ -113,7 +129,7 @@ function restoreFocus(
     const target = recovery?.isConnected === true ? recovery
       : usable(returnTo) ? returnTo
       : (options.controls ?? []).find(usable) ?? options.region;
-    target?.focus();
+    target?.focus(target === recovery ? undefined : { preventScroll: true });
   }, 0);
 }
 
@@ -123,7 +139,7 @@ export async function runGuarded(
 ): Promise<void> {
   // Read before anything is switched off: disabling a focused control is what sends the
   // reader to <body>, so by the time the run ends the answer has already been destroyed.
-  return guarded(action, options, document.activeElement);
+  return guarded(action, options, options.startedBy === undefined ? document.activeElement : options.startedBy);
 }
 
 async function guarded(

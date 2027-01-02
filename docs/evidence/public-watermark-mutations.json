@@ -1,30 +1,35 @@
 {
-  "recordedAt": "2027-01-02T01:49:32.043Z",
-  "baselinePassed": 23,
+  "recordedAt": "2027-01-02T08:54:31.087Z",
+  "baselinePassed": 27,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "dist/assets/index-BR4gVc-u.js",
-    "sha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4"
+    "file": "dist/assets/index-BXDq2vZa.js",
+    "sha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c"
   },
   "sourceSha256": {
     "src/watermark/public/scheme.ts": "cb769690c47a272963b18e97aa7c70ca6ff4b96520dec8221f4d35656b48639e",
     "src/watermark/public/ed25519.ts": "c570c4a19b4de99e530523ce8ee482aa01e55c0b4ec24526c10085ad44a6a082",
     "src/watermark/public/spoof.ts": "e8a03436570c2fcd3feff5117931841ed45ba502cac7b0dcb5416605937f116b",
-    "src/watermark/edits.ts": "31bcf66890238261580facce42551680c7e4da494dfb6dad213ba50e8c3217f3"
+    "src/watermark/edits.ts": "31bcf66890238261580facce42551680c7e4da494dfb6dad213ba50e8c3217f3",
+    "src/ui/busy.ts": "9d32fa174c06cbda1581841e9ecc8cda11fb387d2e3d703da3482b88642a240e"
   },
   "testsSha256": "0d7bb41ea0b5d5b81ef94be1b430d344f977569d2be1779b6e0fba0d278266ac",
-  "runnerSha256": "9f037094cca059fc136990f55826e7d448eca8e3fc2134559b322bb0d3501030",
+  "testFilesSha256": {
+    "src/watermark/public/public-watermark.test.ts": "0d7bb41ea0b5d5b81ef94be1b430d344f977569d2be1779b6e0fba0d278266ac",
+    "src/ui/busy.test.ts": "c1d042ead1f41ed8392cf30f62339d5ba17919a284df678fee4800609977e262"
+  },
+  "runnerSha256": "dbef57facaed8ffb34446abfc38f8b0714e5b45c447203cddb1b3e62e1a58daa",
   "mutations": [
     {
       "name": "H3 bit read from the wrong end of the digest",
       "file": "src/watermark/public/scheme.ts",
       "owner": "the scheme against the independent Python vectors plants every bit with the same tokens, the same attempts and the same draws",
       "failureMessages": [
-        "AssertionError: expected [ 3155, 1402, 33451, 1402, …(508) ] to deeply equal [ Array(512) ]\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:121:31\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ 3155, 1402, 33451, 1402, …(508) ] to deeply equal [ Array(512) ]\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:121:31\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "b567bcb96e4721ab50a87f5652f9dfe64bf6adfd39c03be13e1bba10f9f4d09e",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "414b0ec91a47a64343699130b32215978a602a54f0ae8514b40487538ac6da12",
       "mutatedSourceSha256": "58b24bda17fa7259651c584f7395b1bc21dd7e4996d06bf486940b2e43e8ea64",
       "killed": true
     },
@@ -33,11 +38,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "the scheme against the independent Python vectors plants every bit with the same tokens, the same attempts and the same draws",
       "failureMessages": [
-        "AssertionError: expected [ 3236, 33451, 3155, 7684, …(508) ] to deeply equal [ Array(512) ]\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:121:31\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ 3236, 33451, 3155, 7684, …(508) ] to deeply equal [ Array(512) ]\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:121:31\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "cd6422e240a7e873f90949e1f8e25fb62030aac082d3993a8d6d3cb2d92e788f",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "40a5079da197d209fb8e038d18fd16174a8462d8265dba6e6c2a191bef87014f",
       "mutatedSourceSha256": "bab61e56be525cab06908080cdd6675946720d501ac3129665f99ae30aaeb7e3",
       "killed": true
     },
@@ -46,11 +51,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "the scheme against the independent Python vectors plants every bit with the same tokens, the same attempts and the same draws",
       "failureMessages": [
-        "AssertionError: expected [ Array(512) ] to deeply equal [ Array(512) ]\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:121:31\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ Array(512) ] to deeply equal [ Array(512) ]\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:121:31\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "65d2f538d50e1430417aa5c158991b3ecdfcd53035c125291b7489c51de15ce9",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "6e8eaf08808a2e3ecc98b0a0bc70c0f328df28eeb51b07161b0a219d192d7065",
       "mutatedSourceSha256": "0106767b51ad16bbd4994c08f4713d335dccf9519f471f52df67e9525618ef53",
       "killed": true
     },
@@ -59,11 +64,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "the toy model and the bits measures the mass on each hash class instead of assuming it is one half",
       "failureMessages": [
-        "AssertionError: expected [ 0.6046923543258544, …(511) ] to deeply equal [ 0.6046923543258544, …(511) ]\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:325:34\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ 0.6046923543258544, …(511) ] to deeply equal [ 0.6046923543258544, …(511) ]\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:325:34\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "623e4a9cb6ef49708883d48930d4f30020abb443d5d016c1a153013992382aa3",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "efee8748b9a10e42728a717c1bc33a5c5deac2cbbf7f02a8703cf3a9b9a301f4",
       "mutatedSourceSha256": "ec007faa4e0f227439d72d3d469bda4ed949e2fd6e60338fe4ef1d54e3d99ea3",
       "killed": true
     },
@@ -72,11 +77,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "the scheme against the independent Python vectors reproduces the message, H1, H2, the signature and the codeword",
       "failureMessages": [
-        "AssertionError: expected 'bef7325918d6c8c35aece462428dadd45c646…' to be '02367d3cf2e2965ebb2335e372c9feac1947e…' // Object.is equality\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:116:54\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 'bef7325918d6c8c35aece462428dadd45c646…' to be '02367d3cf2e2965ebb2335e372c9feac1947e…' // Object.is equality\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:116:54\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "d4c7604041adae75ee16c83d02203d22ad78c51266c0bf4a396dbd9043247369",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "8a5e54def4b3ddda880248d072040628d318e5b3b2177676de1d80bc82e50fb3",
       "mutatedSourceSha256": "68815c913d18106445c9b5dae7e68fd2940eaceea513d353ee93cf809ac5b87f",
       "killed": true
     },
@@ -85,11 +90,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "the scheme against the independent Python vectors reproduces the message, H1, H2, the signature and the codeword",
       "failureMessages": [
-        "AssertionError: expected '250787edb1b30cc9f1b0807e250ffec528c6c…' to be 'fe9fd75fe90d9b2fe83cf7858ae01b3e9291b…' // Object.is equality\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:113:58\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected '250787edb1b30cc9f1b0807e250ffec528c6c…' to be 'fe9fd75fe90d9b2fe83cf7858ae01b3e9291b…' // Object.is equality\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:113:58\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "32c68c43b034b1e0e1b48764c2d8966463cf337b97889e718539928043ee46a8",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "3177195335a833c77770a3e92951e877f813cd1dbc5fe99e85021fb55d1e3e72",
       "mutatedSourceSha256": "c9947485bf303e07c883e7cc4d2961acb0c5e53655c46a603b8b99e078ae159d",
       "killed": true
     },
@@ -98,11 +103,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "the scheme against the independent Python vectors reproduces the message, H1, H2, the signature and the codeword",
       "failureMessages": [
-        "AssertionError: expected [ 6508, 649, 8931, 2060, 1402, …(11) ] to deeply equal [ 5166, 7009, 3091, 3155, 1402, …(11) ]\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:112:32\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ 6508, 649, 8931, 2060, 1402, …(11) ] to deeply equal [ 5166, 7009, 3091, 3155, 1402, …(11) ]\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:112:32\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "5a50bbd2c1d496887092770e237460ffdaf5174d59d7d7b9d5312ec1c8827355",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "11a4b25e16a94d8f1ce779ac93a4e8c4623631261b394d87739143d59d39b6e3",
       "mutatedSourceSha256": "9064354d1ce5e6f99e2c8fa55d66c7e849d41b79fbcc928f665d8eb2fffcb3c1",
       "killed": true
     },
@@ -111,11 +116,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "the scheme against the independent Python vectors agrees with Python on every detection case, window start included",
       "failureMessages": [
-        "AssertionError: prompt_then_gadget: expected { verified: false, start: null } to deeply equal { verified: true, start: 7 }\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:158:10\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: prompt_then_gadget: expected { verified: false, start: null } to deeply equal { verified: true, start: 7 }\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:158:10\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "0209e0816f0246186a9eb298459ca890e89f5c6d014b3a4b70610c26364e4533",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "d3b3f8b3f3307a67b77c74aaa73d8867b9b8e24d1b0e00dd3967e5941e163ac4",
       "mutatedSourceSha256": "a6725d3a28e08f220930000905422f534429e8215f3f934a9201da1c929ce5e9",
       "killed": true
     },
@@ -124,11 +129,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "the scheme against the independent Python vectors agrees with Python on every detection case, window start included",
       "failureMessages": [
-        "AssertionError: prompt_then_gadget: expected { verified: false, start: null } to deeply equal { verified: true, start: 7 }\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:158:10\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: prompt_then_gadget: expected { verified: false, start: null } to deeply equal { verified: true, start: 7 }\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:158:10\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "fc223948f3bd635304ce4343b43d7a1f29436b1411ff2a64ffa6681ebc0a3f20",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "55d7e053ee9da41bc18771436a1e561ef4cc3c880a70f51fba9ce0cafbad0b8a",
       "mutatedSourceSha256": "648f3fb8c33cc3d086d707d134c67da91d8827fd75a889c7d0726a4e77aadea5",
       "killed": true
     },
@@ -137,11 +142,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "soundness: what holding only (pk, r) cannot do a random 512-bit payload planted with the public embedding never verifies",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:168:67\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:168:67\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "4ea3da0e05097d25d74f0d495e8190076ce811ff65e3afef169ff5d09c2b497a",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "00e62965111d6b52c12e3151c0c560259b34e83cef8a2e893c77dea672bfe6e1",
       "mutatedSourceSha256": "28aee5a95ad2f028c4088c3a20aec071381148e3ac0ab3669ee92731d2868ee0",
       "killed": true
     },
@@ -150,11 +155,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "fail-closed paths a generation whose bit cannot be reached stops instead of planting a wrong bit",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/ext/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:214:8\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/d"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/ext/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:214:8\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/d"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "1fe91e21ae3c7cc5fcb53f8bb24cbee2153b4702974b37e2a1d709cdf0e2ff23",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "a08c9a857fa5b235cbddf593bd215f6a1676ccb2c0abd1319e18f02ce051b29e",
       "mutatedSourceSha256": "9e7d46da787add1ed9e49808051e0a4aea3f1c2b067843498d4d4e4dc23cdf05",
       "killed": true
     },
@@ -163,11 +168,11 @@
       "file": "src/watermark/public/scheme.ts",
       "owner": "fail-closed paths refuses a signature that is not 512 bits, an r or a seed that is not 32 bytes",
       "failureMessages": [
-        "Error: expected [Function] to throw error matching /256 bits/ but got 'xor needs two strings of one length.'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/ext/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/ext/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-waterm"
+        "Error: expected [Function] to throw error matching /256 bits/ but got 'xor needs two strings of one length.'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/ext/crypto-lab-token-tell/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/ext/crypto-lab-token-tell/node_modules/chai/index.js:1696:22)\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-waterm"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "a59ec989cb042e0e77a9b93ce62b7e5e11247b5d0416a406f20f074b2bd1e190",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "1cc1a434898be5dfbd8d50818aaa939a582665e5940d9c5466e81a1a688b0778",
       "mutatedSourceSha256": "9a5b8af131220c0ed66b347bb8da46dc0ee1ab8c8e02e25aa2e072fcec006803",
       "killed": true
     },
@@ -176,11 +181,11 @@
       "file": "src/watermark/public/ed25519.ts",
       "owner": "Ed25519 through WebCrypto against RFC 8032 section 7.1 generates a keypair whose private half cannot be exported",
       "failureMessages": [
-        "Error: The private key came back extractable.\n    at freshKeys (/tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/ed25519.ts:78:42)\n    at async /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:100:18\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "Error: The private key came back extractable.\n    at freshKeys (/tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/ed25519.ts:78:42)\n    at async /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:100:18\n    at async file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "d60929f9afddcee0b957ba4db40e2c1ba9d8fdbcbc5ff9f098ffae5e89b23c71",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "fd10a7074fc483ef9f583236110b12ef58986337aa3fad6e409f863a2844e83c",
       "mutatedSourceSha256": "691687083f96b9a79a17a49b999c0077cf25930d5433af0e74994e70ac7c7f4d",
       "killed": true
     },
@@ -189,11 +194,11 @@
       "file": "src/watermark/public/spoof.ts",
       "owner": "the symmetric forgery: a SynthID key holder manufactures evidence picks, at every position, a word whose g-value sum is the largest available",
       "failureMessages": [
-        "AssertionError: expected 9 to be 22 // Object.is equality\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:287:22\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/ext/crypto-lab-token-tell/node_modules/v"
+        "AssertionError: expected 9 to be 22 // Object.is equality\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:287:22\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/ext/crypto-lab-token-tell/node_modules/v"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "1636cb96a5cbf55745d6aead196d626cad4483b291d05392f62be5e57fd23eb4",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "4bff7585349eeeff1212bfcaf3ff53c9977e6a7595837527cec8f75a9cdd0033",
       "mutatedSourceSha256": "dd1ae5c1556b8d4eb0218973be79f7b1319976c413673f04756ce4c1954f5bef",
       "killed": true
     },
@@ -202,11 +207,11 @@
       "file": "src/watermark/edits.ts",
       "owner": "robustness: the edits Act IV sweeps, against the public detector deletion and replacement use the seeds Act IV has always used",
       "failureMessages": [
-        "AssertionError: expected [ Array(298) ] to deeply equal [ Array(298) ]\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:250:56\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/ext/crypto-lab-token-tell/n"
+        "AssertionError: expected [ Array(298) ] to deeply equal [ Array(298) ]\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:250:56\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/ext/crypto-lab-token-tell/n"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "da45ad8a502380fb305f3a2f558edefc96d7e11b95a4b04e665e5b79497859f9",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "eaa57582d38e925c7712e5d517c13d833ba1cf5aa13f6f2b5b859cba734b5aa3",
       "mutatedSourceSha256": "953ca7e4a24984dbd893eb968d6f199fd238cdfd6522604ee573283cf7d80f3c",
       "killed": true
     },
@@ -215,21 +220,47 @@
       "file": "src/watermark/edits.ts",
       "owner": "robustness: the edits Act IV sweeps, against the public detector deletion and replacement use the seeds Act IV has always used",
       "failureMessages": [
-        "AssertionError: expected [ Array(300) ] to deeply equal [ Array(300) ]\n    at /tmp/token-tell-public-mutations-uPSeDK/src/watermark/public/public-watermark.test.ts:253:57\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/ext/crypto-lab-token-tell/n"
+        "AssertionError: expected [ Array(300) ] to deeply equal [ Array(300) ]\n    at /tmp/token-tell-public-mutations-MlbcBx/src/watermark/public/public-watermark.test.ts:253:57\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/ext/crypto-lab-token-tell/n"
       ],
       "buildPassed": true,
-      "baselineBundleSha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4",
-      "mutatedBundleSha256": "62fda17567f8a0eb10cce30cd21326fcae8cd352f1516b88a7e8ef4916579f47",
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "4474a63e19d7865611af216260a985f476c03151f1d3178dcfdcc2eb32cf3f21",
       "mutatedSourceSha256": "61d311affcde8ad23010f13418ebd8c40711b495ca89efa284b7a1d9b9a426df",
+      "killed": true
+    },
+    {
+      "name": "render-time run restores focus unconditionally",
+      "file": "src/ui/busy.ts",
+      "owner": "runGuarded focus a run no reader started never moves focus when it ends, whatever held focus as it began",
+      "failureMessages": [
+        "AssertionError: expected \"focus\" to not be called at all, but actually been called 1 times\n\nReceived:\n\n  1st focus call:\n\n    Array [\n      Object {\n        \"preventScroll\": true,\n      },\n    ]\n\n\nNumber of calls: 1\n\n    at Proxy.<anonymous> (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1931:51)\n    at Proxy.<anonymous> (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/ext/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp"
+      ],
+      "buildPassed": true,
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "69fd89afa615aa6e2b050ee1f0c11c4493cfff6131a5c891294f8c5e130ad8ac",
+      "mutatedSourceSha256": "0ebd92f3a6fa502e76aa0dd0ff60107f1d1334e4f9367c28b496d6a0555b8823",
+      "killed": true
+    },
+    {
+      "name": "restored focus scrolls the page",
+      "file": "src/ui/busy.ts",
+      "owner": "runGuarded focus a pressed control gets focus back without scrolling the page",
+      "failureMessages": [
+        "AssertionError: expected \"focus\" to be called with arguments: [ { preventScroll: true } ]\n\nReceived:\n\n  1st focus call:\n\n- [\n-   {\n-     \"preventScroll\": true,\n-   },\n- ]\n+ []\n\n\nNumber of calls: 1\n\n    at Proxy.<anonymous> (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1950:10)\n    at Proxy.<anonymous> (file:///home/claude/ext/crypto-lab-token-tell/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/ext/crypto-lab-token-tell/node_modules/chai/index.js:1737:25)\n    at /tmp/token-tell-public-"
+      ],
+      "buildPassed": true,
+      "baselineBundleSha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c",
+      "mutatedBundleSha256": "b606d9a4e0177e203f7fe25bab3a7c9862890b69a38c27fbb4d9b1390c523a5b",
+      "mutatedSourceSha256": "16b8f3667745554a7451d02f4bbee3fce79aae8e71837b6208485e7115012648",
       "killed": true
     }
   ],
-  "restoredPassed": 23,
+  "restoredPassed": 27,
   "restored": true,
   "allKilled": true,
   "restoredBundle": {
-    "file": "dist/assets/index-BR4gVc-u.js",
-    "sha256": "331506cd297429a25d424d232d20a684713848763deab7c5a267bc43641af9b4"
+    "file": "dist/assets/index-BXDq2vZa.js",
+    "sha256": "a6291aaa8e9ec49e424b5c197846420e8b28681087da8cb0e24fa4cff43a045c"
   },
   "restoredBundleMatchesBaseline": true
 }
