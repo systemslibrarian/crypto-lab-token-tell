@@ -61,6 +61,9 @@ jobs:
       - name: Unit tests, differential vectors and coverage gate
         run: npm run test:coverage
 
+      - name: Act IX's independent Python vectors are current
+        run: python3 tools/public_watermark_vectors.py --check
+
       - name: Manifest is in sync with the claims it is generated from
         run: node verification/tools/build-manifest.mjs --check
 

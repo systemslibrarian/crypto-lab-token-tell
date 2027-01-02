@@ -9,6 +9,8 @@ const expected = [
   ['doi:10.48550/arXiv.2402.19361', 'https://doi.org/10.48550/arXiv.2402.19361'],
   ['Official source (no DOI)', 'https://eprint.iacr.org/2026/804'],
   ['doi:10.6028/NIST.FIPS.186-5', 'https://doi.org/10.6028/NIST.FIPS.186-5'],
+  ['doi:10.62056/ahmpdkp10', 'https://doi.org/10.62056/ahmpdkp10'],
+  ['doi:10.17487/RFC8032', 'https://doi.org/10.17487/RFC8032'],
 ] as const;
 
 for (const mode of ['demo', 'lab'] as const) {

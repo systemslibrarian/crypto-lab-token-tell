@@ -21,6 +21,7 @@
 import attacks from '../data/pinned/attacks.json';
 import texts from '../data/pinned/texts.json';
 import { defaultConstruction, tokenizer, watermarkParams } from '../lab-config.ts';
+import { REPEATS, STRENGTHS, deleteTokens, replaceTokens, truncate } from '../watermark/edits.ts';
 import { scoreTokens } from '../watermark/score.ts';
 import type { ScoreResult } from '../watermark/score.ts';
 import { armableReset, runGuarded } from './busy.ts';
@@ -33,18 +34,6 @@ import { thresholdForLength } from './score-card.ts';
 import type { ThresholdInfo } from './score-card.ts';
 
 const GPT2_EOS = 50256;
-const STRENGTHS = [0.01, 0.05, 0.1, 0.25, 0.5];
-const REPEATS = 5;
-
-function makeRandom(seed: number): () => number {
-  let state = seed >>> 0 || 1;
-  return () => {
-    state ^= state << 13; state >>>= 0;
-    state ^= state >>> 17;
-    state ^= state << 5; state >>>= 0;
-    return state / 4294967296;
-  };
-}
 
 export function renderAct4(root: HTMLElement): void {
   clear(root);
@@ -135,8 +124,7 @@ function renderLiveAttacks(resetPinned: () => void): HTMLElement {
 
     for (const strength of STRENGTHS) {
       // Truncation is deterministic, so one run per strength is the whole story.
-      const kept = Math.max(0, Math.round(original.length * (1 - strength)));
-      const truncated = original.slice(0, kept);
+      const truncated = truncate(original, strength);
       const truncatedScore = scoreTokens(truncated, watermarkParams, defaultConstruction, GPT2_EOS);
       if (truncatedScore.score !== null) {
         results.truncation.push({
@@ -146,8 +134,7 @@ function renderLiveAttacks(resetPinned: () => void): HTMLElement {
       }
 
       for (let repeat = 0; repeat < REPEATS; repeat++) {
-        const random = makeRandom(1000 + Math.round(strength * 1000) * 17 + repeat);
-        const deleted = original.filter(() => random() >= strength);
+        const deleted = deleteTokens(original, strength, repeat);
         const deletedScore = scoreTokens(deleted, watermarkParams, defaultConstruction, GPT2_EOS);
         if (deletedScore.score !== null) {
           results.deletion.push({
@@ -158,12 +145,7 @@ function renderLiveAttacks(resetPinned: () => void): HTMLElement {
 
         // Replacement draws its substitutes from the text's own vocabulary, so the
         // register and token distribution stay put and only the sequence changes.
-        const vocabulary = Array.from(new Set(original));
-        const random2 = makeRandom(5000 + Math.round(strength * 1000) * 31 + repeat);
-        const replaced = original.map((tokenId) =>
-          random2() < strength
-            ? vocabulary[Math.floor(random2() * vocabulary.length)]
-            : tokenId);
+        const replaced = replaceTokens(original, strength, repeat);
         const replacedScore = scoreTokens(replaced, watermarkParams, defaultConstruction, GPT2_EOS);
         if (replacedScore.score !== null) {
           results.replacement.push({

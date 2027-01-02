@@ -739,11 +739,10 @@ main > :last-child { margin-bottom: 0; }
 #app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
 #app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 #app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
-/* Eleven cells in one row need the full column. Below it they take two rows of six, and on
-   a phone four rows of three; either way the last cell fills the end of its row. */
+/* Twelve cells in one row need the full column. Below it they take two rows of six, and on
+   a phone four rows of three; twelve fills both grids exactly, so no cell is stretched. */
 @media (max-width: 1180px) {
   .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .exhibit-strip > ol > li:last-child { grid-column: span 2; }
 }
 @media (max-width: 760px) {
   .exhibit-strip > ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1178,3 +1177,32 @@ figcaption { margin-top: 0.4rem; max-width: 78ch; }
      cross-axis size has to be released as well as the width. */
   .controls > .reset-control, .controls > .identity-copy { align-self: flex-start; }
 }
+
+/* Act IX: public detection ------------------------------------------------- */
+
+/* The checks behind a public verdict, one per row. Each is a verdict block so a failing
+   check reads in the same shape and colours as every other failure on the page. */
+.act9-checks { list-style: none; margin: 0.6rem 0; padding: 0; display: grid; gap: 0.4rem; }
+
+/* The scoped negative claim. Never folded, and framed like a headline rather than a
+   note, because it is the sentence a verified result is most easily misread without. */
+.act9-limitation {
+  border: 1px solid var(--warn);
+  border-radius: 12px;
+  background: var(--raised);
+  padding: clamp(0.75rem, 2vw, 1rem) clamp(0.85rem, 2.2vw, 1.2rem);
+  margin: 1rem 0 0;
+}
+.act9-limitation > p:last-child { margin-bottom: 0; max-width: 78ch; }
+
+.act9-forgers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+.act9-forger { min-width: 0; }
+.act9-forger h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.act9-forger .readout { margin-top: 0.6rem; }
+
+#act9-text { min-height: 9rem; }

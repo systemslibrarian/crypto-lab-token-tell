@@ -24,6 +24,14 @@ that they do not is one of the things this lab is for.
 The signature half is real ECDSA P-256 through WebCrypto over a manifest carrying
 assertions, a claim binding them by hash, and a hard binding over the asset bytes.
 
+A ninth act turns the comparison around. **Public detection** builds, at toy scale, the
+publicly-detectable watermark of Fairoze, Garg, Jha, Mahloujifar, Mahmoody and Wang
+(IACR Communications in Cryptology, 2025): an Ed25519 signature over a sampled message,
+masked and planted one bit per token by rejection sampling, and checked by a detector that
+is handed the public key and nothing else. It then measures what that buys and what it
+costs, with the same instruments as the rest of the page: two forgers, a false-positive
+trial and Act IV's own edits.
+
 The final **Challenge** is student-written Python. It samples one of the lab's pinned
 320-token detector scores from a fair unmarked/watermarked class, runs the program in an
 isolated worker, and reports success, signed distinguishing advantage, and Wilson
@@ -46,11 +54,11 @@ for the whole page.
 - **Demo** — the 90-second route, and what a first-time visitor is given: the hero
   experiment, the two signing acts, a four-question comparison, and a panel that branches
   into the rest, followed by the Python Challenge.
-- **Full lab** — Acts I to VIII in order plus the reference section: tournament sampling,
+- **Full lab** — Acts I to IX in order plus the reference section: tournament sampling,
   the detector opened up, entropy, the attack sweeps, the wrong-key sweep, the one-bit key
   mutation, the cross-implementation comparison, the eleven-row comparison table, the
-  population estimate over a mixed corpus, and the limitations, maths, vectors and
-  sources, and the Python Challenge.
+  population estimate over a mixed corpus, public detection with a signature hidden in the
+  word choices, and the limitations, maths, vectors and sources, and the Python Challenge.
 
 The depth is a display decision over one page, not a second copy of it. Elements only an
 auditor needs carry `data-depth="lab"`, the few compact restatements written for the short
@@ -61,7 +69,7 @@ shorter render path — the one change that would make the page dishonest, becau
 of the two copies would be the code under test — would fail it.
 
 Stated plainly, because it is what the short route costs: **Demo hides most of the page.**
-Six of the eleven sections are hidden, along with three panels inside the hero — the
+Seven of the twelve sections are hidden, along with three panels inside the hero — the
 wrong-key sweep, the one-bit key mutation and the cross-implementation comparison — and
 Act VII's stripping-versus-regeneration experiment. The production browser suite measures
 both routes at desktop and phone widths after the Challenge has rendered, rather than
@@ -102,14 +110,14 @@ about what the paragraph did — so they stay in the open, where a correction on
 panel a visitor meets belongs. The folding is worth 559 px of the full lab at a laptop
 width and 1,216 px on a phone.
 
-The exhibit strip under the Challenge link lists all eleven sections at both depths and
+The exhibit strip under the Challenge link lists all twelve sections at both depths and
 marks the one on screen: a single row of cells on a desktop and a grid of three columns on
 a phone. A cell whose act the short route hides opens the full lab at that act.
 
 ## Exhibits
 
-The short route shows exhibits 1, 6, 7, 8 and 10 — the first without its sweeps, the eighth
-compressed to four of its eleven questions. Full lab shows all ten whole and in order,
+The short route shows exhibits 1, 6, 7, 8 and 11 — the first without its sweeps, the eighth
+compressed to four of its eleven questions. Full lab shows all eleven whole and in order,
 plus the reference section: the limitations, the maths, the test vectors and the sources.
 
 1. **Same text, different key.** Opening with where a mark can go — a wire figure in a
@@ -151,7 +159,23 @@ plus the reference section: the limitations, the maths, the test vectors and the
    marked fraction with a 95% interval that closes as the corpus grows — while the
    individual verdicts underneath it, counted on the same documents at the same moment,
    stay exactly as weak as Act II said they were.
-10. **Challenge.** Write `def adversary(oracle) -> int:` in Python and classify one public
+10. **Public detection.** SynthID's detector needs the key that made the mark, so whoever
+    can detect can forge. Here a fresh Ed25519 keypair is generated with a private half the
+    page cannot export, a 16-token message is sampled and signed, and the signature,
+    masked by a hash, is planted into the next 512 tokens one bit at a time by rejection
+    sampling. The detector gets the public key and the public seed and nothing else; the
+    text is editable. Then: a SynthID key holder manufactures text no model produced that
+    the keyed detector accepts, while eight random payloads and the genuine signature moved
+    behind a different message all fail under the public key; 64 unmarked texts yield no
+    false positive without any threshold; and Act IV's edits, with Act IV's seeds, break the
+    public detector at every strength while the keyed one survives to 25%. The scoped
+    negative claim is on the face of the panel: the signature covers one 528-token window
+    and nothing else, so a human sentence appended verifies with every check green and one
+    word changed inside the window does not. The model is a stationary toy — one pinned
+    GPT-2 distribution drawn independently — so the text is word salad, and the page says
+    so. Specification, departures from the paper and measurements:
+    [`docs/decisions-public-detection.md`](docs/decisions-public-detection.md).
+11. **Challenge.** Write `def adversary(oracle) -> int:` in Python and classify one public
     no-edit mean g-score. `oracle.sample()` (once per game) returns the score, the threshold,
     the token count and the edit preset; return 0 for unmarked or 1 for watermarked. The
     threshold solution is exactly right on 88 of the 96 pinned samples (11/12 success and 5/6
@@ -228,10 +252,10 @@ the link is rendered as selected text to copy by hand rather than failing silent
 | `scenario` | `high_entropy`, `low_entropy`, `mid_entropy` | Opens Act I's tournament on that pinned distribution. |
 | `sign` | `tampered`, `stripped` | Opens Act V with the hard binding broken, or with the manifest removed, instead of signed and intact. |
 
-The anchors are `#hero-experiment`, `#act-1` through `#act-8`, `#reference`, `#challenge`,
+The anchors are `#hero-experiment`, `#act-1` through `#act-9`, `#reference`, `#challenge`,
 and `#branch-depth` for the panel that closes the short route. The legacy
 `#student-adversary` and `#attack-challenge` anchors redirect to `#challenge`. A link to a
-section the short route hides (Acts I to IV, Act VIII or the reference section) opens the
+section the short route hides (Acts I to IV, Acts VIII and IX or the reference section) opens the
 full lab at that section, with or without `mode=lab` beside it, and so do the exhibit strip
 and the branch links inside the page. Every anchor lands its heading clear of the sticky
 top bar, which the visual suite checks at four widths rather than trusting a scroll margin.
@@ -262,7 +286,8 @@ tested, not an intention:
 - **Reset without reloading.** Every mutable experiment carries its own reset — *Reset the
   sweep*, *Reset the tournament*, *Reset the detector*, *Reset the recomputation*, *Reset
   the corpus scoring*, *Reset the attacks*, *Reset act* in Acts V and VI, *Reset and
-  re-run both* in Act VII, *Reset the estimate* in Act VIII — and the icon in the header rebuilds all of them at once and
+  re-run both* in Act VII, *Reset the estimate* in Act VIII, *Reset act*, *Reset the
+  forgers*, *Reset the trial* and *Reset the edits* in Act IX — and the icon in the header rebuilds all of them at once and
   says so through a live region. A reload would also discard the depth, the anchor and the
   scroll position the audience is looking at, which is why nothing on the page needs one.
 - **Mutation controls stay off until there is something to mutate.** Act V's flip, strip
@@ -394,6 +419,8 @@ The research papers and specifications behind this lab: where each construction 
 - **Act VII — What each proves.** Nikola M. Jovanović, Robin Staab, Martin T. Vechev, “Watermark Stealing in Large Language Models,” International Conference on Machine Learning (ICML), 2024, pp. 22570–22593. [doi:10.48550/arXiv.2402.19361](https://doi.org/10.48550/arXiv.2402.19361). Act VII — What each proves: Shows that querying a watermarked model’s API to approximately reverse-engineer its watermark makes spoofing practical and greatly boosts scrubbing, for under 50 US dollars against schemes previously considered safe, so the secret this act says only the issuer holds can be approximated by anyone who can query the model.
 - **Act V — Sign it, Act VI — Sign a lie, Act VII — What each proves.** Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar, Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman, Bharg Barot, Kaur Kullman, “Verifying Provenance of Digital Media: Security Analysis of C2PA and its Implementation,” Cryptology ePrint Archive, Report 2026/804, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/804). Act V — Sign it: The system analysis separates a valid signed claim from the trust and binding questions a verifier still has to answer. Act VI — Sign a lie: The attack analysis shows why signature validity alone does not establish that every signed assertion is true. Act VII — What each proves: The provenance analysis supplies the contrasting signed-claim model and its implementation limits.
 - **Act V — Sign it, Reference.** National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Act V — Sign it: Sections 6 and 6.4 specify ECDSA signature generation and verification. Reference: The governing standard is the source for the P-256 ECDSA comparison.
+- **Act IX — Public detection.** Jaiden Fairoze, Sanjam Garg, Somesh Jha, Saeed Mahloujifar, Mohammad Mahmoody, Mingyuan Wang, “Publicly-Detectable Watermarking for Language Models,” IACR Communications in Cryptology, 1(4), 2025. [doi:10.62056/ahmpdkp10](https://doi.org/10.62056/ahmpdkp10). Act IX — Public detection: Algorithms 2 to 6 define the construction this act runs at toy scale, a signature over a sampled message that is masked and planted one bit per token by rejection sampling, and its soundness and robustness lemmas are the guarantees the act states and then measures.
+- **Act IX — Public detection.** Simon Josefsson, Ilari Liusvaara, “Edwards-Curve Digital Signature Algorithm (EdDSA),” RFC 8032, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). Act IX — Public detection: Section 5.1 specifies the Ed25519 signature the act hides in the text, section 7.1 supplies the test vectors the unit suite holds WebCrypto to, and the section 6 Python illustration is the independent implementation behind the act’s expected values.
 
 <!-- END GENERATED FURTHER READING -->
 
@@ -414,14 +441,16 @@ DOI.
 ## Build & Verify
 
 ```
-npm test              # unit, Python-kit, and Tier A Challenge mutation gates
-npm run test:unit     # 242 unit tests, including differential vectors from both references
+npm test              # unit, Python-kit, Challenge and Act IX mutation gates
+npm run test:unit     # 265 unit tests, including differential vectors from both references
 npm run test:python   # 19 native Python kit tests
 npm run test:student-mutations # 19 Challenge source conditions, each built and killed
+npm run test:public-mutations  # 16 Act IX mechanism conditions, each built and killed
+npm run vectors:public         # Act IX's independent Python vectors are current
 npm run verify        # the independent verifier: 112 checks, sharing no module with the lab
 npm run verify:manifest
 npm run verify:computations   # every computable claim evaluated in its own declared language
-npm run test:a11y     # all browser suites, 77 tests, against the production build
+npm run test:a11y     # all browser suites, 82 tests, against the production build
 ```
 
 `npm run test:a11y` builds the site and serves the build with `vite preview` before it
@@ -430,7 +459,7 @@ Challenge, Further reading, and accuracy-regression specs:
 
 ```
 npx playwright test e2e/a11y.spec.ts     # axe WCAG 2.1 A/AA plus further oracles; slow
-npx playwright test e2e/claims.spec.ts   # 24 tests that re-derive what the page says
+npx playwright test e2e/claims.spec.ts   # 29 tests that re-derive what the page says
 npx playwright test e2e/offline.spec.ts  # the precache under host rules, not preview's
 npx playwright test e2e/smoke.spec.ts    # every act mounts and computes at either depth
 npx playwright test e2e/visual.spec.ts   # 34 geometry tests at four viewports; ~80 s
@@ -506,7 +535,7 @@ So this suite asserts geometry and driven state, numerically, at 390 × 844, 768
   floats over the button;
 - the first screen holds no blank band wider than 96 px, and no more than 40 px of nothing
   where the hero's two halves meet once the layout is a column;
-- the exhibit strip shows all eleven cells at both depths, clips none of them, and takes no
+- the exhibit strip shows all twelve cells at both depths, clips none of them, and takes no
   more than half a screen;
 - no value in a result card, promoted or inside its opened calculation trail, is narrower
   than eight characters of its own font, runs to more than two lines, or wraps at fewer
@@ -551,6 +580,11 @@ bundle is data rather than code: the GPT-2 merge list and the two committed corp
 let the page recompute its own thresholds in the browser instead of asking you to trust
 them. These figures come from production builds on 2026-12-12; content hashes change when
 the inputs do.
+
+Act IX (2027-01-01) adds about 28 kB raw and 10 kB gzipped to the main bundle, by Vite's
+own report for the same build configuration: 945.01 → 972.79 kB, and 370.04 → 380.42 kB
+gzipped. It reuses the pinned GPT-2 distribution and the SHA-256 library already shipped,
+and signs through WebCrypto, so it brings no new dependency.
 
 Python stays out of first paint and out of the service worker's initial precache. The
 first Run may fetch 13,437,713 raw bytes of runtime files (6,325,900 bytes when each is

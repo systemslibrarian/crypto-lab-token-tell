@@ -35,6 +35,7 @@ import { renderAct4 } from './ui/act4-attacks.ts';
 import { renderAct5, renderAct6 } from './ui/act5-sign.ts';
 import { renderAct7 } from './ui/act7-compare.ts';
 import { renderAct8 } from './ui/act8-aggregate.ts';
+import { renderAct9 } from './ui/act9-public.ts';
 import { renderReference } from './ui/reference.ts';
 import { trackExhibitStrip } from './ui/strip.ts';
 import { applyMode, currentMode, renderModeControl, setMode, setParam } from './ui/mode.ts';
@@ -47,7 +48,7 @@ import { mountTokenChallenge } from './student-challenge.ts';
  * the ninety-second path is complete and pressable while the acts only an auditor opens
  * are still being built. Every panel is still built, at both depths.
  */
-const PANELS: [string, (root: HTMLElement) => void][] = [
+const PANELS: [string, (root: HTMLElement) => void | Promise<void>][] = [
   ['hero-experiment', renderHeroExperiment],
   ['act-5', renderAct5],
   ['act-6', renderAct6],
@@ -59,6 +60,10 @@ const PANELS: [string, (root: HTMLElement) => void][] = [
   ['act-8', renderAct8],
   ['reference', renderReference],
   ['challenge-panel', mountTokenChallenge],
+  // Last: Act IX generates a key, signs and plants 512 bits before its panel is complete,
+  // and that work belongs behind everything the short route shows. It returns a promise
+  // for the finished panel; see `pendingPanels`.
+  ['act-9', renderAct9],
 ];
 
 /**
@@ -108,11 +113,23 @@ function honourLanding(): void {
   target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
 }
 
+/**
+ * Panels whose renderer returned a promise: built, but still growing when the render pass
+ * ends. Not awaited inside the pass — the landing jump is taken as soon as every panel is
+ * mounted, as it always was — and the jump is repeated once they settle, unless the reader
+ * has scrolled in the meantime.
+ */
+let pendingPanels: Promise<void>[] = [];
+
 async function renderAll(): Promise<void> {
   applyMode();
+  pendingPanels = [];
   for (const [id, render] of PANELS) {
     const root = document.getElementById(id);
-    if (root instanceof HTMLElement) render(root);
+    if (root instanceof HTMLElement) {
+      const pending = render(root);
+      if (pending instanceof Promise) pendingPanels.push(pending);
+    }
     // Settle the depth of what was just built before yielding, so a line that only the full
     // lab shows is never painted on the short route while the later panels are being built.
     applyMode();
@@ -155,7 +172,12 @@ if (resetAll instanceof HTMLButtonElement) {
   resetAll.addEventListener('click', () => void resetEverything());
 }
 
-void renderAll().then(honourLanding);
+void renderAll().then(async () => {
+  honourLanding();
+  const settledAt = window.scrollY;
+  await Promise.all(pendingPanels);
+  if (window.scrollY === settledAt) honourLanding();
+});
 
 const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
 let challengeNavigationRequested = false;

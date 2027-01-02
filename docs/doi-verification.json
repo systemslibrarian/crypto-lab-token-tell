@@ -121,6 +121,38 @@
       "citation": "National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023.",
       "metadataSource": "Crossref, with DataCite fallback where applicable, as recorded in this repository on 12 December 2026",
       "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.62056/ahmpdkp10",
+      "title": "Publicly-Detectable Watermarking for Language Models",
+      "authors": [
+        "Jaiden Fairoze",
+        "Sanjam Garg",
+        "Somesh Jha",
+        "Saeed Mahloujifar",
+        "Mohammad Mahmoody",
+        "Mingyuan Wang"
+      ],
+      "year": 2025,
+      "venue": "IACR Communications in Cryptology, 1(4)",
+      "catalogId": "CL8616",
+      "citation": "Jaiden Fairoze, Sanjam Garg, Somesh Jha, Saeed Mahloujifar, Mohammad Mahmoody, Mingyuan Wang, “Publicly-Detectable Watermarking for Language Models,” IACR Communications in Cryptology, 1(4), 2025.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.62056/ahmpdkp10 and https://api.crossref.org/works/10.62056/ahmpdkp10 (published 2025-01-13; also arXiv:2310.18491)",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.17487/RFC8032",
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "authors": [
+        "Simon Josefsson",
+        "Ilari Liusvaara"
+      ],
+      "year": 2017,
+      "venue": "RFC 8032 (RFC Editor)",
+      "catalogId": null,
+      "citation": "Simon Josefsson, Ilari Liusvaara, “Edwards-Curve Digital Signature Algorithm (EdDSA),” RFC 8032, 2017.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC8032; test vectors copied from https://www.rfc-editor.org/rfc/rfc8032.txt section 7.1. A Drive copy exists in the owner's library without a Master Catalog id.",
+      "checkedUtc": "2027-01-01"
     }
   ]
 }

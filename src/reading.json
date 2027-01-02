@@ -68,5 +68,21 @@
     "catalogId": "CL11487",
     "checkedUtc": "2026-12-12",
     "note": "Act V — Sign it: Sections 6 and 6.4 specify ECDSA signature generation and verification. Reference: The governing standard is the source for the P-256 ECDSA comparison."
+  },
+  {
+    "label": "Act IX — Public detection",
+    "citation": "Jaiden Fairoze, Sanjam Garg, Somesh Jha, Saeed Mahloujifar, Mohammad Mahmoody, Mingyuan Wang, “Publicly-Detectable Watermarking for Language Models,” IACR Communications in Cryptology, 1(4), 2025.",
+    "doi": "10.62056/ahmpdkp10",
+    "catalogId": "CL8616",
+    "checkedUtc": "2027-01-01",
+    "note": "Act IX — Public detection: Algorithms 2 to 6 define the construction this act runs at toy scale, a signature over a sampled message that is masked and planted one bit per token by rejection sampling, and its soundness and robustness lemmas are the guarantees the act states and then measures."
+  },
+  {
+    "label": "Act IX — Public detection",
+    "citation": "Simon Josefsson, Ilari Liusvaara, “Edwards-Curve Digital Signature Algorithm (EdDSA),” RFC 8032, 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Act IX — Public detection: Section 5.1 specifies the Ed25519 signature the act hides in the text, section 7.1 supplies the test vectors the unit suite holds WebCrypto to, and the section 6 Python illustration is the independent implementation behind the act’s expected values."
   }
 ]

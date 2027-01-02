@@ -264,7 +264,7 @@ const SOURCES: Source[] = [
   },
   {
     title: 'Fairoze, J., Garg, S., Jha, S., Mahloujifar, S., Mahmoody, M., Wang, M. "Publicly-Detectable Watermarking for Language Models"',
-    detail: 'IACR Communications in Cryptology, vol. 1, no. 4 (13 January 2025), doi:10.62056/ahmpdkp10. The direct research response to the row this lab calls load-bearing: schemes where verification is public.',
+    detail: 'IACR Communications in Cryptology, vol. 1, no. 4 (13 January 2025), doi:10.62056/ahmpdkp10. The direct research response to the row this lab calls load-bearing: schemes where verification is public. Act IX runs its construction at toy scale, with Ed25519 in place of the paper’s BLS signatures.',
     url: 'https://cic.iacr.org/p/1/4/31',
     accessed: '2026-08-19',
   },

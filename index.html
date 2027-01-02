@@ -271,8 +271,9 @@
           <li><a class="exhibit-strip-item" href="#act-6"><span class="exhibit-strip-num" aria-hidden="true">07</span> VI · Sign a lie</a></li>
           <li><a class="exhibit-strip-item" href="#act-7"><span class="exhibit-strip-num" aria-hidden="true">08</span> VII · What each proves</a></li>
           <li><a class="exhibit-strip-item" href="#act-8"><span class="exhibit-strip-num" aria-hidden="true">09</span> VIII · Measure a population</a></li>
-          <li><a class="exhibit-strip-item" href="#reference"><span class="exhibit-strip-num" aria-hidden="true">10</span> Reference</a></li>
-          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">11</span> Challenge</a></li>
+          <li><a class="exhibit-strip-item" href="#act-9"><span class="exhibit-strip-num" aria-hidden="true">10</span> IX · Public detection</a></li>
+          <li><a class="exhibit-strip-item" href="#reference"><span class="exhibit-strip-num" aria-hidden="true">11</span> Reference</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">12</span> Challenge</a></li>
         </ol>
       </nav>
 
@@ -286,6 +287,7 @@
       <section id="act-6" class="act" aria-labelledby="act-6-heading"></section>
       <section id="act-7" class="act" aria-labelledby="act-7-heading"></section>
       <section id="act-8" class="act" data-depth="lab" aria-labelledby="act-8-heading"></section>
+      <section id="act-9" class="act" data-depth="lab" aria-labelledby="act-9-heading"></section>
       <section id="reference" class="act" data-depth="lab" aria-labelledby="reference-heading"></section>
       <div id="challenge-panel" class="act"></div>
       </main>
@@ -304,6 +306,8 @@
       <li><strong>Act VII — What each proves.</strong> Nikola M. Jovanović, Robin Staab, Martin T. Vechev, “Watermark Stealing in Large Language Models,” International Conference on Machine Learning (ICML), 2024, pp. 22570–22593. <a href="https://doi.org/10.48550/arXiv.2402.19361" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2402.19361</a>. Act VII — What each proves: Shows that querying a watermarked model’s API to approximately reverse-engineer its watermark makes spoofing practical and greatly boosts scrubbing, for under 50 US dollars against schemes previously considered safe, so the secret this act says only the issuer holds can be approximated by anyone who can query the model.</li>
       <li><strong>Act V — Sign it, Act VI — Sign a lie, Act VII — What each proves.</strong> Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar, Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman, Bharg Barot, Kaur Kullman, “Verifying Provenance of Digital Media: Security Analysis of C2PA and its Implementation,” Cryptology ePrint Archive, Report 2026/804, 2026. <a href="https://eprint.iacr.org/2026/804" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Act V — Sign it: The system analysis separates a valid signed claim from the trust and binding questions a verifier still has to answer. Act VI — Sign a lie: The attack analysis shows why signature validity alone does not establish that every signed assertion is true. Act VII — What each proves: The provenance analysis supplies the contrasting signed-claim model and its implementation limits.</li>
       <li><strong>Act V — Sign it, Reference.</strong> National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. Act V — Sign it: Sections 6 and 6.4 specify ECDSA signature generation and verification. Reference: The governing standard is the source for the P-256 ECDSA comparison.</li>
+      <li><strong>Act IX — Public detection.</strong> Jaiden Fairoze, Sanjam Garg, Somesh Jha, Saeed Mahloujifar, Mohammad Mahmoody, Mingyuan Wang, “Publicly-Detectable Watermarking for Language Models,” IACR Communications in Cryptology, 1(4), 2025. <a href="https://doi.org/10.62056/ahmpdkp10" target="_blank" rel="noopener noreferrer">doi:10.62056/ahmpdkp10</a>. Act IX — Public detection: Algorithms 2 to 6 define the construction this act runs at toy scale, a signature over a sampled message that is masked and planted one bit per token by rejection sampling, and its soundness and robustness lemmas are the guarantees the act states and then measures.</li>
+      <li><strong>Act IX — Public detection.</strong> Simon Josefsson, Ilari Liusvaara, “Edwards-Curve Digital Signature Algorithm (EdDSA),” RFC 8032, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. Act IX — Public detection: Section 5.1 specifies the Ed25519 signature the act hides in the text, section 7.1 supplies the test vectors the unit suite holds WebCrypto to, and the section 6 Python illustration is the independent implementation behind the act’s expected values.</li>
     </ul>
   </section>
 

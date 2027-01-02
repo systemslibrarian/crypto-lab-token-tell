@@ -1,3 +1,5 @@
+import { createHash, createPublicKey, verify as verifySignature } from 'node:crypto';
+
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /**
@@ -766,4 +768,226 @@ test('no element is hidden by the cascade while the code believes it is hidden',
     await page.goto(LAB);
     await expect(page.locator('[hidden]')).not.toHaveCount(0);
     expect(await painted()).toEqual([]);
+  });
+
+// ── Act IX: public detection ─────────────────────────────────────────────────
+//
+// Re-derived in this process with node:crypto — SHA-256, SHA-512 and Ed25519 from
+// OpenSSL, where the page uses @noble/hashes and the browser's WebCrypto — from nothing
+// but the public key, r and the token ids the page printed. H3 is hashed from scratch
+// for every block, not streamed the way the page does it.
+
+const PDW = { message: 16, bits: 512 } as const;
+const PDW_WINDOW = PDW.message + PDW.bits;
+const HUMAN_IDS = [770, 6827, 373, 3194, 416, 257, 1048, 13];
+
+interface Act9Raw {
+  publicKeyHex: string;
+  rHex: string;
+  windowTokens: number;
+  tokens: number[];
+  detection: { verified: boolean; start: number | null; windowsTried: number; recoveredSignatureHex: string | null };
+}
+
+/** readout(), with the term escaped: several Act IX terms carry parentheses. */
+async function readoutTerm(scope: Locator, term: string): Promise<string> {
+  return readout(scope, term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+}
+
+async function act9Raw(page: Page): Promise<Act9Raw> {
+  return JSON.parse((await page.locator('#act9-raw').textContent()) ?? '{}') as Act9Raw;
+}
+
+function tokenBytes(tokens: readonly number[]): Buffer {
+  const out = Buffer.alloc(tokens.length * 4);
+  tokens.forEach((t, i) => out.writeUInt32BE(t, i * 4));
+  return out;
+}
+
+/** Algorithm 6 at one start, independently: message, bits, unmask, Ed25519 verify. */
+function nodeVerifiesAt(raw: Act9Raw, tokens: readonly number[], start: number): { ok: boolean; sigma: string } {
+  const r = Buffer.from(raw.rHex, 'hex');
+  const message = tokens.slice(start, start + PDW.message);
+  const tag = (name: string) => Buffer.from(`token-tell/pdw/${name}`);
+  const h1 = createHash('sha256').update(Buffer.concat([tag('H1'), r, tokenBytes(message)])).digest();
+  const h2 = createHash('sha512').update(Buffer.concat([tag('H2'), r, tokenBytes(message)])).digest();
+  const bits: number[] = [];
+  for (let j = 0; j < PDW.bits; j++) {
+    const blocks = tokens.slice(start + PDW.message, start + PDW.message + j + 1);
+    const digest = createHash('sha256')
+      .update(Buffer.concat([tag('H3'), r, tokenBytes(blocks), Buffer.from(bits)])).digest();
+    bits.push(digest[0] >> 7);
+  }
+  const sigma = Buffer.alloc(64);
+  for (let i = 0; i < 512; i++) if (bits[i]) sigma[i >> 3] |= 0x80 >> (i & 7);
+  for (let i = 0; i < 64; i++) sigma[i] ^= h2[i];
+  const spki = Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), Buffer.from(raw.publicKeyHex, 'hex')]);
+  const key = createPublicKey({ key: spki, format: 'der', type: 'spki' });
+  return { ok: verifySignature(null, h1, key, sigma), sigma: sigma.toString('hex') };
+}
+
+/** The first start node:crypto accepts, scanning every start as Algorithm 6 does. */
+function nodeDetect(raw: Act9Raw, tokens: readonly number[]): number | null {
+  for (let start = 0; start + PDW_WINDOW <= tokens.length; start++) {
+    if (nodeVerifiesAt(raw, tokens, start).ok) return start;
+  }
+  return null;
+}
+
+async function act9Ready(page: Page): Promise<Locator> {
+  await page.goto(LAB);
+  const act9 = page.locator('#act-9');
+  await expect(act9.locator('.act9-checks')).toHaveCount(1, { timeout: 30_000 });
+  return act9;
+}
+
+async function detectAgain(act9: Locator): Promise<void> {
+  await act9.getByRole('button', { name: 'Detect with the public key' }).click();
+  await expect(act9.locator('.act9-checks')).toHaveCount(1);
+  await expect(act9.locator('[data-retired="true"]')).toHaveCount(0);
+}
+
+test('the public verdict re-derives in node:crypto from the public key, r and the tokens alone',
+  async ({ page }) => {
+    const act9 = await act9Ready(page);
+    const raw = await act9Raw(page);
+    expect(raw.windowTokens).toBe(PDW_WINDOW);
+    expect(raw.publicKeyHex).toMatch(/^[0-9a-f]{64}$/);
+    expect(raw.rHex).toMatch(/^[0-9a-f]{64}$/);
+    expect(raw.detection.verified).toBe(true);
+    // The page's window start, and the first start an independent scan accepts, agree.
+    const start = nodeDetect(raw, raw.tokens);
+    expect(start).toBe(raw.detection.start);
+    expect(raw.detection.windowsTried).toBe(start! + 1);
+    expect(nodeVerifiesAt(raw, raw.tokens, start!).sigma).toBe(raw.detection.recoveredSignatureHex);
+    // The printed public key is the one in the readout, and the readout's counts add up.
+    expect(await readoutTerm(act9, 'Public key (Ed25519, 32 bytes)')).toBe(raw.publicKeyHex);
+    expect(await readoutTerm(act9, 'Tokens in the text')).toBe(String(raw.tokens.length));
+    expect(await readoutTerm(act9, 'Tokens the signature says nothing about'))
+      .toBe(String(raw.tokens.length - PDW_WINDOW));
+    expect(await readoutTerm(act9, 'Private key exportable')).toBe('no');
+  });
+
+test('negative claim: a human sentence outside the window still verifies with every check green, one word inside does not',
+  async ({ page }) => {
+    const act9 = await act9Ready(page);
+    const before = await act9Raw(page);
+
+    // The fixture, reached from the page itself.
+    await act9.getByRole('button', { name: 'Append a human sentence' }).click();
+    await expect(page.locator('#act9-text')).toHaveValue(/This sentence was written by a person\.$/);
+    await detectAgain(act9);
+    const appended = await act9Raw(page);
+    expect(appended.tokens.slice(-HUMAN_IDS.length)).toEqual(HUMAN_IDS);
+    expect(appended.tokens.length).toBe(before.tokens.length + HUMAN_IDS.length);
+    // Every enforced check is green, and there are enforced checks to be green.
+    await expect(act9.locator('[data-enforced="true"]')).toHaveCount(3);
+    await expect(act9.locator('[data-enforced="true"][data-pass="false"]')).toHaveCount(0);
+    await expect(act9.locator('.verdict').first()).toContainText('Verified with the public key');
+    // ...and node:crypto agrees the window verifies with the sentence beside it.
+    expect(nodeDetect(appended, appended.tokens)).toBe(before.detection.start);
+    // The limitation is on screen, not folded away.
+    const limitation = act9.locator('.act9-limitation');
+    await expect(limitation).toBeVisible();
+    await expect(limitation).toContainText(`exactly ${PDW_WINDOW} tokens`);
+    await expect(limitation).toContainText('not who wrote the text around them');
+
+    // One word inside the window: refused by the page and by node:crypto.
+    await act9.getByRole('button', { name: 'Change one word inside the window' }).click();
+    await detectAgain(act9);
+    const edited = await act9Raw(page);
+    const changed = edited.tokens.filter((t, i) => t !== appended.tokens[i]).length;
+    expect(changed).toBe(1);
+    expect(edited.detection.verified).toBe(false);
+    await expect(act9.locator('[data-enforced="true"][data-pass="false"]')).toHaveCount(1);
+    expect(nodeDetect(edited, edited.tokens)).toBeNull();
+
+    // Reset returns the generated text, verified again.
+    await act9.getByRole('button', { name: 'Reset act' }).click();
+    await expect(act9.locator('[data-enforced="true"][data-pass="false"]')).toHaveCount(0);
+    expect((await act9Raw(page)).tokens).toEqual(before.tokens);
+  });
+
+test('the two forgers: the key holder is accepted, the public-key holder is not', async ({ page }) => {
+  const act9 = await act9Ready(page);
+  await act9.getByRole('button', { name: 'Run both forgers' }).click();
+  await expect(act9.locator('.act9-forger')).toHaveCount(2, { timeout: 60_000 });
+  const symmetric = act9.locator('[data-forger="symmetric"]');
+  const mean = Number(await readoutTerm(symmetric, 'Mean g-score of the spoof'));
+  const cutoff = Number(await readoutTerm(symmetric, 'Threshold at target FPR 1%'));
+  // The verdict is the comparison of the two printed numbers, not a label.
+  expect(mean).toBeGreaterThan(cutoff);
+  await expect(symmetric.locator('.verdict')).toContainText('Accepted as watermarked');
+  expect(await readoutTerm(symmetric, 'Language-model draws')).toBe('0');
+  const publicForger = act9.locator('[data-forger="public"]');
+  const rows = publicForger.locator('tbody tr');
+  await expect(rows).toHaveCount(9);
+  const verified = await rows.locator('td:last-child').allTextContents();
+  expect(verified.filter((v) => v === 'yes')).toHaveLength(0);
+  await expect(publicForger.locator('.verdict')).toContainText(`0 of ${verified.length} forgeries verified`);
+  await expect(publicForger.locator('[data-copy-verified]')).toHaveAttribute('data-copy-verified', 'true');
+  await act9.getByRole('button', { name: 'Reset the forgers' }).click();
+  await expect(act9.locator('.act9-forger')).toHaveCount(0);
+  await expect(act9.getByRole('button', { name: 'Reset the forgers' })).toBeDisabled();
+});
+
+test('the public false-positive trial counts every window it examined', async ({ page }) => {
+  const act9 = await act9Ready(page);
+  const reset = act9.getByRole('button', { name: 'Reset the trial' });
+  await expect(reset).toBeDisabled();
+  await act9.getByRole('button', { name: /^Check \d+ unwatermarked texts$/ }).click();
+  const group = act9.getByRole('group', { name: 'Public false positives' });
+  await expect(group).toHaveCount(1, { timeout: 60_000 });
+  const texts = Number(await readoutTerm(group, 'Unwatermarked texts, same toy model'));
+  const windows = Number((await readoutTerm(group, 'Windows examined')).replace(/,/g, ''));
+  // Each text is the 7-token prompt plus one window's length of plain draws, so each
+  // offers (7 + 528) - 528 + 1 = 8 starts, and nothing verifies, so all 8 are examined.
+  expect(windows).toBe(texts * 8);
+  expect(await readoutTerm(group, 'Texts the public detector accepted')).toBe('0');
+  await expect(reset).toBeEnabled();
+});
+
+test('Act IV\'s edits break the public detector exactly where an independent mask says the window was touched',
+  async ({ page }) => {
+    const act9 = await act9Ready(page);
+    const tokens = (await act9Raw(page)).tokens;
+    const start = (await act9Raw(page)).detection.start!;
+    await act9.getByRole('button', { name: 'Run Act IV’s edits on both detectors' }).click();
+    const rows = act9.locator('.act9-robustness-table tbody tr');
+    await expect(rows).toHaveCount(15, { timeout: 60_000 });
+
+    // xorshift32 and Act IV's seed formulas, written out again here.
+    const xorshift = (seed: number) => {
+      let x = seed >>> 0 || 1;
+      return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+    };
+    const windowKept = (kept: boolean[]) => kept.slice(start, start + PDW_WINDOW).every(Boolean);
+    for (const row of await rows.all()) {
+      const cells = await row.locator('td').allTextContents();
+      const [attack, strengthText, runsText, , publicText, expectedText] = cells;
+      const strength = Number(strengthText.replace('%', '')) / 100;
+      const runs = Number(runsText);
+      let expectIntact = 0;
+      if (attack === 'truncation') {
+        expectIntact = Math.round(tokens.length * (1 - strength)) >= start + PDW_WINDOW ? 1 : 0;
+        expect(expectedText).toBe(String(expectIntact));
+      } else if (attack === 'deletion') {
+        for (let repeat = 0; repeat < runs; repeat++) {
+          const random = xorshift(1000 + Math.round(strength * 1000) * 17 + repeat);
+          if (windowKept(tokens.map(() => random() >= strength))) expectIntact += 1;
+        }
+        expect(Number(expectedText)).toBeCloseTo((1 - strength) ** PDW_WINDOW, 3);
+      } else {
+        // Replacement: a touched position may redraw its own word, so the count is bounded
+        // above by the runs that touched nothing inside the window.
+        for (let repeat = 0; repeat < runs; repeat++) {
+          const random = xorshift(5000 + Math.round(strength * 1000) * 31 + repeat);
+          const touched = tokens.map(() => { const hit = random() < strength; if (hit) random(); return hit; });
+          if (windowKept(touched.map((t) => !t))) expectIntact += 1;
+        }
+        expect(Number(publicText)).toBeGreaterThanOrEqual(expectIntact);
+        continue;
+      }
+      expect(Number(publicText), `${attack} at ${strengthText}`).toBe(expectIntact);
+    }
   });

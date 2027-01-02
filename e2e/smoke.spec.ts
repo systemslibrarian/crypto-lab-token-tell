@@ -20,7 +20,7 @@ import { expect, test } from '@playwright/test';
  */
 
 const SECTIONS = ['hero-experiment', 'act-1', 'act-2', 'act-3', 'act-4', 'act-5', 'act-6',
-  'act-7', 'act-8', 'reference', 'challenge-panel'];
+  'act-7', 'act-8', 'act-9', 'reference', 'challenge-panel'];
 
 /** What the short route shows. Everything else is on the page, tagged for Full lab. */
 const DEMO_SECTIONS = ['hero-experiment', 'act-5', 'act-6', 'act-7', 'challenge-panel'];
@@ -48,7 +48,7 @@ test('every act mounts and computes', async ({ page }) => {
     await expect(section.locator('h2')).toHaveCount(1);
   }
 
-  // Shown: five in Demo, and all eleven in Full lab. The union is every section, which is
+  // Shown: five in Demo, and all twelve in Full lab. The union is every section, which is
   // what makes "hidden" the whole of the difference between the two depths.
   for (const id of SECTIONS) {
     const section = page.locator(`#${id}`);
@@ -128,12 +128,12 @@ test('the thesis is stated above the fold, and carried once per act in the full 
     expect(box).not.toBeNull();
     expect(box!.y + box!.height).toBeLessThan(viewport!.height);
 
-    // TEN in the DOM at either depth, because ten renderers each emit exactly one and
+    // ELEVEN in the DOM at either depth, because eleven renderers each emit exactly one and
     // the depth is a display decision over them, not a second render pass. A count
     // locator reads through `hidden`, so this number would not move even if every strip
     // were hidden — which is why the visible count is asserted separately below.
     const strips = page.locator('.thesis-strip');
-    await expect(strips).toHaveCount(10);
+    await expect(strips).toHaveCount(11);
 
     // NONE visible in Demo. The strip is a travelling copy of the `.thesis` block, and on
     // the short route that block is permanently on screen a third of a viewport above the
@@ -143,17 +143,17 @@ test('the thesis is stated above the fold, and carried once per act in the full 
     // is why the assertion below checks the full claim is still there to be read.
     // Challenge is the last renderer in the cooperative pass. Its heading proves the
     // mode decision has run after every act, rather than sampling the few frames where
-    // all ten strips exist but have not been hidden yet.
+    // all eleven strips exist but have not been hidden yet.
     await expect(page.locator('#challenge h2')).toHaveText('Challenge');
     expect(await page.locator('.thesis-strip:visible').count()).toBe(0);
     await expect(page.locator('.thesis-headline')).toBeVisible();
     await expect(page.locator('.thesis-precise')).toBeVisible();
     await page.goto('./?mode=lab');
-    // The ten in the DOM again first, and it is a retrying assertion for a reason: the
+    // The eleven in the DOM again first, and it is a retrying assertion for a reason: the
     // sections do not all mount in the load event any more, so a visible count taken the
     // instant the navigation resolves is counting a page that is still being built. The
     // number below is unchanged; only the assumption that the page was finished is.
-    await expect(strips).toHaveCount(10);
+    await expect(strips).toHaveCount(11);
     await expect(page.locator('#challenge h2')).toHaveText('Challenge');
-    expect(await page.locator('.thesis-strip:visible').count()).toBe(10);
+    expect(await page.locator('.thesis-strip:visible').count()).toBe(11);
   });

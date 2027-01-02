@@ -196,6 +196,31 @@ so the two claims can be compared rather than conflated.
 
 ---
 
+### 3b. Public detection (Act IX)
+
+Fairoze et al. (IACR CiC 1(4), 2025, doi:10.62056/ahmpdkp10) replace the keyed statistic
+with a signature. With message t (l_m = 16 tokens), σ = Sign_sk(H1(r‖t)) and
+c = H2(r‖t) ⊕ σ, block j (one token here) is rejection-sampled until
+H3(r ‖ m ‖ x ‖ c_prev) = c_j, where m holds every block token before it and c_prev every
+bit before it. Detection takes each start i, recomputes the 512 bits from the tokens after
+the message, unmasks with H2 and runs Verify_pk. Nothing in it is statistical: there is no
+score, no null and no threshold.
+
+What the paper proves, in its own terms, with this build's parameters substituted:
+completeness for any text containing one whole window of l_m + λ_c = 528 tokens (Lemma
+3.3, probability 1 − 2^−(λ_c + γ_max) under its entropy assumption); soundness — a text
+that verifies and shares no l_m-token window with genuine output is a signature forgery
+(Definition 2.9, Lemma 3.4, with the hashes as random oracles); robustness to any edit that
+leaves 2 × 528 consecutive tokens intact (Lemma 3.5); and distortion-freeness only when
+every block carries enough min-entropy (Lemma 3.2, Claim 1). One token of the toy
+distribution carries 2.65 bits of min-entropy, so the last guarantee is not claimed here;
+the page measures the per-block imbalance instead.
+
+The robustness arithmetic the page prints is the plain one: deleting each token
+independently with probability s leaves a given 528-token window untouched with
+probability (1 − s)^528, which is 0.0050 at s = 0.01. Every departure from the paper and
+the exact hash inputs are in [decisions-public-detection.md](decisions-public-detection.md).
+
 ## 4. Measured results, and what they are results about
 
 All figures below are for this configuration — `ngram_len = 5`, 30 keys,

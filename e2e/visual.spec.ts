@@ -79,7 +79,7 @@ const MAX_HERO_GAP_PX = 40;
  */
 const MAX_STRIP_SCREENS = 0.5;
 const MIN_STRIP_CELL_PX = 44;
-const STRIP_CELLS = 11;
+const STRIP_CELLS = 12;
 
 /**
  * A value's box must be wide enough for eight characters of its own font. Eight is the

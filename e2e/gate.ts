@@ -263,7 +263,7 @@ const DEPTH_STORAGE_KEY = 'token-tell:mode';
 
 const SECTIONS = [
   'hero-experiment', 'act-1', 'act-2', 'act-3', 'act-4', 'act-5', 'act-6', 'act-7',
-  'act-8', 'reference', 'challenge-panel',
+  'act-8', 'act-9', 'reference', 'challenge-panel',
 ] as const;
 
 /** The five sections the short route shows. Their complement is what Full lab adds. */
@@ -455,6 +455,10 @@ export async function boot(
     .filter({ hasText: 'Show the pipeline, on this text' })).toHaveCount(1);
   // Act I renders a literal bracket at its default depth of three.
   await expect(page.locator('#act-1 .bracket .bracket-layer')).toHaveCount(3);
+  // Act IX generates a key, signs and plants 512 bits at mount, then detects its own
+  // text with the public key: its checks list is the signal that all of that finished.
+  await expect(page.locator('#act-9 .act9-checks')).toHaveCount(1);
+  await expect(page.locator('#act-9 .act9-checks [data-pass="false"]')).toHaveCount(0);
 
   // ── Every shipped control default ───────────────────────────────────────
   // `toHaveValue` is a property read with no actionability check, so these hold
@@ -475,7 +479,7 @@ export async function boot(
   // as well as in total, because a total alone absorbs a disclosure appearing
   // in one panel while another loses its own.
   await expect(page.locator('details[open]')).toHaveCount(0);
-  await expect(page.locator('details')).toHaveCount(19);
+  await expect(page.locator('details')).toHaveCount(21);
   // The Hero: one over the digests, one calculation trail per result card, and two folded
   // explanations — the one-bit result and the cross-implementation result. Its date
   // corrections are deliberately not folded; see the comment on them.
@@ -494,6 +498,8 @@ export async function boot(
   await expect(page.locator('#act-7 details')).toHaveCount(1);
   // Act VIII paints nothing until its run, so only the framing panel's fold is here.
   await expect(page.locator('#act-8 details')).toHaveCount(1);
+  // Act IX: what this build changes from the paper, and the raw values behind its verdict.
+  await expect(page.locator('#act-9 details')).toHaveCount(2);
   // The shared Challenge contributes only its Python quick reference and ungated solution.
   await expect(page.locator('#challenge details')).toHaveCount(2);
   // Act VII's eleven row explanations are `aria-expanded` triggers over rows that
@@ -1196,7 +1202,7 @@ async function driveDemo(page: Page, scanAt: ScanAt): Promise<void> {
 }
 
 /**
- * The exhibit strip, which is the same eleven links at every width and at both
+ * The exhibit strip, which is the same twelve links at every width and at both
  * depths: one row on a wide screen, a grid on a phone.
  *
  * Nothing here assumes where in the list the drive arrived: the earlier beats
@@ -1207,7 +1213,7 @@ async function driveDemo(page: Page, scanAt: ScanAt): Promise<void> {
  */
 async function driveStrip(page: Page, scanAt: ScanAt, depth: 'demo' | 'lab'): Promise<void> {
   const links = page.locator('.exhibit-strip-item');
-  await expect(links).toHaveCount(11);
+  await expect(links).toHaveCount(12);
   const first = links.first();
   const last = links.last();
   await last.focus();
@@ -1415,6 +1421,33 @@ async function driveLab(page: Page, scanAt: ScanAt): Promise<void> {
   await expect(act8.locator('.act-headline')).toHaveCount(0);
   await expect(page.locator('#act8-mixture')).toHaveValue('0.30');
   await scanAt('Act VIII: the estimate reset, back to the panel a reader arrives at');
+
+  // ── Act IX: public detection, the negative claim, forgers, trial, edits ─
+  // Arrival already verified the generated text. The two states worth scanning
+  // beyond it are the ones the negative claim is made of — a human sentence
+  // appended and still verified, one word changed inside the window and refused
+  // — then each on-demand panel computed, then the act reset.
+  const act9 = page.locator('#act-9');
+  await act9.getByRole('button', { name: 'Append a human sentence' }).click();
+  await expect(act9.locator('[data-retired="true"]')).toHaveCount(1);
+  await scanAt('Act IX: the text edited, the previous verdict retired');
+  await act9.getByRole('button', { name: 'Detect with the public key' }).click();
+  await expect(act9.locator('.act9-checks [data-pass="true"]')).toHaveCount(3);
+  await scanAt('Act IX: a human sentence appended, still verified with every check green');
+  await act9.getByRole('button', { name: 'Change one word inside the window' }).click();
+  await act9.getByRole('button', { name: 'Detect with the public key' }).click();
+  await expect(act9.locator('.act9-checks [data-pass="false"]')).toHaveCount(1);
+  await scanAt('Act IX: one word changed inside the window, the signature refused');
+  await act9.getByRole('button', { name: 'Run both forgers' }).click();
+  await expect(act9.locator('.act9-forger')).toHaveCount(2);
+  await act9.getByRole('button', { name: /^Check \d+ unwatermarked texts$/ }).click();
+  await expect(act9.getByRole('group', { name: 'Public false positives' })).toHaveCount(1);
+  await act9.getByRole('button', { name: 'Run Act IV’s edits on both detectors' }).click();
+  await expect(act9.locator('.act9-robustness-table tbody tr')).toHaveCount(15);
+  await scanAt('Act IX: both forgers, the false-positive trial and the edit table computed');
+  await act9.getByRole('button', { name: 'Reset act' }).click();
+  await expect(act9.locator('.act9-checks [data-pass="false"]')).toHaveCount(0);
+  await expect(act9.locator('.act9-checks [data-pass="true"]')).toHaveCount(3);
 
   // ── Every folded explanation, open ──────────────────────────────────────
   // The reasoning behind most panels now travels behind a summary, and a closed
